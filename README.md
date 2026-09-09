@@ -1,28 +1,20 @@
-# Play - Free Tailwind CSS Template for Startup, Apps and SaaS
+# TG Systems — sitio web
 
-Play is an open-source and free Tailwind CSS template co-created by TailGrids and UIdeck. This template specially crafted for SaaS, startup, business and software website.
-Play crafted in a way that you can use with almost all sort of web project. This is Tailwind CSS template built using [TailGrids](https://tailgrids.com/) components.
+Landing page de TG Systems (IT para empresas + reparación de PCs/notebooks, Zona Norte).
 
-### This template crafted using 🥞 [TailGrids](https://tailgrids.com/) UI components
+- Página estática de una sola vista (`index.html`) + página 404 (`404.html`).
+- Sin build step: usa Tailwind CSS vía CDN, no requiere `npm install` ni proceso de compilación.
+- Publicada con GitHub Pages, dominio propio (`tgsystems.net.ar`) apuntado vía Cloudflare (ver `CNAME`).
 
-### [🚀 View Demo](https://play-tailwind.tailgrids.com/)
+## Editar contenido
 
-### [⬇️ Download Now](https://links.tailgrids.com/play-download)
+Todo el contenido vive en `index.html`. Las secciones están comentadas por bloque (`<!-- HERO -->`, `<!-- PRECIOS -->`, etc.).
 
-[![play-tailwind](https://cdn.tailgrids.com/play-tailwind.jpg)](https://play-tailwind.tailgrids.com/)
+Pendiente de definir/ajustar antes de publicar (ver comentarios en el código y el cuestionario del proyecto):
+- Precios: son valores de referencia de mercado, no precios propios definitivos.
+- Cuenta de Instagram `@tgsystems`: crearla antes de linkearla desde el sitio.
+- Logo / identidad visual propia (hoy usa un ícono de texto "TG" como placeholder).
 
-## 📃 License
+## Publicar cambios
 
-Play is an open-source template, you can use it with your personal or commercial projects without any attribution or backlink.
-
-## 💙 Support
-
-You can always support this project by [Starring🌟 This Repository](https://github.com/tailgrids/play-tailwind)
-and sharing with friends. Also open an issue if you find bug or feel free to contribute by pull requests after fixing any issue or adding more values.
-
-### Update Logs: 2.0 - Nov 2023
-- Design refresh
-- New marketing section
-- Dark mode support
-- Code and performance optimization
-- Updated dependencies
+Cualquier push a la rama principal se refleja automáticamente en `tgsystems.net.ar` vía GitHub Pages.
