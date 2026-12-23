@@ -1,7 +1,8 @@
 // Ilustraciones de TG Systems, dibujadas en código (SVG isométrico, sin imágenes ni librerías).
 // - ciudad():   nuestro auto recorre la cuadra; cada edificio se enciende al pasarle el mouse (hero)
-// - oficina():  la oficina y sus cuatro partes, unidas a los textos de al lado (sección Empresas)
-// - notebook(): la notebook que se desarma al bajar (sección Particulares)
+// - oficina():  la oficina y sus partes, unidas a los textos de al lado (sección Servicios)
+// - notebook(): la notebook que se desarma al bajar (sección Reparación)
+// - retrato():  las tres personas del equipo
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const K = 0.866;
@@ -70,6 +71,19 @@
     return { P, tono, poli, plano, caja, cara, ventanas, cartel, arbol, U, VIDRIO };
   };
 
+  // Personas de bloques. 'espalda' = mirando al fondo; si no, de frente
+  const gente = ({ caja, cara }) => (g, x, y, z, ropa, piel, pelo, espalda, gorra) => {
+    caja(g, x, y, z, 0.62, 0.4, 0.78, ropa);
+    const cabeza = el('g', { class: 'cabeza-p' }, g);
+    caja(cabeza, x + 0.1, y - 0.01, z + 0.8, 0.42, 0.42, 0.44, espalda ? pelo : piel, pelo);
+    if (!espalda) {
+      cara(cabeza, 'y', y + 0.42, x + 0.1, x + 0.52, z + 1.12, z + 1.24, pelo);
+      cara(cabeza, 'y', y + 0.425, x + 0.19, x + 0.25, z + 0.96, z + 1.05, '#11283f');
+      cara(cabeza, 'y', y + 0.425, x + 0.37, x + 0.43, z + 0.96, z + 1.05, '#11283f');
+    } else cara(cabeza, 'x', x + 0.525, y, y + 0.2, z + 0.84, z + 1.1, piel);
+    if (gorra) { caja(cabeza, x + 0.08, y - 0.03, z + 1.2, 0.46, 0.46, 0.13, gorra); caja(cabeza, x + 0.08, y + 0.43, z + 1.2, 0.46, 0.2, 0.05, gorra); }
+  };
+
   // ── Hero: la cuadra ────────────────────────────────────────
   function ciudad(caja0) {
     const noche = document.documentElement.classList.contains('noche');
@@ -101,7 +115,6 @@
       cosas.push({ prof, g });
       return g;
     };
-    const luz = noche ? '#ffd36b' : '#ffc94f';
 
     // Edificio de atrás
     cosa(3, (g) => {
@@ -151,17 +164,16 @@
       cara(g, 'x', 6.1, 9.55, 10.05, 0, 1.2, tono('#5b4636'));
       cartel(g, 'y', 4.35, 11.1, 1.72, 'ABOGADOS', 0.3, tono('#5b4636'));
     }, 'edificio');
-    // El taller
-    cosa(21, (g) => {
-      caja(g, 9.8, 8.4, 0, 3.1, 2.6, 1.5, '#2e6399', '#4b80b6');
+    // Pyme
+    const pyme = cosa(21, (g) => {
+      caja(g, 9.8, 8.4, 0, 3.1, 2.6, 1.5, '#5f9c81', '#86b9a1');
       cara(g, 'y', 11, 10, 11.7, 0, 1.05, tono('#e9f0f6'));
       for (let i = 1; i < 5; i++) cara(g, 'y', 11, 10, 11.7, i * 0.21, i * 0.21 + 0.03, tono('#a9bccd'));
-      cara(g, 'y', 11, 11.95, 12.7, 0.3, 1.05, luz);
-      cara(g, 'x', 12.9, 8.7, 10.7, 0.45, 1.05, luz);
-      // cartel sobre el techo
-      cara(g, 'y', 10.6, 10.1, 12.6, 1.5, 2.55, '#ffffff');
-      cartel(g, 'y', 11.35, 10.6, 1.74, 'TG', 0.95, '#235488');
-    });
+      cara(g, 'y', 11, 11.95, 12.7, 0.3, 1.05, L.VIDRIO, 'ventana');
+      ventanas(g, 'x', 12.9, 8.6, 10.8, 2, 0.45, 0.6, 1, 1);
+      cara(g, 'y', 10.6, 10.1, 12.6, 1.5, 2.3, tono('#ffffff'));
+      cartel(g, 'y', 11.35, 10.6, 1.67, 'PYME', 0.66, tono('#2f6b51'));
+    }, 'edificio');
     // Árboles: en Olivos los jacarandás florecen en noviembre
     [[0.9, 4.75], [2.4, 4.75]].forEach(([x, y]) => cosa(x + y, (g) => arbol(g, x, y, JACARANDA)));
     [[14.5, 7.9, VERDE], [15.1, 9, JACARANDA], [14.4, 10.7, JACARANDA], [1.2, 10.8, VERDE], [1.2, 8.2, JACARANDA], [9.3, 1, VERDE], [15.9, 0.8, VERDE], [15.4, 10.9, VERDE]]
@@ -170,6 +182,14 @@
     cosas.sort((a, b) => a.prof - b.prof);
     const capa = el('g', {}, svg);
     cosas.forEach((c) => capa.appendChild(c.g));
+
+    // Los mismos edificios, en las fichas de "para quién"
+    Object.entries({ contable, juridico, inmo, pyme }).forEach(([n, g]) => {
+      const lugar = document.querySelector(`[data-edificio="${n}"]`);
+      const { x, y, width, height } = g.getBBox();
+      lugar.replaceChildren();
+      el('svg', { viewBox: `${x} ${y} ${width} ${height}`, 'aria-hidden': 'true' }, lugar).appendChild(g.cloneNode(true));
+    });
 
     // Nuestro auto, armado una vez por dirección. Se dibuja centrado en 0,0 y después se traslada.
     const [cx0, cy0] = P(0, 0);
@@ -236,10 +256,11 @@
     globo.className = 'globo';
     caja0.appendChild(globo);
     const lugares = [
-      [contable, [4.9, 3, 4.3], 'Estudio contable', 'PC de facturación lista'],
+      [contable, [4.9, 3, 4.3], 'Estudio contable', 'Computadoras listas'],
       [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Archivos con respaldo'],
-      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Red y Wi-Fi estables'],
-      [casa, [14.4, 2.8, 2.6], 'Tu casa', 'Notebook reparada'],
+      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Email y permisos en orden'],
+      [casa, [14.4, 2.8, 2.6], 'Profesional', 'Notebook reparada'],
+      [pyme, [11.3, 10.2, 2.4], 'Pyme', 'Accesos bajo control'],
     ];
     let prendido = null;
     const apagar = () => { prendido?.classList.remove('encendido'); prendido = null; globo.classList.remove('visible'); };
@@ -365,18 +386,7 @@
     { const [a, b] = P(2.45, 0.04, 2.5); el('path', { d: `M${a} ${b - 8} V${b} L${a + 6} ${b + 4}`, fill: 'none', stroke: '#11283f', 'stroke-width': 2, 'stroke-linecap': 'round' }, fondo); }
 
     const parte = (n) => el('g', { class: 'parte', 'data-parte': n }, svg);
-    // Personas de bloques. 'espalda' = mirando al fondo; si no, de frente
-    const persona = (g, x, y, z, ropa, piel, pelo, espalda, gorra) => {
-      caja(g, x, y, z, 0.62, 0.4, 0.78, ropa);
-      const cabeza = el('g', { class: 'cabeza-p' }, g);
-      caja(cabeza, x + 0.1, y - 0.01, z + 0.8, 0.42, 0.42, 0.44, espalda ? pelo : piel, pelo);
-      if (!espalda) {
-        cara(cabeza, 'y', y + 0.42, x + 0.1, x + 0.52, z + 1.12, z + 1.24, pelo);
-        cara(cabeza, 'y', y + 0.425, x + 0.19, x + 0.25, z + 0.96, z + 1.05, '#11283f');
-        cara(cabeza, 'y', y + 0.425, x + 0.37, x + 0.43, z + 0.96, z + 1.05, '#11283f');
-      } else cara(cabeza, 'x', x + 0.525, y, y + 0.2, z + 0.84, z + 1.1, piel);
-      if (gorra) { caja(cabeza, x + 0.08, y - 0.03, z + 1.2, 0.46, 0.46, 0.13, gorra); caja(cabeza, x + 0.08, y + 0.43, z + 1.2, 0.46, 0.2, 0.05, gorra); }
-    };
+    const persona = gente({ caja, cara });
 
     // Cuentas: el tablero de usuarios
     const cuentas = parte('cuentas');
@@ -390,8 +400,8 @@
       cara(f, 'y', 0.05, x - 0.24, x + 0.34, z + 0.05, z + 0.26, c);
     });
 
-    // Redes: rack, router y cables
-    const redes = parte('redes');
+    // Copias: servidor, cables y candado
+    const redes = parte('copias');
     const cable = (a) => el('polyline', { points: a.map((p) => P(...p).join(',')).join(' '), class: 'cable' }, redes);
     cable([[1.8, 1.4, 0], [2.3, 1.4, 0], [2.3, 2.6, 0], [3, 2.6, 0]]);
     cable([[2.3, 1.4, 0], [6, 1.4, 0], [6, 2.6, 0], [6.4, 2.6, 0]]);
@@ -402,14 +412,17 @@
       ['#7fe0a8', '#ffc94f', '#7fe0a8'].forEach((c, k) =>
         cara(redes, 'y', 1.81, 0.5 + k * 0.2, 0.62 + k * 0.2, 0.4 + i * 0.43, 0.5 + i * 0.43, c, 'led').style.setProperty('--n', (i * 2 + k * 3) % 5));
     }
-    caja(redes, 3.3, 0.1, 2.75, 0.95, 0.32, 0.2, '#ffffff');
-    [0.34, 0.6, 0.86].forEach((r, i) => {
-      const [a, b] = P(3.78, 0.1, 3.12);
-      el('path', { d: `M${a - r * 32} ${b - r * 34} Q${a} ${b - r * 34 - 18 * r - 6} ${a + r * 32} ${b - r * 34}`, class: 'onda', style: `--n:${i}` }, redes);
-    });
+    { // candado en la pared
+      const q = (x, z) => P(x, 0.06, z).join(' ');
+      el('path', { d: `M${q(3.55, 2.75)} L${q(3.55, 3)} C${q(3.55, 3.5)} ${q(4.15, 3.5)} ${q(4.15, 3)} L${q(4.15, 2.75)}`, class: 'arco' }, redes);
+      const cuerpo = el('g', { class: 'ficha', style: '--n:0' }, redes);
+      cara(cuerpo, 'y', 0.07, 3.32, 4.38, 1.95, 2.8, '#ffc94f');
+      elipse(cuerpo, 3.85, 0.08, 2.45, 5, 6, '#11283f');
+      cara(cuerpo, 'y', 0.08, 3.8, 3.9, 2.15, 2.45, '#11283f');
+    }
 
     // Equipos: dos puestos con gente trabajando
-    const equipos = parte('equipos');
+    const equipos = parte('computadoras');
     const puesto = (x, y, ropa, piel, pelo, silla, mate) => {
       [[x + 0.05, y + 0.05], [x + 2.35, y + 0.05], [x + 0.05, y + 1.1], [x + 2.35, y + 1.1]].forEach(([a, b]) => caja(equipos, a, b, 0, 0.1, 0.1, 0.95, '#5d7185'));
       caja(equipos, x + 1.85, y + 0.25, 0, 0.45, 0.8, 0.8, '#16406b', '#2e6399');
@@ -440,7 +453,7 @@
     puesto(6.4, 2, '#6fa287', '#c98e66', '#1e1a1d', '#9a86d1', false);
 
     // Reparación: alguien de TG con una PC abierta
-    const rep = parte('reparacion');
+    const rep = parte('computadoras');
     persona(rep, 5.2, 4.95, 0.95, '#235488', '#f0c3a0', '#5b3a28', false, '#ffc94f');
     [[2.85, 5.55], [6.0, 5.55], [2.85, 7.1], [6.0, 7.1]].forEach(([a, b]) => caja(rep, a, b, 0, 0.12, 0.12, 0.95, '#5d7185'));
     caja(rep, 2.7, 5.4, 0.95, 3.6, 2, 0.12, '#c2694a', '#e08a63');
@@ -491,7 +504,7 @@
     partes.forEach((p) => unir(p, p.dataset.parte));
   }
 
-  // ── Particulares: la notebook desarmada ────────────────────
+  // ── Reparación: la notebook desarmada ────────────────────
   function notebook(caja0) {
     const svg = el('svg', { viewBox: '0 0 580 560', 'aria-hidden': 'true' }, caja0);
     const { P, plano, caja } = lapiz(40, 150, 330);
@@ -555,6 +568,29 @@
       setTimeout(() => abrir(e.intersectionRatio > 0.9 ? 1 : 0), 500);
     }, { threshold: [0, 0.5, 0.92] }).observe(caja0);
   }
+
+  // ── Equipo: de pie, con la misma remera
+  function retrato(caja0) {
+    const [pelo, piel, extra] = { taiel: ['#3b2a22', '#eab893'], nico: ['#5b3a28', '#f0c3a0', 'gorra'], juako: ['#1e1a1d', '#d9a27c', 'vincha'] }[caja0.dataset.persona];
+    const svg = el('svg', { viewBox: '0 -12 130 162', 'aria-hidden': 'true' }, caja0);
+    const { P, plano, caja, cara } = lapiz(60, 58, 100);
+    plano(svg, -0.2, -0.25, 1.05, 0.95, 0, '#c3d6e6');
+    caja(svg, 0.04, 0.06, 0, 0.24, 0.28, 0.42, '#11283f');
+    caja(svg, 0.34, 0.06, 0, 0.24, 0.28, 0.42, '#11283f');
+    gente({ caja, cara })(svg, 0, 0, 0.42, '#2465a8', piel, pelo, false, extra === 'gorra' ? '#ffc94f' : null);
+    if (extra === 'vincha') { // auriculares
+      caja(svg, 0.5, 0.12, 1.3, 0.08, 0.18, 0.2, '#ffc94f');
+      caja(svg, 0.08, -0.02, 1.66, 0.48, 0.1, 0.06, '#ffc94f');
+    } else if (extra === 'gorra') { // destornillador
+      caja(svg, 0.36, 0.42, 0.8, 0.09, 0.08, 0.2, '#d9553f');
+      caja(svg, 0.39, 0.44, 1, 0.03, 0.03, 0.22, '#dfe7ee');
+    } else { // notebook
+      caja(svg, 0.08, 0.42, 0.72, 0.46, 0.06, 0.32, '#dfe7ee');
+      const [x, y] = P(0.31, 0.49, 0.88);
+      el('circle', { cx: x, cy: y, r: 3, fill: '#2465a8' }, svg);
+    }
+  }
+  document.querySelectorAll('[data-persona]').forEach(retrato);
 
   const [cuadra, sala, compu] = ['ciudad', 'oficina', 'notebook'].map((n) => document.querySelector(`[data-escena="${n}"]`));
   ciudad(cuadra);

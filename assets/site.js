@@ -15,8 +15,8 @@
   }));
   marcar();
 
-  // Servicios para particulares: con mouse se abren solos; al tocar, se abre uno por vez
-  const fichas = [...document.querySelectorAll('.trabajos button')];
+  // Fichas (para quién y equipo): con mouse se abren solos; al tocar, se abre uno por vez
+  const fichas = [...document.querySelectorAll('.fichas button')];
   fichas.forEach((b) => b.addEventListener('click', () => {
     const abrir = b.getAttribute('aria-expanded') !== 'true';
     fichas.forEach((f) => f.setAttribute('aria-expanded', f === b && abrir));
@@ -34,15 +34,10 @@
   document.getElementById('contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
     const d = new FormData(this);
-    let texto = `Hola TG Systems! Soy ${d.get('nombre')}`;
-    if (d.get('empresa')) texto += ` de ${d.get('empresa')}`;
-    texto += `. Tel: ${d.get('telefono')}. Tipo de consulta: ${d.get('tipo')}. Mensaje: ${d.get('mensaje')}`;
+    const cantidad = d.get('cantidad') ? ` Computadoras: ${d.get('cantidad')}.` : '';
+    const texto = `Hola, TG Systems. Soy ${d.get('nombre')}, de ${d.get('empresa')}, en ${d.get('localidad')}.${cantidad} ${d.get('mensaje')}`;
     window.open('https://wa.me/5491167938739?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
-
-  // "Reparar mi PC" y similares dejan elegido el tipo de consulta
-  document.querySelectorAll('[data-tipo]').forEach((a) =>
-    a.addEventListener('click', () => { document.getElementById('tipo').value = a.dataset.tipo; }));
 
   // El botón flotante se esconde en el inicio y en contacto, donde ya hay uno a la vista
   const flota = document.getElementById('flota');
