@@ -151,7 +151,7 @@ De lunes a viernes, de 8 a 18 h.
 **Texto:** Contanos qué pasa y coordinamos la primera visita sin cargo. Respondemos de lunes a viernes, de 8 a 18 h.
 
 - WhatsApp: 11 6793-8739
-- Correo: taiel@tgsystems.net.ar
+- Correo: taiel@tgsystems.net.ar *(publicar recién cuando reciba correo, ver Pendientes)*
 - Instagram: @tgsystems
 
 **Formulario**
@@ -234,6 +234,7 @@ Elegidas por intención. **No tenemos datos de volumen:** hay que confirmarlas c
 ```
 
 - `image` usa `assets/og.jpg`, que hoy existe solo en la rama de diseño.
+- `email`: sacar esa línea hasta que la casilla reciba correo.
 - Cuando el perfil de Google esté público, sumar su link a `sameAs`.
 - **Preguntas frecuentes:** van escritas en el HTML. No hace falta `FAQPage`: [según Search Engine Journal](https://www.searchenginejournal.com/google-drops-faq-rich-results/574429/), Google dejó de mostrar esos resultados en 2026.
 
@@ -270,7 +271,8 @@ Sitemap: https://tgsystems.net.ar/sitemap.xml
 | Taiel administra sistemas para empresas internacionales | CV de Taiel | Publicable, sin nombrar empleadores |
 | Formación de Nico y Taiel en armado y mantenimiento de PC | Documento del equipo | Publicable. Guardar los certificados |
 | Funciones de Juako y Nico | Documento del equipo. Taiel confirma que aceptan aparecer | Que cada uno lea su globo antes de publicar |
-| Correo e Instagram propios | Taiel confirma que están activos | Publicable. Mandar un correo de prueba |
+| Correo taiel@tgsystems.net.ar | El dominio no tiene registros MX (consulta DNS del 23/12/2026), así que no puede recibir correo | **No publicar todavía** |
+| Instagram @tgsystems | Taiel confirma que la cuenta es de TG Systems | Publicable |
 | Licencias presupuestadas aparte | Nota de precios de la página anterior | **Supuesto:** confirmar |
 | Repuestos y licencias separados en el presupuesto | Documento de preparación | **Supuesto:** confirmar |
 
@@ -278,11 +280,12 @@ Sitemap: https://tgsystems.net.ar/sitemap.xml
 
 ## 7. Pendientes
 
-1. Qué abarca la visita sin cargo: duración y cantidad máxima de equipos.
-2. Política de garantía completa, por escrito.
-3. Si se firma un acuerdo de confidencialidad cuando lo pide un estudio. Si la respuesta es sí, sumar esta pregunta: **¿Firman un acuerdo de confidencialidad?** Sí, antes de acceder a tus equipos o cuentas.
-4. Qué datos fiscales corresponde mostrar en el pie. Consultarlo con un contador.
-5. Link público del perfil de Google, con el mismo nombre, teléfono, horario y zona que la página.
+1. **Correo del dominio.** Configurar los registros MX en Cloudflare, sumar SPF, DKIM y DMARC, y probar que entra y sale. Hasta entonces, la página muestra solo WhatsApp, formulario e Instagram.
+2. Qué abarca la visita sin cargo: duración y cantidad máxima de equipos.
+3. Política de garantía completa, por escrito.
+4. Si se firma un acuerdo de confidencialidad cuando lo pide un estudio. Si la respuesta es sí, sumar esta pregunta: **¿Firman un acuerdo de confidencialidad?** Sí, antes de acceder a tus equipos o cuentas.
+5. Qué datos fiscales corresponde mostrar en el pie. Consultarlo con un contador.
+6. Link público del perfil de Google, con el mismo nombre, teléfono, horario y zona que la página.
 
 ## 8. Más adelante
 
