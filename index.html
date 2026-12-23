@@ -2,505 +2,264 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TG Systems — IT para empresas y reparación de PCs en Zona Norte</title>
-<meta name="description" content="Soporte técnico, equipamiento y redes para empresas de Zona Norte — incluyendo PCs operativas con sistemas WMS para depósitos y logística. También reparamos PCs y notebooks particulares. Garantía hasta 90 días." />
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233B61A7'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-weight='700' font-size='24' fill='white' text-anchor='middle'%3ETG%3C/text%3E%3C/svg%3E" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TG Systems — Soporte IT para oficinas y reparación de PCs en Zona Norte</title>
+<meta name="description" content="Soporte técnico, redes y Microsoft 365 para estudios, inmobiliarias y pymes de Zona Norte. También reparamos PCs y notebooks de particulares. Garantía hasta 90 días." />
+<link rel="canonical" href="https://tgsystems.net.ar/" />
+<meta name="theme-color" content="#f6f9fb" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TG Systems" />
+<meta property="og:title" content="Las computadoras de tu oficina, andando." />
+<meta property="og:description" content="Soporte técnico, redes y Microsoft 365 para oficinas de Zona Norte. También reparamos PCs y notebooks." />
+<meta property="og:url" content="https://tgsystems.net.ar/" />
+<meta property="og:image" content="https://tgsystems.net.ar/assets/og.jpg" />
+<meta property="og:locale" content="es_AR" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="assets/icon-64.png" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/styles.css" />
 <script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
-        borderRadius: { none: '0px', sm: '0px', DEFAULT: '0px', md: '0px', lg: '0px', xl: '0px', '2xl': '0px', '3xl': '0px', full: '0px' },
-        colors: {
-          brand: {
-            50: '#EEF2F9', 100: '#DCE4F1', 200: '#B9C9E3', 300: '#8FA8D0',
-            400: '#5C7EBB', 500: '#3B61A7', 600: '#355897', 700: '#2C4A80',
-            800: '#233C68', 900: '#1B2E50',
-          },
-        },
-      },
-    },
-  };
+  // De noche la cuadra del inicio se dibuja de noche. Para probarlo: ?hora=22
+  (() => {
+    const h = +(new URLSearchParams(location.search).get('hora') ||
+      new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Buenos_Aires' }).format());
+    if (h >= 19 || h < 7) document.documentElement.classList.add('noche');
+  })();
 </script>
-
-<!-- JSON-LD para SEO local -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "TG Systems",
-  "description": "Soporte técnico IT para empresas y reparación de PCs y notebooks para particulares en Zona Norte, Buenos Aires.",
+  "description": "Soporte técnico IT para oficinas y pymes, y reparación de PCs y notebooks para particulares en Zona Norte, Buenos Aires.",
   "areaServed": "Zona Norte, Buenos Aires, Argentina",
-  "url": "https://tgsystems.net.ar",
+  "url": "https://tgsystems.net.ar/",
+  "image": "https://tgsystems.net.ar/assets/og.jpg",
+  "telephone": "+54 9 11 6793-8739",
   "openingHours": "Mo-Fr 08:00-18:00",
   "sameAs": ["https://instagram.com/tgsystems"]
 }
 </script>
-
-<style>
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; }
-
-  .bg-grid-dark {
-    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 0);
-    background-size: 28px 28px;
-  }
-
-  /* Underline reveal — nav / header titles */
-  .nav-link { position: relative; display: inline-block; padding-bottom: 3px; }
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0; bottom: 0;
-    width: 100%; height: 2px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s cubic-bezier(0.7,0,0.2,1);
-  }
-  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
-
-  /* Floating "chat bubble" CTA — style #17 (button--narvi) from tympanus.net/Development/ButtonHoverStyles,
-     adapted: rounded pill (overflow:hidden clips the bubble shape), white border + drop-shadow so it
-     doesn't blend into the blue sections, and the label lifts in sync with the bubble (no independent roll). */
-  .btn-float {
-    position: relative;
-    font-weight: 700;
-    font-size: 0.95rem;
-    background: none;
-    border: 2px solid rgba(255,255,255,0.75);
-    border-radius: 999px;
-    overflow: hidden;
-    cursor: pointer;
-    padding: 1rem 1.75rem;
-    display: inline-block;
-    color: #fff;
-    filter: drop-shadow(0 4px 14px rgba(0,0,0,0.25));
-    transition: filter .3s ease;
-  }
-  .btn-float:hover { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.3)); }
-  .btn-float::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: #355897;
-    clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 85% 70%, 80% 70%, 75% 70%, 0px 70%);
-    transition: clip-path 0.3s cubic-bezier(0.7,0,0.2,1), transform 0.3s;
-  }
-  .btn-float:hover::before {
-    transform: translate3d(0px, -10px, 0px);
-    clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 85% 70%, 86% 100%, 75% 70%, 0px 70%);
-  }
-  .btn-float span { display: block; position: relative; transition: transform 0.3s; }
-  .btn-float:hover span { transform: translate3d(0px, -10px, 0px); }
-
-  .float-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
-</style>
 </head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
 
-<body class="bg-white text-slate-700 antialiased">
-
-<!-- NAV -->
-<header class="fixed top-0 inset-x-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-  <div class="mx-auto max-w-7xl px-6 flex items-center justify-between h-16">
-    <a href="#inicio" class="flex items-center gap-2 text-brand-900 font-extrabold text-lg tracking-tight">
-      <span class="inline-flex h-8 w-8 items-center justify-center bg-brand-500 text-white">TG</span>
-      Systems
-    </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-900 uppercase tracking-wide">
-      <a href="#empresas" class="nav-link hover:text-brand-500 transition">Empresas</a>
-      <a href="#particulares" class="nav-link hover:text-brand-500 transition">Particulares</a>
-      <a href="#precios" class="nav-link hover:text-brand-500 transition">Precios</a>
-      <a href="#nosotros" class="nav-link hover:text-brand-500 transition">Por qué elegirnos</a>
-      <a href="#ubicacion" class="nav-link hover:text-brand-500 transition">Ubicación</a>
-      <a href="#contacto" class="nav-link hover:text-brand-500 transition">Contacto</a>
-    </nav>
-    <a href="https://wa.me/5491167938739" target="_blank" rel="noopener"
-       class="hidden sm:inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition">
-      Escribinos
-    </a>
-    <button id="menuBtn" class="md:hidden text-brand-900" aria-label="Abrir menú">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+<header class="cabeza">
+  <div class="ancho">
+    <a href="#inicio" aria-label="TG Systems, inicio"><img src="assets/logo.webp" width="440" height="179" alt="TG Systems" /></a>
+    <button id="menuBtn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h22M2 9h22M2 16h14" /></svg>
     </button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#empresas">Empresas</a>
+      <a href="#particulares">Particulares</a>
+      <a href="#precios">Precios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#ubicacion">Zona</a>
+      <a class="boton" href="https://wa.me/5491167938739" target="_blank" rel="noopener">Escribinos</a>
+    </nav>
   </div>
-  <nav id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-6 py-4 flex flex-col gap-4 text-sm font-semibold text-brand-900 uppercase tracking-wide">
-    <a href="#empresas" class="hover:text-brand-500">Empresas</a>
-    <a href="#particulares" class="hover:text-brand-500">Particulares</a>
-    <a href="#precios" class="hover:text-brand-500">Precios</a>
-    <a href="#nosotros" class="hover:text-brand-500">Por qué elegirnos</a>
-    <a href="#ubicacion" class="hover:text-brand-500">Ubicación</a>
-    <a href="#contacto" class="hover:text-brand-500">Contacto</a>
-    <a href="https://wa.me/5491167938739" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-brand-500 px-4 py-2 font-semibold text-white normal-case">Escribinos por WhatsApp</a>
-  </nav>
 </header>
 
-<!-- HERO — fondo azul -->
-<section id="inicio" class="relative pt-40 pb-24 bg-brand-500 bg-grid-dark overflow-hidden">
-  <div class="mx-auto max-w-7xl px-6 relative">
-    <p class="text-blue-100 font-semibold tracking-wide text-sm uppercase mb-4">IT para empresas y particulares · Zona Norte</p>
-    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight max-w-3xl">
-      Ponete al día con la tecnología.
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg text-blue-50">
-      Ayudamos a pymes y particulares de Zona Norte a perfeccionar su experiencia digital. Mantenimiento, instalación y renovación de equipos informáticos, soporte técnico dedicado y consultoría adicional sin cargo.
-    </p>
-    <div class="mt-10 flex flex-wrap gap-4">
-      <a href="https://wa.me/5491167938739" target="_blank" rel="noopener"
-         class="inline-flex items-center gap-2 bg-white hover:bg-blue-50 px-6 py-3 font-semibold text-brand-600 transition">
-        Escribir por WhatsApp
-      </a>
-      <a href="#contacto" class="inline-flex items-center gap-2 border border-white/60 hover:border-white px-6 py-3 font-semibold text-white transition">
-        Completar formulario
-      </a>
+<main id="contenido">
+
+<!-- INICIO -->
+<section id="inicio" class="hero">
+  <div class="ancho">
+    <div>
+      <h1>Las computadoras de tu oficina, andando.</h1>
+      <p class="bajada">Soporte técnico, redes y Microsoft 365 para estudios contables, estudios jurídicos, inmobiliarias y pymes de Zona Norte.</p>
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/5491167938739" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="enlace" href="#particulares">Tengo una PC para reparar</a>
+      </div>
+      <p class="horario"><span class="solo-dia">Atendemos de lunes a viernes, de 8 a 18 h.</span><span class="solo-noche">Atendemos de lunes a viernes, de 8 a 18 h. Dejanos tu mensaje y te respondemos en ese horario.</span></p>
     </div>
-    <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
-      <div class="border border-white/25 bg-white/10 p-5">
-        <p class="text-white font-bold text-lg">Hasta 90 días</p>
-        <p class="text-sm text-blue-100">de garantía en reparaciones</p>
-      </div>
-      <div class="border border-white/25 bg-white/10 p-5">
-        <p class="text-white font-bold text-lg">Zona Norte</p>
-        <p class="text-sm text-blue-100">cobertura de atención</p>
-      </div>
-      <div class="border border-white/25 bg-white/10 p-5">
-        <p class="text-white font-bold text-lg">8 a 18 hs</p>
-        <p class="text-sm text-blue-100">horario de atención</p>
-      </div>
+    <div class="ciudad" data-escena="ciudad">
+      <button class="pausa" type="button" data-pausa hidden>Pausar animación</button>
     </div>
   </div>
 </section>
 
-<!-- EMPRESAS — fondo blanco -->
-<section id="empresas" class="py-24 bg-white">
-  <div class="mx-auto max-w-7xl px-6">
-    <p class="text-brand-500 font-semibold tracking-wide text-sm uppercase mb-3">01 / Empresas</p>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 max-w-2xl">Soporte IT para pymes, depósitos y centros logísticos</h2>
-    <p class="mt-4 max-w-2xl text-slate-600">
-      Zona Norte concentra una de las mayores densidades de distribuidoras y operaciones logísticas del país. TG Systems se encarga de los equipos que sostienen esa operación día a día.
-    </p>
-
-    <div class="mt-12 grid md:grid-cols-3 gap-6">
-      <div class="border border-slate-200 bg-slate-50 p-6">
-        <h3 class="text-brand-900 font-bold mb-2">Equipos de oficina</h3>
-        <p class="text-sm text-slate-600">Puesta a punto, mantenimiento y armado a pedido de PCs y notebooks, incluyendo instalación de Windows con licencia original y Office (local o Microsoft 365).</p>
-      </div>
-      <div class="border border-slate-200 bg-slate-50 p-6">
-        <h3 class="text-brand-900 font-bold mb-2">Redes de oficina</h3>
-        <p class="text-sm text-slate-600">Instalación y mantenimiento de redes para que tu operación no dependa de una conexión inestable.</p>
-      </div>
-      <div class="border border-slate-200 bg-slate-50 p-6">
-        <h3 class="text-brand-900 font-bold mb-2">Diagnóstico y reparación</h3>
-        <p class="text-sm text-slate-600">Diagnóstico técnico y reparación de los equipos que ya tenés instalados, incluyendo PCs operativas con sistemas de gestión de depósito (WMS), con presupuesto previo.</p>
-      </div>
-    </div>
-
-    <!-- Tecnologías / stack -->
-    <div class="mt-16">
-      <h3 class="text-sm font-bold uppercase tracking-wide text-brand-900 mb-4">Tecnologías con las que trabajamos</h3>
-      <div class="flex flex-wrap gap-2">
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Microsoft 365</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Entra ID / Azure AD</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Google Workspace</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Jamf Pro</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Microsoft Intune</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Active Directory</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Redes — TCP/IP, DNS, DHCP, VPN</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">CCTV y control de accesos</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Automatización — PowerShell, Python, n8n</span>
-        <span class="border border-brand-200 bg-brand-50 text-brand-700 text-sm font-medium px-3 py-1.5">Procesos ISO 27001 / ISO 9001</span>
-      </div>
+<!-- EMPRESAS -->
+<section id="empresas" class="seccion">
+  <div class="ancho">
+    <h2>Todo lo que tu oficina enchufa</h2>
+    <p class="bajada">Nos ocupamos de los equipos, la red y las cuentas, para que nadie del estudio tenga que hacer de técnico.</p>
+    <div class="empresas">
+      <ul class="servicios">
+        <li class="activo">
+          <h3><button type="button" data-servicio="equipos" aria-expanded="true">Equipos de oficina</button></h3>
+          <div class="detalle"><div>
+            <p>Puesta a punto, mantenimiento y armado a pedido de PCs y notebooks, con Windows original y Office.</p>
+            <p class="con">Windows, Office, Intune, Jamf Pro</p>
+          </div></div>
+        </li>
+        <li>
+          <h3><button type="button" data-servicio="redes" aria-expanded="false">Redes</button></h3>
+          <div class="detalle"><div>
+            <p>Instalación y mantenimiento de la red, para que tu trabajo no dependa de una conexión inestable.</p>
+            <p class="con">TCP/IP, DNS, DHCP, VPN, CCTV y control de accesos</p>
+          </div></div>
+        </li>
+        <li>
+          <h3><button type="button" data-servicio="cuentas" aria-expanded="false">Cuentas y correo</button></h3>
+          <div class="detalle"><div>
+            <p>Cada persona con su usuario, su correo y sus permisos. Cuando alguien entra o se va, se resuelve en un solo lugar.</p>
+            <p class="con">Microsoft 365, Entra ID, Google Workspace, Active Directory</p>
+          </div></div>
+        </li>
+        <li>
+          <h3><button type="button" data-servicio="reparacion" aria-expanded="false">Diagnóstico y reparación</button></h3>
+          <div class="detalle"><div>
+            <p>Revisamos y reparamos los equipos que ya tenés, siempre con presupuesto previo. También PCs operativas con sistemas de depósito (WMS).</p>
+          </div></div>
+        </li>
+      </ul>
+      <div class="oficina" data-escena="oficina"></div>
     </div>
   </div>
 </section>
 
-<!-- PARTICULARES — fondo azul -->
-<section id="particulares" class="py-24 bg-brand-500">
-  <div class="mx-auto max-w-7xl px-6">
-    <p class="text-blue-100 font-semibold tracking-wide text-sm uppercase mb-3">02 / Particulares</p>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white max-w-2xl">También reparamos tu PC o notebook</h2>
-    <p class="mt-4 max-w-2xl text-blue-50">
-      Mismo estándar técnico que usamos para empresas, aplicado a tu equipo personal.
-    </p>
-    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <div class="border border-white/25 p-5 text-center flex items-center justify-center min-h-[104px]">
-        <p class="text-white font-semibold">Reparación de PCs</p>
-      </div>
-      <div class="border border-white/25 p-5 text-center flex items-center justify-center min-h-[104px]">
-        <p class="text-white font-semibold">Reparación de notebooks</p>
-      </div>
-      <div class="border border-white/25 p-5 text-center flex items-center justify-center min-h-[104px]">
-        <p class="text-white font-semibold">Armado a pedido</p>
-      </div>
-      <div class="border border-white/25 p-5 text-center flex items-center justify-center min-h-[104px]">
-        <p class="text-white font-semibold">Windows con licencia + Office</p>
-      </div>
-      <div class="border border-white/25 p-5 text-center flex items-center justify-center min-h-[104px]">
-        <p class="text-white font-semibold">Diagnóstico previo</p>
-      </div>
+<!-- PARTICULARES -->
+<section id="particulares" class="seccion particulares">
+  <div class="ancho">
+    <div class="notebook" data-escena="notebook"></div>
+    <div>
+      <h2>También reparamos tu PC o notebook</h2>
+      <p class="bajada">El mismo cuidado que ponemos en una oficina, para tu equipo de casa.</p>
+      <ul class="trabajos">
+        <li><h3>Reparación de PCs y notebooks</h3>Primero el diagnóstico, después el presupuesto. Vos decidís si seguimos.</li>
+        <li><h3>Actualización de hardware</h3>Más memoria o un disco nuevo antes de pensar en comprar otra máquina.</li>
+        <li><h3>Formateo, Windows y Office</h3>Instalación con licencia original.</li>
+        <li><h3>Armado a pedido</h3>Una PC pensada para lo que la vas a usar.</li>
+      </ul>
+      <a class="boton luz" href="#contacto" data-tipo="Particular">Contanos qué le pasa</a>
     </div>
   </div>
 </section>
 
-<!-- PRECIOS — fondo blanco -->
-<section id="precios" class="py-24 bg-white">
-  <div class="mx-auto max-w-7xl px-6">
-    <p class="text-brand-500 font-semibold tracking-wide text-sm uppercase mb-3">03 / Precios</p>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 max-w-2xl">Precios de referencia</h2>
-    <p class="mt-4 max-w-2xl text-slate-600">
-      Valores orientativos para Zona Norte. El presupuesto final se confirma siempre después del diagnóstico, y el costo del diagnóstico se descuenta del total si aceptás el trabajo.
-    </p>
-
-    <div class="mt-10 overflow-x-auto border border-slate-200">
-      <table class="w-full text-left text-sm">
-        <thead class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wide">
-          <tr>
-            <th class="px-6 py-4">Servicio</th>
-            <th class="px-6 py-4">Desde</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-200">
-          <tr><td class="px-6 py-4 text-brand-900 font-medium">Diagnóstico técnico</td><td class="px-6 py-4 text-slate-600">$18.000 <span class="text-slate-400">(se descuenta si aceptás el presupuesto)</span></td></tr>
-          <tr><td class="px-6 py-4 text-brand-900 font-medium">Formateo + instalación de sistema operativo</td><td class="px-6 py-4 text-slate-600">$60.000</td></tr>
-          <tr><td class="px-6 py-4 text-brand-900 font-medium">Windows con licencia original + Office (local o M365)</td><td class="px-6 py-4 text-slate-600">Consultar (según licencia)</td></tr>
-          <tr><td class="px-6 py-4 text-brand-900 font-medium">Reparaciones y actualizaciones de hardware</td><td class="px-6 py-4 text-slate-600">Desde $40.000</td></tr>
-          <tr><td class="px-6 py-4 text-brand-900 font-medium">Armado de PC a pedido</td><td class="px-6 py-4 text-slate-600">Desde $85.000</td></tr>
-          <tr><td class="px-6 py-4 text-brand-900 font-medium">Equipos, redes y soporte para empresas (oficinas y depósitos con WMS)</td><td class="px-6 py-4 text-slate-600">A medida — presupuesto sin cargo</td></tr>
+<!-- PRECIOS -->
+<section id="precios" class="seccion">
+  <div class="ancho precios">
+    <div>
+      <h2>Precios de referencia</h2>
+      <p class="bajada">El presupuesto final se confirma siempre después del diagnóstico. Si aceptás el trabajo, el diagnóstico se descuenta del total.</p>
+    </div>
+    <div>
+      <table class="boleta">
+        <tbody>
+          <tr><th scope="row">Diagnóstico técnico<small>Se descuenta si aceptás el presupuesto</small></th><td>$18.000</td></tr>
+          <tr><th scope="row">Formateo e instalación del sistema operativo</th><td><span>desde</span>$60.000</td></tr>
+          <tr><th scope="row">Reparaciones y actualizaciones de hardware</th><td><span>desde</span>$40.000</td></tr>
+          <tr><th scope="row">Armado de PC a pedido</th><td><span>desde</span>$85.000</td></tr>
+          <tr><th scope="row">Windows original y Office<small>Office local o Microsoft 365</small></th><td>según licencia</td></tr>
+          <tr><th scope="row">Equipos, redes y soporte para empresas<small>Presupuesto sin cargo</small></th><td>a medida</td></tr>
         </tbody>
       </table>
-    </div>
-    <p class="mt-4 text-xs text-slate-400">Valores de referencia de mercado para Zona Norte, sujetos a actualización por inflación. No incluyen repuestos ni licencias, que se cotizan aparte según el caso. ¿Buscás algo que no está en la lista? Consultanos, cotizamos cualquier trabajo.</p>
-  </div>
-</section>
-
-<!-- POR QUÉ ELEGIRNOS — fondo azul -->
-<section id="nosotros" class="py-24 bg-brand-500">
-  <div class="mx-auto max-w-7xl px-6">
-    <p class="text-blue-100 font-semibold tracking-wide text-sm uppercase mb-3">04 / Por qué elegirnos</p>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white max-w-2xl">Un solo responsable, de punta a punta</h2>
-    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div>
-        <h3 class="text-white font-bold mb-2">Garantía hasta 90 días</h3>
-        <p class="text-sm text-blue-100">Sobre el trabajo realizado, según el tipo de reparación.</p>
-      </div>
-      <div>
-        <h3 class="text-white font-bold mb-2">Presupuesto sin cargo</h3>
-        <p class="text-sm text-blue-100">Diagnosticamos antes de cobrar cualquier reparación.</p>
-      </div>
-      <div>
-        <h3 class="text-white font-bold mb-2">Enfoque técnico</h3>
-        <p class="text-sm text-blue-100">Trabajo prolijo y documentado, sin vueltas ni relleno comercial.</p>
-      </div>
-      <div>
-        <h3 class="text-white font-bold mb-2">Empresas y particulares</h3>
-        <p class="text-sm text-blue-100">La misma calidad de servicio, adaptada a la escala de cada cliente.</p>
-      </div>
-    </div>
-
-    <!-- Cómo trabajamos -->
-    <div class="mt-20">
-      <h3 class="text-2xl font-bold text-white mb-8">Cómo trabajamos</h3>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="border border-white/25 p-6">
-          <p class="text-blue-100 font-bold text-sm mb-2">01</p>
-          <p class="text-white font-semibold mb-1">Contacto</p>
-          <p class="text-sm text-blue-100">Nos escribís por WhatsApp o el formulario y nos contás qué necesitás.</p>
-        </div>
-        <div class="border border-white/25 p-6">
-          <p class="text-blue-100 font-bold text-sm mb-2">02</p>
-          <p class="text-white font-semibold mb-1">Diagnóstico</p>
-          <p class="text-sm text-blue-100">Coordinamos revisión del equipo o relevamiento de la necesidad.</p>
-        </div>
-        <div class="border border-white/25 p-6">
-          <p class="text-blue-100 font-bold text-sm mb-2">03</p>
-          <p class="text-white font-semibold mb-1">Presupuesto</p>
-          <p class="text-sm text-blue-100">Te confirmamos alcance y costo antes de avanzar con cualquier trabajo.</p>
-        </div>
-        <div class="border border-white/25 p-6">
-          <p class="text-blue-100 font-bold text-sm mb-2">04</p>
-          <p class="text-white font-semibold mb-1">Solución</p>
-          <p class="text-sm text-blue-100">Ejecutamos el trabajo y coordinamos entrega o puesta en marcha.</p>
-        </div>
-      </div>
+      <p class="nota">Valores orientativos para Zona Norte, sujetos a actualización por inflación. No incluyen repuestos ni licencias, que se cotizan aparte. ¿Buscás algo que no está en la lista? Consultanos.</p>
     </div>
   </div>
 </section>
 
-<!-- FAQ — fondo blanco -->
-<section class="py-24 bg-white">
-  <div class="mx-auto max-w-4xl px-6">
-    <p class="text-brand-500 font-semibold tracking-wide text-sm uppercase mb-3">05 / Preguntas frecuentes</p>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 mb-10">Preguntas frecuentes</h2>
-    <div class="space-y-4" id="faq"></div>
+<!-- CÓMO TRABAJAMOS -->
+<section class="seccion metodo">
+  <div class="ancho">
+    <h2>Nada se toca sin tu visto bueno</h2>
+    <ol class="pasos">
+      <li><h3>Nos escribís</h3><p>Por WhatsApp o con el formulario. Contanos qué pasa o qué necesitás.</p></li>
+      <li><h3>Revisamos</h3><p>Coordinamos la revisión del equipo o una visita a la oficina.</p></li>
+      <li><h3>Presupuestamos</h3><p>Te confirmamos alcance y costo antes de avanzar.</p></li>
+      <li><h3>Queda andando</h3><p>Hacemos el trabajo y coordinamos la entrega, con hasta 90 días de garantía según la reparación.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- CONTACTO — fondo azul -->
-<section id="contacto" class="py-24 bg-brand-500">
-  <div class="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-16">
+<!-- NOSOTROS -->
+<section id="nosotros" class="seccion">
+  <div class="ancho quien">
     <div>
-      <p class="text-blue-100 font-semibold tracking-wide text-sm uppercase mb-3">06 / Contacto</p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Contanos qué necesitás</h2>
-      <p class="text-blue-50 mb-8 max-w-md">Respondemos por WhatsApp de 8 a 18 hs. También podés escribirnos por el formulario o por Instagram.</p>
-      <div class="space-y-4 text-sm">
-        <a href="https://wa.me/5491167938739" target="_blank" rel="noopener" class="flex items-center gap-3 text-white hover:text-blue-100 transition">
-          <span class="inline-flex h-9 w-9 items-center justify-center bg-white/10 border border-white/25">📱</span>
-          WhatsApp — 11 6793-8739
-        </a>
-        <a href="mailto:taielgonz@gmail.com" class="flex items-center gap-3 text-white hover:text-blue-100 transition">
-          <span class="inline-flex h-9 w-9 items-center justify-center bg-white/10 border border-white/25">✉️</span>
-          taielgonz@gmail.com
-        </a>
-        <a href="https://instagram.com/tgsystems" target="_blank" rel="noopener" class="flex items-center gap-3 text-white hover:text-blue-100 transition">
-          <span class="inline-flex h-9 w-9 items-center justify-center bg-white/10 border border-white/25">📷</span>
-          @tgsystems
-        </a>
-        <p class="flex items-center gap-3 text-blue-100">
-          <span class="inline-flex h-9 w-9 items-center justify-center bg-white/10 border border-white/25">🕒</span>
-          Lunes a viernes, 8 a 18 hs
-        </p>
-        <p class="flex items-center gap-3 text-blue-100">
-          <span class="inline-flex h-9 w-9 items-center justify-center bg-white/10 border border-white/25">📍</span>
-          Zona Norte, Buenos Aires
-        </p>
-      </div>
+      <h2>Hablás con quien sabe del tema</h2>
+      <p class="bajada">Soy Taiel, fundador de TG Systems. Trabajo administrando los sistemas de empresas internacionales: equipos, cuentas, permisos y seguridad.</p>
+      <p class="bajada">TG Systems lleva esa forma de trabajar, prolija y documentada, a las oficinas de Zona Norte.</p>
     </div>
+    <ul class="hechos">
+      <li><b>Más de 1.000 equipos administrados</b>con Microsoft Intune y Jamf Pro</li>
+      <li><b>Microsoft 365 Administrator Expert</b>certificación personal de Taiel (MS-102)</li>
+      <li><b>Identity and Access Administrator</b>certificación personal de Taiel (SC-300)</li>
+    </ul>
+  </div>
+</section>
 
-    <form id="contactForm" class="border border-white/20 bg-white p-8 space-y-5">
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Nombre *</label>
-        <input required name="nombre" type="text" class="w-full bg-slate-50 border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500" placeholder="Tu nombre" />
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Empresa (opcional)</label>
-        <input name="empresa" type="text" class="w-full bg-slate-50 border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500" placeholder="Nombre de tu empresa" />
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Teléfono *</label>
-        <input required name="telefono" type="tel" class="w-full bg-slate-50 border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500" placeholder="Tu número de contacto" />
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Tipo de consulta *</label>
-        <select required name="tipo" class="w-full bg-slate-50 border border-slate-300 px-4 py-2.5 text-slate-900 focus:outline-none focus:border-brand-500">
-          <option value="">Seleccioná una opción</option>
-          <option value="Empresa">Soy una empresa</option>
-          <option value="Particular">Soy un particular</option>
-        </select>
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Mensaje *</label>
-        <textarea required name="mensaje" rows="4" class="w-full bg-slate-50 border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500" placeholder="Contanos qué necesitás"></textarea>
-      </div>
-      <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 px-6 py-3 font-semibold text-white transition">
-        Enviar por WhatsApp
-      </button>
-      <p class="text-xs text-slate-400">Al enviar, se abre WhatsApp con tu consulta ya redactada para que la confirmes y envíes.</p>
+<!-- ZONA -->
+<section id="ubicacion" class="seccion zona">
+  <div class="ancho">
+    <div class="cabecera">
+      <h2>De Vicente&nbsp;López a&nbsp;Tigre</h2>
+      <p>Nuestra base está entre Vicente López, Olivos y La Lucila. En el resto de Zona Norte coordinamos retiro, entrega y visitas caso por caso.</p>
+    </div>
+    <ol class="ramal" aria-label="Localidades">
+      <li class="base">Vicente López</li><li class="base">Olivos</li><li class="base">La Lucila</li><li>Martínez</li><li>Acassuso</li><li>San Isidro</li><li>Béccar</li><li>Victoria</li><li>Virreyes</li><li>San Fernando</li><li>Carupá</li><li>Tigre</li>
+      <li class="tren" role="presentation" style="padding:0"><svg viewBox="0 0 172 46" aria-hidden="true"><path d="M4 8h150q12 0 14 18v12H4z" fill="#fff" stroke="#16406b" stroke-width="2.5"/><path d="M4 27h164v7H4z" fill="#235488"/><path d="M14 14h18v9H14zM54 14h18v9H54zM94 14h18v9H94zM146 14h10q5 0 7 9h-17z" fill="#ffc94f"/><path d="M37 13h12v23H37zM77 13h12v23H77zM118 13h12v23h-12z" fill="#c9d6e1"/><g fill="#11283f"><circle cx="24" cy="40" r="5"/><circle cx="42" cy="40" r="5"/><circle cx="128" cy="40" r="5"/><circle cx="146" cy="40" r="5"/></g></svg></li>
+    </ol>
+  </div>
+  <div class="rio"><p class="ancho">Río de la Plata</p></div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="seccion">
+  <div class="ancho preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details open><summary>¿Atienden empresas y también particulares?</summary><p>Sí. El foco principal es el soporte a oficinas y pymes de Zona Norte, pero también reparamos PCs y notebooks de particulares.</p></details>
+      <details><summary>¿El diagnóstico tiene costo?</summary><p>El diagnóstico de un equipo cuesta $18.000 y se descuenta del total si aceptás el trabajo. Para empresas, el presupuesto de equipos, redes y soporte es sin cargo.</p></details>
+      <details><summary>¿Instalan Windows con licencia original?</summary><p>Sí, y podés sumar Office local o Microsoft 365 según lo que necesites. Las licencias se cotizan aparte.</p></details>
+      <details><summary>¿Qué garantía tienen las reparaciones?</summary><p>Hasta 90 días sobre el trabajo realizado, según el tipo de reparación.</p></details>
+      <details><summary>¿Cómo se coordina el retiro y la entrega del equipo?</summary><p>Se coordina caso por caso según tu ubicación dentro de Zona Norte. Escribinos y lo vemos juntos.</p></details>
+      <details><summary>¿Trabajan con sistemas WMS para depósitos?</summary><p>Sí, damos soporte técnico a las PCs operativas que corren sistemas de gestión de depósito (WMS), buscando minimizar el tiempo de parada de tu operación.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="seccion contacto">
+  <div class="ancho">
+    <div>
+      <h2>Contanos qué necesitás</h2>
+      <p class="bajada">Completá el formulario y se abre WhatsApp con tu consulta ya escrita, lista para enviar.</p>
+      <dl class="vias">
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5491167938739" target="_blank" rel="noopener">11 6793-8739</a></dd></div>
+        <div><dt>Correo</dt><dd><a href="mailto:taielgonz@gmail.com">taielgonz@gmail.com</a></dd></div>
+        <div><dt>Horario</dt><dd>Lunes a viernes, de 8 a 18 h</dd></div>
+      </dl>
+    </div>
+    <form id="contactForm">
+      <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required /></div>
+      <div><label for="empresa">Empresa <span>(opcional)</span></label><input id="empresa" name="empresa" type="text" autocomplete="organization" /></div>
+      <div><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required /></div>
+      <div><label for="tipo">Tipo de consulta</label><select id="tipo" name="tipo" required><option value="">Elegí una opción</option><option value="Empresa">Soy una empresa</option><option value="Particular">Soy un particular</option></select></div>
+      <div class="todo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="4" required></textarea></div>
+      <button class="boton todo" type="submit">Enviar por WhatsApp</button>
     </form>
   </div>
 </section>
+</main>
 
-<!-- UBICACIÓN — fondo blanco -->
-<section id="ubicacion" class="py-24 bg-white">
-  <div class="mx-auto max-w-7xl px-6">
-    <p class="text-brand-500 font-semibold tracking-wide text-sm uppercase mb-3">07 / Dónde estamos</p>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-900 max-w-2xl">Damos servicio en toda Zona Norte</h2>
-    <p class="mt-4 max-w-2xl text-slate-600">
-      Coordinamos retiro, entrega y visitas caso por caso, dentro de Zona Norte.
-    </p>
-  </div>
-</section>
-
-<!-- FOOTER — fondo blanco -->
-<footer class="border-t border-slate-200 py-10 bg-white">
-  <div class="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-    <p>© <span id="year"></span> TG Systems — Zona Norte, Buenos Aires, Argentina.</p>
-    <div class="flex items-center gap-6">
-      <a href="https://instagram.com/tgsystems" target="_blank" rel="noopener" class="nav-link hover:text-brand-500">Instagram</a>
-      <a href="https://wa.me/5491167938739" target="_blank" rel="noopener" class="nav-link hover:text-brand-500">WhatsApp</a>
-    </div>
+<footer class="pie">
+  <div class="ancho">
+    <img src="assets/logo.webp" width="440" height="179" alt="TG Systems" />
+    <p>© <span id="anio">2026</span> TG Systems. Zona Norte, Buenos Aires, Argentina.</p>
+    <nav aria-label="Redes">
+      <a href="https://instagram.com/tgsystems" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5491167938739" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
   </div>
 </footer>
 
-<!-- FLOATING CTAs -->
-<div id="floatWrap" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 transition-all duration-300">
-  <a href="#contacto" class="btn-float"><span>Formulario</span></a>
-  <a href="https://wa.me/5491167938739" target="_blank" rel="noopener" aria-label="WhatsApp"
-     class="flex h-14 w-14 items-center justify-center transition hover:scale-105">
-    <img src="assets/WhatsApp_icon.png" alt="WhatsApp" class="h-full w-full drop-shadow-lg" />
-  </a>
-</div>
+<a id="flota" class="oculto" href="https://wa.me/5491167938739" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><img src="assets/WhatsApp_icon.png" alt="" /></a>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-
-  const faqs = [
-    ['¿Atienden empresas y también particulares?', 'Sí. El foco principal es el soporte a empresas y depósitos de Zona Norte, pero también reparamos PCs y notebooks de particulares.'],
-    ['¿Trabajan con sistemas WMS para depósitos?', 'Sí, damos soporte técnico a las PCs operativas que corren sistemas de gestión de depósito (WMS), buscando minimizar el tiempo de parada de tu operación.'],
-    ['¿Instalan Windows con licencia original?', 'Sí, todas nuestras instalaciones incluyen licencia original de Windows, y podés sumar Office local o Microsoft 365 según lo que necesites.'],
-    ['¿Qué garantía tienen las reparaciones?', 'Hasta 90 días sobre el trabajo realizado, según el tipo de reparación.'],
-    ['¿Cómo se coordina el retiro y entrega del equipo?', 'Se coordina caso por caso según tu ubicación dentro de Zona Norte — nos contactás y lo vemos juntos.'],
-    ['¿Cómo pido un presupuesto?', 'Por WhatsApp, por el formulario de contacto, o por Instagram. El diagnóstico y presupuesto no tienen cargo.'],
-  ];
-  const faqContainer = document.getElementById('faq');
-  faqs.forEach(([q, a]) => {
-    const item = document.createElement('div');
-    item.className = 'border border-slate-200 bg-slate-50 overflow-hidden';
-    item.innerHTML = `
-      <button class="faq-toggle w-full flex items-center justify-between gap-4 px-6 py-5 text-left text-brand-900 font-semibold">
-        <span>${q}</span>
-        <span class="faq-icon text-brand-500 text-xl leading-none">+</span>
-      </button>
-      <div class="faq-panel hidden px-6 pb-5 text-sm text-slate-600">${a}</div>
-    `;
-    faqContainer.appendChild(item);
-  });
-  faqContainer.addEventListener('click', (e) => {
-    const btn = e.target.closest('.faq-toggle');
-    if (!btn) return;
-    const panel = btn.nextElementSibling;
-    const icon = btn.querySelector('.faq-icon');
-    const isOpen = !panel.classList.contains('hidden');
-    panel.classList.toggle('hidden');
-    icon.textContent = isOpen ? '+' : '–';
-  });
-
-  document.getElementById('contactForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const data = new FormData(this);
-    const nombre = data.get('nombre');
-    const empresa = data.get('empresa');
-    const telefono = data.get('telefono');
-    const tipo = data.get('tipo');
-    const mensaje = data.get('mensaje');
-    let text = `Hola TG Systems! Soy ${nombre}`;
-    if (empresa) text += ` de ${empresa}`;
-    text += `. Tel: ${telefono}. Tipo de consulta: ${tipo}. Mensaje: ${mensaje}`;
-    window.open('https://wa.me/5491167938739?text=' + encodeURIComponent(text), '_blank');
-  });
-
-  // Ocultar los botones flotantes cuando la sección de contacto está en pantalla
-  const floatWrap = document.getElementById('floatWrap');
-  const contactSection = document.getElementById('contacto');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      floatWrap.classList.toggle('float-hidden', entry.isIntersecting);
-    });
-  }, { threshold: 0.15 });
-  observer.observe(contactSection);
-</script>
-
+<script src="assets/scenes.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
