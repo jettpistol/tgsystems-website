@@ -43,6 +43,9 @@ Servicios · Para quién · Cómo trabajamos · Equipo · Preguntas · **Escribi
 - **Debajo de los botones:** Primera visita y presupuesto sin cargo · Factura · 90 días de garantía sobre la mano de obra
 - **Mensaje de WhatsApp ya escrito:** Hola, TG Systems. Quiero coordinar una primera visita para mi oficina.
 
+- **Globos de la ilustración:** Estudio contable: Computadoras listas · Estudio jurídico: Archivos con respaldo · Inmobiliaria: Correo y permisos en orden · Profesional: Notebook reparada. Son ejemplos, no clientes.
+- **Para diseño:** el edificio con el cartel TG parece un local a la calle, y no tenemos. Conviene cambiarlo.
+
 ### Servicios
 
 **H2:** Tres cosas que tienen que funcionar todos los días
@@ -111,8 +114,8 @@ Para diseño:
 ### Zona
 
 **H2:** De Vicente López a Tigre
-**Texto:** Vamos a oficinas de Vicente López, San Isidro, San Fernando y Tigre. No tenemos local a la calle: las visitas se coordinan por WhatsApp.
-**Localidades:** Vicente López, Olivos, La Lucila, Florida, Munro, Martínez, Acassuso, San Isidro, Béccar, Boulogne, Victoria, Virreyes, San Fernando, Tigre.
+**Texto:** Vamos a oficinas de Vicente López, San Isidro, San Fernando y Tigre, también en Florida, Munro y Boulogne. No tenemos local a la calle: las visitas se coordinan por WhatsApp.
+**Estaciones del dibujo del tren:** Vicente López, Olivos, La Lucila, Martínez, Acassuso, San Isidro, Béccar, Victoria, Virreyes, San Fernando, Carupá, Tigre. Todas iguales, sin marcar una base.
 
 Sin mapa con un punto fijo y sin dirección.
 
