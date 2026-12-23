@@ -1,7 +1,7 @@
 // Ilustraciones de TG Systems, dibujadas en código (SVG isométrico, sin imágenes ni librerías).
-// - ciudad():  la moto sale del taller y va encendiendo oficinas (hero)
-// - oficina(): la oficina con las cuatro partes que atendemos (sección Empresas)
-// - notebook(): la notebook que se desarma (sección Particulares)
+// - ciudad():   nuestro auto recorre la cuadra; cada edificio se enciende al pasarle el mouse (hero)
+// - oficina():  la oficina y sus cuatro partes, unidas a los textos de al lado (sección Empresas)
+// - notebook(): la notebook que se desarma al bajar (sección Particulares)
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const K = 0.866;
@@ -73,16 +73,14 @@
   // ── Hero: la cuadra ────────────────────────────────────────
   function ciudad(caja0) {
     const noche = document.documentElement.classList.contains('noche');
+    caja0.querySelectorAll('svg, .globo').forEach((n) => n.remove());
     const svg = el('svg', { viewBox: '0 0 860 676', 'aria-hidden': 'true' }, caja0);
     const L = lapiz(30, 378, 178, noche);
     const { P, tono, poli, plano, caja, cara, ventanas, cartel, arbol } = L;
     const JACARANDA = '#9a86d1', VERDE = '#6fa287';
 
-    // Base: vereda, río y asfalto
+    // Base: vereda y asfalto
     const suelo = el('g', {}, svg);
-    caja(suelo, 16.4, 0, -0.7, 1.9, 12, 0.35, '#c4a67c', '#d3b88f'); // el río, color de león
-    [[16.8, 2, 2.2], [17.4, 5.4, 1.6], [16.9, 8.8, 2]].forEach(([x, y, l]) =>
-      poli(suelo, [[x, y, -0.35], [x + 0.08, y, -0.35], [x + 0.08, y + l, -0.35], [x, y + l, -0.35]], tono('#e5d1b0')));
     caja(suelo, 0, 0, -0.7, 16.4, 12, 0.7, '#a9bccd', '#eef3f7');
     plano(suelo, 0, 5, 16.4, 1.8, 0, '#a5b6c6');
     plano(suelo, 7, 0, 1.8, 12, 0, '#a5b6c6');
@@ -173,213 +171,335 @@
     const capa = el('g', {}, svg);
     cosas.forEach((c) => capa.appendChild(c.g));
 
-    // La moto: silueta de perfil, apoyada en el plano por el que viaja
-    const moto = el('g', { class: 'moto' });
-    const s = el('g', {}, moto);
-    el('ellipse', { cx: 0, cy: 0, rx: 17, ry: 3, fill: '#16304d', opacity: 0.25 }, s);
-    [-10, 10].forEach((cx) => { el('circle', { cx, cy: -5, r: 5, fill: '#16304d' }, s); el('circle', { cx, cy: -5, r: 2, fill: '#c6d3de' }, s); });
-    el('path', { d: 'M-12 -10 L2 -10 L5 -6 L9 -16 L12 -16 L11 -7 L5 -4 L-8 -5 Z', fill: '#c2694a' }, s);
-    el('path', { d: 'M-3 -11 L4 -12 L4 -5', fill: 'none', stroke: '#16304d', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s);
-    el('path', { d: 'M-4 -11 L-3 -23 L3 -23 L4 -13 Z', fill: '#235488' }, s);
-    el('path', { d: 'M1 -21 L9 -17', stroke: '#235488', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
-    el('circle', { cx: 1, cy: -28, r: 5, fill: '#ffffff', stroke: '#16304d', 'stroke-width': 1 }, s);
-    el('path', { d: 'M2 -30 h4 v3 h-4 z', fill: '#16304d' }, s);
-    el('rect', { x: -17, y: -24, width: 11, height: 12, fill: '#ffc94f', stroke: '#16304d', 'stroke-width': 1 }, s);
-    capa.appendChild(moto);
-
-    const orientar = { '+x': `${K},.5`, '-x': `${-K},-.5`, '+y': `${-K},.5`, '-y': `${K},-.5` };
-    const poner = (x, y, dir) => {
+    // Nuestro auto, armado una vez por dirección. Se dibuja centrado en 0,0 y después se traslada.
+    const [cx0, cy0] = P(0, 0);
+    const logo = document.querySelector('.cabeza img').src;
+    const auto = el('g', { class: 'auto' });
+    const armar = (eje, s) => {
+      const g = el('g', { visibility: 'hidden' }, auto);
+      const A = 0.42; // medio ancho
+      const bloque = (a, b, z, h, m, c, techo) => {
+        const [d, h2] = s > 0 ? [a, b] : [-b, -a];
+        eje === 'x' ? caja(g, d, -m, z, h2 - d, m * 2, h, c, techo) : caja(g, -m, d, z, m * 2, h2 - d, h, c, techo);
+      };
+      const lado = eje === 'x' ? 'y' : 'x';
+      const costado = (a, b, z0, z1, c) => { const [d, h] = s > 0 ? [a, b] : [-b, -a]; cara(g, lado, A + 0.005, d, h, z0, z1, c); };
+      const frente = (a, b, z0, z1, c, fin) => cara(g, eje, fin, a, b, z0, z1, c);
+      const azul = '#2465a8', vidrio = noche ? '#31577c' : '#bfe0f5';
+      const [sx, sy] = P(0, 0);
+      el('ellipse', { cx: sx, cy: sy + 3, rx: 36, ry: 17, fill: '#11283f', opacity: 0.16 }, g);
+      const capot = () => bloque(0.62, 1.15, 0.16, 0.42, A, azul);
+      const cabina = () => bloque(-1.15, 0.62, 0.16, 1, A, azul, '#4b86c2');
+      if (s > 0) { cabina(); capot(); } else { capot(); cabina(); }
+      costado(0.12, 0.54, 0.66, 1.04, vidrio);
+      if (s > 0) {
+        frente(-0.35, 0.35, 0.64, 1.06, vidrio, 0.625);
+        frente(-0.38, -0.2, 0.34, 0.48, '#ffe08a', 1.155);
+        frente(0.2, 0.38, 0.34, 0.48, '#ffe08a', 1.155);
+      } else {
+        frente(-0.33, 0.33, 0.68, 1.04, vidrio, 1.155);
+        frente(-0.4, -0.28, 0.36, 0.56, '#e0523f', 1.155);
+        frente(0.28, 0.4, 0.36, 0.56, '#e0523f', 1.155);
+      }
+      const sesgo = (a, z) => {
+        const [tx, ty] = eje === 'x' ? P(a, A + 0.01, z) : P(A + 0.01, a, z);
+        return `matrix(${K} ${eje === 'x' ? 0.5 : -0.5} 0 1 ${tx} ${ty})`;
+      };
+      [-0.72, 0.72].forEach((a) => {
+        el('circle', { r: 6.4, fill: '#11283f', transform: sesgo(a, 0.2) }, g);
+        el('circle', { r: 2.6, fill: '#c6d3de', transform: sesgo(a, 0.2) }, g);
+      });
+      // El logo va en el costado, siempre derecho
+      const largo = 1.2, desde = s > 0 ? -1.12 : -0.08;
+      const ini = eje === 'x' ? desde : desde + largo;
+      el('image', { href: logo, width: largo * 30, height: (largo * 30 * 179) / 440, transform: sesgo(ini, 1.02), class: 'logo-auto' }, g);
+      return g;
+    };
+    const vistas = { '+x': armar('x', 1), '-x': armar('x', -1), '+y': armar('y', 1), '-y': armar('y', -1) };
+    capa.appendChild(auto);
+    let dirAntes = '';
+    const poner = (x, y, dir, alfa) => {
       const [a, b] = P(x, y);
-      s.setAttribute('transform', `matrix(${orientar[dir]},0,1,${a},${b}) scale(1.4)`);
+      auto.setAttribute('transform', `translate(${(a - cx0).toFixed(1)} ${(b - cy0).toFixed(1)})`);
+      auto.setAttribute('opacity', alfa.toFixed(2));
+      if (dir !== dirAntes) {
+        for (const d in vistas) vistas[d].setAttribute('visibility', d === dir ? 'visible' : 'hidden');
+        dirAntes = dir;
+      }
       const sig = cosas.find((c) => c.prof > x + y);
       const ref = sig ? sig.g : null;
-      if (moto.nextSibling !== ref) capa.insertBefore(moto, ref);
+      if (auto.nextSibling !== ref) capa.insertBefore(auto, ref);
     };
 
-    // Globos de texto (HTML, para que se lean igual en el celular)
+    // Cada edificio se enciende al señalarlo (o al tocarlo) y se apaga al salir
     const globo = document.createElement('p');
     globo.className = 'globo';
     caja0.appendChild(globo);
-    const avisar = (parada) => {
-      const [a, b] = P(...parada.globo);
-      globo.style.left = `${(a / 860) * 100}%`;
-      globo.style.top = `${(b / 676) * 100}%`;
-      globo.innerHTML = `<b>${parada.nombre}</b>${parada.texto}`;
-      globo.classList.add('visible');
+    const lugares = [
+      [contable, [4.9, 3, 4.3], 'Estudio contable', 'PC de facturación lista'],
+      [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Archivos con respaldo'],
+      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Red y Wi-Fi estables'],
+      [casa, [14.4, 2.8, 2.6], 'Tu casa', 'Notebook reparada'],
+    ];
+    let prendido = null;
+    const apagar = () => { prendido?.classList.remove('encendido'); prendido = null; globo.classList.remove('visible'); };
+    lugares.forEach(([g, donde, nombre, texto]) => {
+      const prender = () => {
+        apagar();
+        prendido = g;
+        g.classList.add('encendido');
+        const [a, b] = P(...donde);
+        globo.style.left = `${(a / 860) * 100}%`;
+        globo.style.top = `${(b / 676) * 100}%`;
+        globo.innerHTML = `<b>${nombre}</b>${texto}`;
+        globo.classList.add('visible');
+      };
+      g.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && prender());
+      g.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && apagar());
+      g.addEventListener('click', prender);
+    });
+    svg.addEventListener('click', (e) => { if (!e.target.closest('.edificio')) apagar(); });
+
+    // Recorridos: por la derecha, entrando por un borde y saliendo por otro
+    const rutas = [
+      [[1.2, 6.36], [7.42, 6.36], [7.42, 10.8]],
+      [[8.38, 10.8], [8.38, 6.36], [15.2, 6.36]],
+      [[15.2, 5.44], [1.2, 5.44]],
+      [[7.42, 1.2], [7.42, 6.36], [15.2, 6.36]],
+      [[15.2, 5.44], [8.38, 5.44], [8.38, 1.2]],
+    ].map((r) => {
+      const tramos = r.slice(1).map((b, i) => {
+        const a = r[i];
+        return { a, b, largo: Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]), dir: b[0] > a[0] ? '+x' : b[0] < a[0] ? '-x' : b[1] > a[1] ? '+y' : '-y' };
+      });
+      return { tramos, total: tramos.reduce((n, t) => n + t.largo, 0) };
+    });
+    const ubicar = () => {
+      const { tramos, total } = rutas[viaje.ruta];
+      let resto = viaje.d;
+      const t = tramos.find((q) => resto <= q.largo || ((resto -= q.largo), false)) || tramos.at(-1);
+      const k = Math.min(1, resto / t.largo);
+      const borde = Math.min(viaje.d, total - viaje.d);
+      poner(t.a[0] + (t.b[0] - t.a[0]) * k, t.a[1] + (t.b[1] - t.a[1]) * k, t.dir, Math.max(0, Math.min(1, borde / 0.7)));
     };
-
-    const paradas = {
-      contable: { g: contable, globo: [4.9, 3, 4.3], nombre: 'Estudio contable', texto: 'PC de facturación lista' },
-      juridico: { g: juridico, globo: [4.3, 9.8, 2.6], nombre: 'Estudio jurídico', texto: 'Archivos con respaldo' },
-      inmo: { g: inmo, globo: [11, 3, 2.2], nombre: 'Inmobiliaria', texto: 'Red y Wi-Fi estables' },
-      casa: { g: casa, globo: [14.4, 2.8, 2.6], nombre: 'Tu casa', texto: 'Notebook reparada' },
+    if (quieto) viaje.d = 3.4;
+    ubicar();
+    viaje.avanzar = (dt) => {
+      viaje.d += dt * 2.1;
+      if (viaje.d >= rutas[viaje.ruta].total) { viaje.d = 0; viaje.ruta = (viaje.ruta + 1) % rutas.length; }
+      ubicar();
     };
-    // Recorrido: [x, y, parada]
-    const ruta = [[10.6, 5.9], [4.9, 5.9, 'contable'], [7.9, 5.9], [7.9, 9.8, 'juridico'], [7.9, 5.9], [11, 5.9, 'inmo'], [14.4, 5.9, 'casa'], [10.6, 5.9]];
+  }
 
-    if (quieto) {
-      svg.querySelectorAll('.edificio').forEach((g) => g.classList.add('encendido'));
-      poner(11, 5.9, '+x');
-      avisar(paradas.inmo);
-      return;
-    }
-
-    let tramo = 0, t = 0, espera = 0.8, antes = 0, visible = true, pausa = false, id = 0;
-    poner(...ruta[0], '-x');
+  // El viaje del auto sobrevive al cambio de tema, que vuelve a dibujar la cuadra
+  const viaje = { ruta: 0, d: 0, avanzar: null };
+  function manejar(caja0) {
+    if (quieto) return;
+    let id = 0, antes = 0, visible = true, pausa = false;
     const cuadro = (ahora) => {
-      id = 0;
-      const dt = Math.min((ahora - (antes || ahora)) / 1000, 0.05);
+      viaje.avanzar(Math.min((ahora - (antes || ahora)) / 1000, 0.05));
       antes = ahora;
-      if (espera > 0) {
-        espera -= dt;
-        if (espera <= 0) globo.classList.remove('visible');
-      } else {
-        const a = ruta[tramo], b = ruta[tramo + 1];
-        const largo = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]);
-        t = Math.min(1, t + (dt * 3.4) / largo);
-        const k = b[2] ? 1 - (1 - t) ** 1.6 : t;
-        const dir = b[0] > a[0] ? '+x' : b[0] < a[0] ? '-x' : b[1] > a[1] ? '+y' : '-y';
-        poner(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, dir);
-        if (t === 1) {
-          t = 0;
-          tramo++;
-          const p = paradas[b[2]];
-          if (p) { p.g.classList.add('encendido'); avisar(p); espera = 2.4; }
-          if (tramo === ruta.length - 1) {
-            tramo = 0; espera = 2;
-            setTimeout(() => svg.querySelectorAll('.encendido').forEach((g) => g.classList.remove('encendido')), 1200);
-          }
-        }
-      }
-      seguir();
+      id = requestAnimationFrame(cuadro);
     };
-    const seguir = () => { if (!id && visible && !pausa && !document.hidden) id = requestAnimationFrame(cuadro); };
-    const frenar = () => { cancelAnimationFrame(id); id = 0; antes = 0; };
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? seguir() : frenar(); }).observe(caja0);
-    document.addEventListener('visibilitychange', () => (document.hidden ? frenar() : seguir()));
-
+    const revisar = () => {
+      const andar = visible && !pausa && !document.hidden;
+      if (andar && !id) { antes = 0; id = requestAnimationFrame(cuadro); }
+      if (!andar) { cancelAnimationFrame(id); id = 0; }
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; revisar(); }).observe(caja0);
+    document.addEventListener('visibilitychange', revisar);
     const boton = document.querySelector('[data-pausa]');
     boton.hidden = false;
     boton.addEventListener('click', () => {
       pausa = !pausa;
       boton.textContent = pausa ? 'Reanudar animación' : 'Pausar animación';
-      pausa ? frenar() : seguir();
+      revisar();
     });
+    revisar();
   }
 
   // ── Empresas: la oficina ───────────────────────────────────
   function oficina(caja0) {
+    caja0.replaceChildren();
+    const noche = document.documentElement.classList.contains('noche');
     const svg = el('svg', { viewBox: '0 0 760 640', 'aria-hidden': 'true' }, caja0);
-    const { P, poli, plano, caja, cara, cartel } = lapiz(42, 372, 200);
-    const base = el('g', {}, svg);
-    caja(base, 0, 0, -0.3, 10, 8, 0.3, '#8fa8bd', '#dfe8ef');
-    for (let i = 1; i < 10; i++) plano(base, i, 0, 0.025, 8, 0, '#cbd8e2');
-    for (let i = 1; i < 8; i++) plano(base, 0, i, 10, 0.025, 0, '#cbd8e2');
-    // paredes del fondo
-    poli(base, [[0, 0, 0], [10, 0, 0], [10, 0, 4], [0, 0, 4]], '#e3ecf3');
-    poli(base, [[0, 0, 0], [0, 8, 0], [0, 8, 4], [0, 0, 4]], '#cfdde8');
-    poli(base, [[0, 0, 4], [10, 0, 4], [10, -0.2, 4], [-0.2, -0.2, 4], [-0.2, 8, 4], [0, 8, 4]], '#235488');
-    cara(base, 'x', 0, 4.6, 7.2, 1.3, 3.1, '#a9cbe6');
-    cara(base, 'x', 0, 5.87, 5.93, 1.3, 3.1, '#f7fafc');
-    cara(base, 'x', 0, 4.6, 7.2, 2.17, 2.23, '#f7fafc');
+    const { P, poli, plano, caja, cara } = lapiz(42, 372, 200);
+    const de = (dia, oscuro) => (noche ? oscuro : dia);
+    const fondo = el('g', { class: 'fondo' }, svg);
+    const elipse = (g, x, y, z, rx, ry, fill, extra = {}) => { const [cx, cy] = P(x, y, z); return el('ellipse', { cx, cy, rx, ry, fill, ...extra }, g); };
+
+    // Piso de madera, paredes y alfombra
+    caja(fondo, 0, 0, -0.3, 10, 8, 0.3, de('#b98a5c', '#4a3a33'), de('#e3bd8c', '#7a604c'));
+    for (let y = 0; y < 8; y += 0.5) {
+      plano(fondo, 0, y, 10, 0.03, 0, de('#cfa573', '#69513f'));
+      for (let x = (y * 3.4) % 2.6; x < 10; x += 2.6) plano(fondo, x, y, 0.03, 0.5, 0, de('#cfa573', '#69513f'));
+    }
+    poli(fondo, [[0, 0, 0], [10, 0, 0], [10, 0, 4], [0, 0, 4]], de('#fdeccb', '#3b4a68'));
+    poli(fondo, [[0, 0, 0], [0, 8, 0], [0, 8, 4], [0, 0, 4]], de('#8fbfe6', '#2a3b59'));
+    cara(fondo, 'y', 0.01, 0, 10, 0, 0.22, de('#ffffff', '#50628a'));
+    cara(fondo, 'x', 0.01, 0, 8, 0, 0.22, de('#e8f2fa', '#445577'));
+    poli(fondo, [[0, 0, 4], [10, 0, 4], [10, -0.2, 4], [-0.2, -0.2, 4], [-0.2, 8, 4], [0, 8, 4]], '#235488');
+    plano(fondo, 2.5, 1.7, 6.9, 3.1, 0.01, de('#3f79b3', '#264f7c'));
+    plano(fondo, 2.65, 1.85, 6.6, 2.8, 0.015, de('#5b95cd', '#2f6093'));
+
+    // Ventana con un jacarandá afuera
+    cara(fondo, 'x', 0.01, 4.7, 7.4, 1.25, 3.35, '#ffffff');
+    cara(fondo, 'x', 0.02, 4.82, 7.28, 1.37, 3.23, de('#d5eefc', '#12233d'));
+    [[5.5, 2.35, 15, 17], [6, 2.65, 19, 18], [6.5, 2.2, 15, 15]].forEach(([y, z, rx, ry], i) =>
+      elipse(fondo, 0.03, y, z, rx, ry, de(['#9a86d1', '#ab98de', '#8a75c4'], ['#51457f', '#5c4f8d', '#483d73'])[i]));
+    cara(fondo, 'x', 0.03, 5.98, 6.1, 1.37, 2, de('#7a6250', '#3a3140'));
+    cara(fondo, 'x', 0.04, 6, 6.08, 1.37, 3.23, '#ffffff');
+    cara(fondo, 'x', 0.04, 4.82, 7.28, 2.27, 2.33, '#ffffff');
+
+    // Biblioteca con biblioratos
+    caja(fondo, 0.02, 2.3, 0, 0.6, 2.1, 2.7, '#a9744a', '#c48d5f');
+    const lomos = ['#d9553f', '#ffc94f', '#235488', '#ffffff', '#6fa287', '#9a86d1', '#d98f6c'];
+    [0.15, 1, 1.85].forEach((z, f) => {
+      cara(fondo, 'x', 0.63, 2.4, 4.3, z, z + 0.72, '#6f4a30');
+      for (let i = 0; i < 8; i++) if ((i + f * 3) % 9 !== 7) cara(fondo, 'x', 0.64, 2.44 + i * 0.23, 2.63 + i * 0.23, z, z + 0.52 + ((i * 7 + f) % 3) * 0.06, lomos[(i + f * 2) % 7]);
+    });
+
+    // Reloj, cuadro y banderín de luces
+    elipse(fondo, 2.45, 0.02, 2.5, 14, 17, '#235488');
+    elipse(fondo, 2.45, 0.03, 2.5, 11, 13.5, '#ffffff');
+    { const [a, b] = P(2.45, 0.04, 2.5); el('path', { d: `M${a} ${b - 8} V${b} L${a + 6} ${b + 4}`, fill: 'none', stroke: '#11283f', 'stroke-width': 2, 'stroke-linecap': 'round' }, fondo); }
 
     const parte = (n) => el('g', { class: 'parte', 'data-parte': n }, svg);
-
-    // Cuentas: tablero en la pared
-    const cuentas = parte('cuentas');
-    cara(cuentas, 'y', 0.02, 5.2, 9.2, 1.2, 3.5, '#16406b');
-    cara(cuentas, 'y', 0.03, 5.3, 9.1, 1.3, 3.4, '#235488');
-    ['#ffc94f', '#ffffff', '#9a86d1', '#d98f6c', '#ffffff', '#ffc94f'].forEach((c, i) => {
-      const x = 5.75 + (i % 3) * 1.15, z = 2.45 - Math.floor(i / 3) * 0.95;
-      cara(cuentas, 'y', 0.04, x - 0.4, x + 0.5, z - 0.05, z + 0.75, '#3f73a8');
-      const [a, b] = P(x + 0.05, 0.04, z + 0.5);
-      el('ellipse', { cx: a, cy: b, rx: 6, ry: 7.5, fill: c }, cuentas);
-      cara(cuentas, 'y', 0.05, x - 0.22, x + 0.32, z + 0.05, z + 0.24, c);
-    });
-
-    // Redes: rack, router y cable
-    const redes = parte('redes');
-    caja(redes, 0.3, 0.4, 0, 1.5, 1.4, 3, '#2b4a68', '#3f6286');
-    for (let i = 0; i < 6; i++) {
-      cara(redes, 'y', 1.8, 0.42, 1.68, 0.3 + i * 0.43, 0.6 + i * 0.43, '#16304d');
-      cara(redes, 'y', 1.81, 0.5, 0.62, 0.4 + i * 0.43, 0.5 + i * 0.43, '#7fe0a8', 'led');
-      cara(redes, 'y', 1.81, 0.72, 0.84, 0.4 + i * 0.43, 0.5 + i * 0.43, '#ffc94f', 'led');
-    }
-    caja(redes, 3.2, 0.1, 2.9, 0.9, 0.3, 0.22, '#ffffff');
-    [0.34, 0.6, 0.86].forEach((r) => {
-      const [a, b] = P(3.65, 0.1, 3.3);
-      el('path', { d: `M${a - r * 32} ${b - r * 34} Q${a} ${b - r * 34 - 18 * r - 6} ${a + r * 32} ${b - r * 34}`, class: 'onda' }, redes);
-    });
-    const cable = (a) => el('polyline', { points: a.map((p) => P(...p).join(',')).join(' '), class: 'cable' }, redes);
-    cable([[1.8, 1.2, 0], [2.4, 1.2, 0], [2.4, 3, 0], [3, 3, 0]]);
-    cable([[2.4, 1.2, 0], [5.9, 1.2, 0], [5.9, 3, 0], [6.4, 3, 0]]);
-    cable([[2.4, 3, 0], [2.4, 6, 0], [2.7, 6, 0]]);
-
-    // Equipos: puestos de trabajo
-    const equipos = parte('equipos');
-    const puesto = (x, y) => {
-      [[x + 0.05, y + 0.05], [x + 2.35, y + 0.05], [x + 0.05, y + 1.1], [x + 2.35, y + 1.1]].forEach(([a, b]) => caja(equipos, a, b, 0, 0.1, 0.1, 0.95, '#7d8f9f'));
-      caja(equipos, x + 1.85, y + 0.25, 0, 0.45, 0.8, 0.8, '#16406b', '#2e6399');
-      caja(equipos, x, y, 0.95, 2.5, 1.25, 0.1, '#d9b48c', '#ecd0ae');
-      caja(equipos, x + 1, y + 0.3, 1.05, 0.3, 0.16, 0.3, '#5d7185');
-      caja(equipos, x + 0.4, y + 0.3, 1.3, 1.55, 0.12, 1, '#16304d');
-      cara(equipos, 'y', y + 0.43, x + 0.48, x + 1.87, 1.38, 2.22, '#8fc3ec');
-      [0.62, 0.95, 0.75].forEach((l, i) => cara(equipos, 'y', y + 0.44, x + 0.6, x + 0.6 + l, 2 - i * 0.2, 2.08 - i * 0.2, i ? '#d6eafa' : '#ffffff'));
-      plano(equipos, x + 0.55, y + 0.75, 1.2, 0.34, 1.06, '#f7fafc');
-      // silla
-      caja(equipos, x + 0.95, y + 1.95, 0, 0.12, 0.12, 0.5, '#5d7185');
-      caja(equipos, x + 0.6, y + 1.6, 0.5, 0.85, 0.8, 0.14, '#9a86d1');
-      caja(equipos, x + 0.6, y + 2.36, 0.64, 0.85, 0.12, 0.8, '#9a86d1');
+    // Personas de bloques. 'espalda' = mirando al fondo; si no, de frente
+    const persona = (g, x, y, z, ropa, piel, pelo, espalda, gorra) => {
+      caja(g, x, y, z, 0.62, 0.4, 0.78, ropa);
+      const cabeza = el('g', { class: 'cabeza-p' }, g);
+      caja(cabeza, x + 0.1, y - 0.01, z + 0.8, 0.42, 0.42, 0.44, espalda ? pelo : piel, pelo);
+      if (!espalda) {
+        cara(cabeza, 'y', y + 0.42, x + 0.1, x + 0.52, z + 1.12, z + 1.24, pelo);
+        cara(cabeza, 'y', y + 0.425, x + 0.19, x + 0.25, z + 0.96, z + 1.05, '#11283f');
+        cara(cabeza, 'y', y + 0.425, x + 0.37, x + 0.43, z + 0.96, z + 1.05, '#11283f');
+      } else cara(cabeza, 'x', x + 0.525, y, y + 0.2, z + 0.84, z + 1.1, piel);
+      if (gorra) { caja(cabeza, x + 0.08, y - 0.03, z + 1.2, 0.46, 0.46, 0.13, gorra); caja(cabeza, x + 0.08, y + 0.43, z + 1.2, 0.46, 0.2, 0.05, gorra); }
     };
-    puesto(3, 2.6);
-    puesto(6.4, 2.6);
 
-    // Reparación: mesa de trabajo con una PC abierta
+    // Cuentas: el tablero de usuarios
+    const cuentas = parte('cuentas');
+    cara(cuentas, 'y', 0.02, 5, 9.4, 1.15, 3.6, '#11283f');
+    cara(cuentas, 'y', 0.03, 5.12, 9.28, 1.27, 3.48, '#235488');
+    ['#ffc94f', '#ff9d7a', '#b9a6ee', '#8fe0b5', '#ffffff', '#ffc94f'].forEach((c, i) => {
+      const x = 5.75 + (i % 3) * 1.25, z = 2.5 - Math.floor(i / 3) * 1.02;
+      const f = el('g', { class: 'ficha', style: `--n:${i}` }, cuentas);
+      cara(f, 'y', 0.04, x - 0.48, x + 0.58, z - 0.06, z + 0.8, '#3f7fbe');
+      elipse(f, x + 0.05, 0.05, z + 0.54, 6.5, 8, c);
+      cara(f, 'y', 0.05, x - 0.24, x + 0.34, z + 0.05, z + 0.26, c);
+    });
+
+    // Redes: rack, router y cables
+    const redes = parte('redes');
+    const cable = (a) => el('polyline', { points: a.map((p) => P(...p).join(',')).join(' '), class: 'cable' }, redes);
+    cable([[1.8, 1.4, 0], [2.3, 1.4, 0], [2.3, 2.6, 0], [3, 2.6, 0]]);
+    cable([[2.3, 1.4, 0], [6, 1.4, 0], [6, 2.6, 0], [6.4, 2.6, 0]]);
+    cable([[2.3, 2.6, 0], [2.3, 6.2, 0], [2.7, 6.2, 0]]);
+    caja(redes, 0.3, 0.4, 0, 1.5, 1.4, 3, '#1d3f63', '#3f6b98');
+    for (let i = 0; i < 6; i++) {
+      cara(redes, 'y', 1.8, 0.42, 1.68, 0.3 + i * 0.43, 0.6 + i * 0.43, '#0f2338');
+      ['#7fe0a8', '#ffc94f', '#7fe0a8'].forEach((c, k) =>
+        cara(redes, 'y', 1.81, 0.5 + k * 0.2, 0.62 + k * 0.2, 0.4 + i * 0.43, 0.5 + i * 0.43, c, 'led').style.setProperty('--n', (i * 2 + k * 3) % 5));
+    }
+    caja(redes, 3.3, 0.1, 2.75, 0.95, 0.32, 0.2, '#ffffff');
+    [0.34, 0.6, 0.86].forEach((r, i) => {
+      const [a, b] = P(3.78, 0.1, 3.12);
+      el('path', { d: `M${a - r * 32} ${b - r * 34} Q${a} ${b - r * 34 - 18 * r - 6} ${a + r * 32} ${b - r * 34}`, class: 'onda', style: `--n:${i}` }, redes);
+    });
+
+    // Equipos: dos puestos con gente trabajando
+    const equipos = parte('equipos');
+    const puesto = (x, y, ropa, piel, pelo, silla, mate) => {
+      [[x + 0.05, y + 0.05], [x + 2.35, y + 0.05], [x + 0.05, y + 1.1], [x + 2.35, y + 1.1]].forEach(([a, b]) => caja(equipos, a, b, 0, 0.1, 0.1, 0.95, '#5d7185'));
+      caja(equipos, x + 1.85, y + 0.25, 0, 0.45, 0.8, 0.8, '#16406b', '#2e6399');
+      caja(equipos, x, y, 0.95, 2.5, 1.25, 0.1, '#dfe7ee', '#ffffff');
+      caja(equipos, x + 1, y + 0.3, 1.05, 0.3, 0.16, 0.3, '#5d7185');
+      caja(equipos, x + 0.4, y + 0.3, 1.3, 1.55, 0.12, 1, '#11283f');
+      cara(equipos, 'y', y + 0.43, x + 0.48, x + 1.87, 1.38, 2.22, '#4aa3e8');
+      [0.95, 0.6, 0.8].forEach((l, i) => cara(equipos, 'y', y + 0.44, x + 0.6, x + 0.6 + l, 2 - i * 0.2, 2.08 - i * 0.2, i ? '#d6eefd' : '#ffc94f', 'renglon'));
+      plano(equipos, x + 0.55, y + 0.78, 1.1, 0.32, 1.06, '#c3d1dc');
+      if (mate) { // termo y mate
+        caja(equipos, x + 2.05, y + 0.35, 1.05, 0.2, 0.2, 0.5, '#d9553f', '#11283f');
+        caja(equipos, x + 2.08, y + 0.75, 1.05, 0.18, 0.18, 0.18, '#8c5a35', '#6fa287');
+      } else {
+        caja(equipos, x + 2, y + 0.4, 1.05, 0.3, 0.45, 0.06, '#d9553f', '#ff9d7a');
+        caja(equipos, x + 2.02, y + 0.42, 1.11, 0.28, 0.42, 0.06, '#ffffff');
+        elipse(equipos, x + 0.2, y + 0.8, 1.13, 5, 6, '#ffc94f');
+      }
+      // silla, persona y respaldo
+      caja(equipos, x + 0.98, y + 1.9, 0, 0.12, 0.12, 0.5, '#44586c');
+      caja(equipos, x + 0.6, y + 1.55, 0.5, 0.88, 0.85, 0.14, silla);
+      const manos = el('g', { class: 'manos' }, equipos);
+      caja(manos, x + 0.6, y + 1.1, 1.12, 0.16, 0.55, 0.15, ropa);
+      caja(manos, x + 1.32, y + 1.1, 1.12, 0.16, 0.55, 0.15, ropa);
+      persona(equipos, x + 0.73, y + 1.62, 0.64, ropa, piel, pelo, true);
+      caja(equipos, x + 0.62, y + 2.3, 0.64, 0.84, 0.12, 0.6, silla);
+    };
+    puesto(3, 2, '#d9553f', '#e8b48d', '#3b2a22', '#ffc94f', true);
+    puesto(6.4, 2, '#6fa287', '#c98e66', '#1e1a1d', '#9a86d1', false);
+
+    // Reparación: alguien de TG con una PC abierta
     const rep = parte('reparacion');
-    [[2.85, 5.55], [6.0, 5.55], [2.85, 7.1], [6.0, 7.1]].forEach(([a, b]) => caja(rep, a, b, 0, 0.12, 0.12, 0.95, '#7d8f9f'));
-    caja(rep, 2.7, 5.4, 0.95, 3.6, 2, 0.12, '#b98f66', '#d9b48c');
-    plano(rep, 2.95, 5.65, 3.1, 1.5, 1.08, '#4b80b6');
-    // gabinete acostado, sin tapa
-    caja(rep, 3.2, 5.8, 1.08, 1.6, 1.15, 0.45, '#cfdde8', '#16304d');
-    plano(rep, 3.32, 5.92, 0.85, 0.9, 1.54, '#4f9a76');
-    caja(rep, 3.5, 6.1, 1.54, 0.35, 0.35, 0.2, '#a9bccd');
+    persona(rep, 5.2, 4.95, 0.95, '#235488', '#f0c3a0', '#5b3a28', false, '#ffc94f');
+    [[2.85, 5.55], [6.0, 5.55], [2.85, 7.1], [6.0, 7.1]].forEach(([a, b]) => caja(rep, a, b, 0, 0.12, 0.12, 0.95, '#5d7185'));
+    caja(rep, 2.7, 5.4, 0.95, 3.6, 2, 0.12, '#c2694a', '#e08a63');
+    plano(rep, 2.95, 5.65, 3.1, 1.5, 1.08, '#235488');
+    caja(rep, 3.2, 5.8, 1.08, 1.6, 1.15, 0.45, '#dfe7ee', '#11283f');
+    plano(rep, 3.32, 5.92, 0.85, 0.9, 1.54, '#4fae7e');
+    caja(rep, 3.5, 6.1, 1.54, 0.35, 0.35, 0.2, '#c3d1dc');
     plano(rep, 3.98, 5.98, 0.07, 0.75, 1.55, '#ffc94f');
     plano(rep, 4.1, 5.98, 0.07, 0.75, 1.55, '#ffc94f');
-    caja(rep, 4.28, 5.95, 1.54, 0.4, 0.55, 0.08, '#c2694a');
-    caja(rep, 5.2, 5.85, 1.08, 0.55, 0.4, 0.1, '#ffffff');
+    caja(rep, 4.28, 5.95, 1.54, 0.4, 0.55, 0.08, '#d9553f');
+    const brazo = el('g', { class: 'brazo' }, rep);
+    caja(brazo, 5.02, 5.1, 1.42, 0.17, 0.6, 0.15, '#235488');
+    caja(brazo, 5.02, 5.68, 1.42, 0.17, 0.14, 0.15, '#f0c3a0');
+    caja(brazo, 5.07, 5.74, 1.1, 0.06, 0.06, 0.36, '#ffc94f');
     plano(rep, 5.05, 6.6, 0.85, 0.1, 1.09, '#ffc94f');
     plano(rep, 5.05, 6.85, 0.85, 0.1, 1.09, '#ffffff');
-    // planta
-    const planta = el('g', {}, svg);
-    caja(planta, 8.6, 6.2, 0, 0.7, 0.7, 0.7, '#c2694a');
-    [[-14, -28, -28], [0, -40, 0], [14, -28, 28], [-7, -36, -14], [8, -36, 14]].forEach(([dx, dy, r]) => {
-      const [a, b] = P(8.95, 6.55, 0.75);
-      el('ellipse', { cx: a + dx, cy: b + dy * 0.75, rx: 7, ry: 21, fill: r % 28 ? '#5c9077' : '#6fa287', transform: `rotate(${r} ${a + dx} ${b + dy * 0.75})` }, planta);
-    });
 
-    // La lista de la izquierda enciende cada parte
-    const botones = [...document.querySelectorAll('[data-servicio]')];
-    const elegir = (n) => {
-      botones.forEach((b) => {
-        const si = b.dataset.servicio === n;
-        b.setAttribute('aria-expanded', si);
-        b.closest('li').classList.toggle('activo', si);
+    // Adelante: plantas y dispenser de agua
+    const frente = el('g', { class: 'fondo' }, svg);
+    const planta = (x, y, maceta, k) => {
+      caja(frente, x, y, 0, 0.7, 0.7, 0.65, maceta);
+      [[-20, -30, -38], [20, -30, 38], [-11, -44, -18], [11, -44, 18], [0, -52, 0]].forEach(([dx, dy, r], i) => {
+        const [a, b] = P(x + 0.35, y + 0.35, 0.7);
+        const cx = a + dx * k, cy = b + dy * 0.62 * k;
+        el('ellipse', { cx, cy, rx: 8 * k, ry: 25 * k, fill: i % 2 ? '#4f9a76' : '#6cba93', transform: `rotate(${r} ${cx} ${cy})` }, frente);
       });
-      svg.querySelectorAll('.parte').forEach((p) => p.classList.toggle('apagada', p.dataset.parte !== n));
     };
-    botones.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.servicio)));
-    svg.querySelectorAll('.parte').forEach((p) => p.addEventListener('click', () => elegir(p.dataset.parte)));
-    elegir('equipos');
+    caja(frente, 0.35, 7.1, 0, 0.6, 0.6, 1.25, '#ffffff');
+    cara(frente, 'y', 7.71, 0.5, 0.8, 0.75, 0.95, '#235488');
+    caja(frente, 0.42, 7.17, 1.25, 0.46, 0.46, 0.65, '#7cc4ef', '#c8e9fb');
+    planta(8.7, 6.2, '#d9553f', 1.15);
+    planta(9.1, 0.7, '#ffc94f', 0.9);
+
+    // Dibujo y texto van de la mano: señalar uno resalta el otro
+    const textos = [...document.querySelectorAll('[data-servicio]')];
+    const partes = [...svg.querySelectorAll('.parte')];
+    const elegir = (n) => {
+      svg.classList.toggle('con-foco', !!n);
+      textos.forEach((t) => t.classList.toggle('activo', t.dataset.servicio === n));
+      partes.forEach((p) => p.classList.toggle('activa', p.dataset.parte === n));
+    };
+    const unir = (nodo, n) => {
+      nodo.onpointerenter = (e) => e.pointerType === 'mouse' && elegir(n);
+      nodo.onpointerleave = (e) => e.pointerType === 'mouse' && elegir(null);
+      nodo.onclick = () => elegir(n);
+    };
+    textos.forEach((t) => unir(t, t.dataset.servicio));
+    partes.forEach((p) => unir(p, p.dataset.parte));
   }
 
   // ── Particulares: la notebook desarmada ────────────────────
   function notebook(caja0) {
     const svg = el('svg', { viewBox: '0 0 580 560', 'aria-hidden': 'true' }, caja0);
-    const { P, plano, caja, cara } = lapiz(40, 150, 330);
+    const { P, plano, caja } = lapiz(40, 150, 330);
     const W = 5, D = 3.6;
+    const capas = [];
     const capa = (sube, dibujar, nombre) => {
       const g = el('g', { class: 'capa' }, svg);
-      g.style.setProperty('--sube', `${-sube}px`);
+      capas.push({ g, cerrada: 120 + capas.length * 9, abierta: sube });
       dibujar(g);
       const [a, b] = P(W, 0, 0.15);
       el('line', { x1: a + 6, y1: b, x2: a + 44, y2: b, class: 'guia' }, g);
@@ -412,11 +532,35 @@
       plano(g, 0.7, 1.5, 2.8, 0.16, 0.14, '#cfe6f8');
       plano(g, 0.7, 2.3, 1.1, 0.5, 0.14, '#ffc94f');
     }, 'Pantalla');
-    new IntersectionObserver(([e], o) => {
-      if (e.isIntersecting) { caja0.classList.add('abierta'); o.disconnect(); }
-    }, { threshold: 0.45 }).observe(caja0);
+    // Se desarma a medida que bajás. p = 0 cerrada, 1 desarmada
+    const abrir = (p) => {
+      capas.forEach((c) => c.g.style.setProperty('--sube', `${-(c.cerrada + (c.abierta - c.cerrada) * p)}px`));
+      caja0.classList.toggle('abierta', p > 0.85);
+    };
+    if (quieto) return abrir(1);
+    abrir(0);
+    let pedido = 0;
+    const medir = () => {
+      pedido = 0;
+      const r = caja0.getBoundingClientRect();
+      const centro = (r.top + r.height / 2) / innerHeight;
+      abrir(Math.max(0, Math.min(1, (0.8 - centro) / 0.34)));
+    };
+    const alMover = () => { pedido ||= requestAnimationFrame(medir); };
+    addEventListener('scroll', alMover, { passive: true });
+    addEventListener('resize', alMover);
+    // Dentro de un marco que muestra la página entera no hay scroll: ahí se abre cuando queda a la vista
+    new IntersectionObserver(([e]) => {
+      if (document.documentElement.scrollHeight > innerHeight + 4) return alMover();
+      setTimeout(() => abrir(e.intersectionRatio > 0.9 ? 1 : 0), 500);
+    }, { threshold: [0, 0.5, 0.92] }).observe(caja0);
   }
 
-  const dibujar = { ciudad, oficina, notebook };
-  document.querySelectorAll('[data-escena]').forEach((n) => dibujar[n.dataset.escena](n));
+  const [cuadra, sala, compu] = ['ciudad', 'oficina', 'notebook'].map((n) => document.querySelector(`[data-escena="${n}"]`));
+  ciudad(cuadra);
+  oficina(sala);
+  notebook(compu);
+  manejar(cuadra);
+  // site.js avisa cuando cambia el tema
+  document.addEventListener('tema', () => { ciudad(cuadra); oficina(sala); });
 })();

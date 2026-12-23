@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TG Systems — Soporte IT para oficinas y reparación de PCs en Zona Norte</title>
-<meta name="description" content="Soporte técnico, redes y Microsoft 365 para estudios, inmobiliarias y pymes de Zona Norte. También reparamos PCs y notebooks de particulares. Garantía hasta 90 días." />
+<meta name="description" content="Soporte técnico, redes y Microsoft 365 para estudios, inmobiliarias y pymes de Zona Norte. También reparamos PCs y notebooks de particulares. 90 días de garantía sobre la mano de obra." />
 <link rel="canonical" href="https://tgsystems.net.ar/" />
 <meta name="theme-color" content="#f6f9fb" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="TG Systems" />
-<meta property="og:title" content="Las computadoras de tu oficina, andando." />
+<meta property="og:title" content="El área de sistemas que tu oficina no tiene" />
 <meta property="og:description" content="Soporte técnico, redes y Microsoft 365 para oficinas de Zona Norte. También reparamos PCs y notebooks." />
 <meta property="og:url" content="https://tgsystems.net.ar/" />
 <meta property="og:image" content="https://tgsystems.net.ar/assets/og.jpg" />
@@ -20,11 +20,11 @@
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/styles.css" />
 <script>
-  // De noche la cuadra del inicio se dibuja de noche. Para probarlo: ?hora=22
+  // Tema: lo que la persona eligió o, si no eligió, lo que usa su dispositivo
   (() => {
-    const h = +(new URLSearchParams(location.search).get('hora') ||
-      new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Buenos_Aires' }).format());
-    if (h >= 19 || h < 7) document.documentElement.classList.add('noche');
+    let t = null;
+    try { t = localStorage.getItem('tema'); } catch {}
+    if (t ? t === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('noche');
   })();
 </script>
 <script type="application/ld+json">
@@ -43,21 +43,26 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></symbol></svg>
 <a class="salto" href="#contenido">Ir al contenido</a>
 
 <header class="cabeza">
   <div class="ancho">
     <a href="#inicio" aria-label="TG Systems, inicio"><img src="assets/logo.webp" width="440" height="179" alt="TG Systems" /></a>
+    <div class="tema" role="group" aria-label="Tema">
+      <button type="button" data-tema="claro" aria-pressed="true" aria-label="Claro" title="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" /></svg></button>
+      <button type="button" data-tema="oscuro" aria-pressed="false" aria-label="Oscuro" title="Oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" /></svg></button>
+    </div>
     <button id="menuBtn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 2h22M2 9h22M2 16h14" /></svg>
     </button>
     <nav id="menu" aria-label="Principal">
       <a href="#empresas">Empresas</a>
       <a href="#particulares">Particulares</a>
-      <a href="#precios">Precios</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#ubicacion">Zona</a>
-      <a class="boton" href="https://wa.me/5491167938739" target="_blank" rel="noopener">Escribinos</a>
+      <a href="#contacto">Contacto</a>
+      <a class="boton" href="https://wa.me/5491167938739" target="_blank" rel="noopener"><svg class="wa" aria-hidden="true"><use href="#wa" /></svg>Escribinos</a>
     </nav>
   </div>
 </header>
@@ -68,13 +73,13 @@
 <section id="inicio" class="hero">
   <div class="ancho">
     <div>
-      <h1>Las computadoras de tu oficina, andando.</h1>
+      <h1>El área de sistemas que tu oficina no tiene</h1>
       <p class="bajada">Soporte técnico, redes y Microsoft 365 para estudios contables, estudios jurídicos, inmobiliarias y pymes de Zona Norte.</p>
       <div class="acciones">
-        <a class="boton" href="https://wa.me/5491167938739" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="boton" href="https://wa.me/5491167938739" target="_blank" rel="noopener"><svg class="wa" aria-hidden="true"><use href="#wa" /></svg>Escribir por WhatsApp</a>
         <a class="enlace" href="#particulares">Tengo una PC para reparar</a>
       </div>
-      <p class="horario"><span class="solo-dia">Atendemos de lunes a viernes, de 8 a 18 h.</span><span class="solo-noche">Atendemos de lunes a viernes, de 8 a 18 h. Dejanos tu mensaje y te respondemos en ese horario.</span></p>
+      <p class="horario">Lunes a viernes, de 8 a 18 h</p>
     </div>
     <div class="ciudad" data-escena="ciudad">
       <button class="pausa" type="button" data-pausa hidden>Pausar animación</button>
@@ -89,32 +94,24 @@
     <p class="bajada">Nos ocupamos de los equipos, la red y las cuentas, para que nadie del estudio tenga que hacer de técnico.</p>
     <div class="empresas">
       <ul class="servicios">
-        <li class="activo">
-          <h3><button type="button" data-servicio="equipos" aria-expanded="true">Equipos de oficina</button></h3>
-          <div class="detalle"><div>
-            <p>Puesta a punto, mantenimiento y armado a pedido de PCs y notebooks, con Windows original y Office.</p>
-            <p class="con">Windows, Office, Intune, Jamf Pro</p>
-          </div></div>
+        <li data-servicio="equipos">
+          <h3>Equipos de oficina</h3>
+          <p>Puesta a punto, mantenimiento y armado a pedido de PCs y notebooks, con Windows original y Office.</p>
+          <p class="con">Windows, Office, Intune, Jamf Pro</p>
         </li>
-        <li>
-          <h3><button type="button" data-servicio="redes" aria-expanded="false">Redes</button></h3>
-          <div class="detalle"><div>
-            <p>Instalación y mantenimiento de la red, para que tu trabajo no dependa de una conexión inestable.</p>
-            <p class="con">TCP/IP, DNS, DHCP, VPN, CCTV y control de accesos</p>
-          </div></div>
+        <li data-servicio="redes">
+          <h3>Redes</h3>
+          <p>Instalación y mantenimiento de la red, para que tu trabajo no dependa de una conexión inestable.</p>
+          <p class="con">TCP/IP, DNS, DHCP, VPN, CCTV y control de accesos</p>
         </li>
-        <li>
-          <h3><button type="button" data-servicio="cuentas" aria-expanded="false">Cuentas y correo</button></h3>
-          <div class="detalle"><div>
-            <p>Cada persona con su usuario, su correo y sus permisos. Cuando alguien entra o se va, se resuelve en un solo lugar.</p>
-            <p class="con">Microsoft 365, Entra ID, Google Workspace, Active Directory</p>
-          </div></div>
+        <li data-servicio="cuentas">
+          <h3>Cuentas y email</h3>
+          <p>Cada persona con su usuario, su email y sus permisos. Cuando alguien entra o se va, se resuelve en un solo lugar.</p>
+          <p class="con">Microsoft 365, Entra ID, Google Workspace, Active Directory</p>
         </li>
-        <li>
-          <h3><button type="button" data-servicio="reparacion" aria-expanded="false">Diagnóstico y reparación</button></h3>
-          <div class="detalle"><div>
-            <p>Revisamos y reparamos los equipos que ya tenés, siempre con presupuesto previo. También PCs operativas con sistemas de depósito (WMS).</p>
-          </div></div>
+        <li data-servicio="reparacion">
+          <h3>Diagnóstico y reparación</h3>
+          <p>Revisamos y reparamos los equipos que ya tenés, siempre con presupuesto previo.</p>
         </li>
       </ul>
       <div class="oficina" data-escena="oficina"></div>
@@ -128,37 +125,13 @@
     <div class="notebook" data-escena="notebook"></div>
     <div>
       <h2>También reparamos tu PC o notebook</h2>
-      <p class="bajada">El mismo cuidado que ponemos en una oficina, para tu equipo de casa.</p>
       <ul class="trabajos">
-        <li><h3>Reparación de PCs y notebooks</h3>Primero el diagnóstico, después el presupuesto. Vos decidís si seguimos.</li>
-        <li><h3>Actualización de hardware</h3>Más memoria o un disco nuevo antes de pensar en comprar otra máquina.</li>
-        <li><h3>Formateo, Windows y Office</h3>Instalación con licencia original.</li>
-        <li><h3>Armado a pedido</h3>Una PC pensada para lo que la vas a usar.</li>
+        <li><button type="button" aria-expanded="false"><span class="nombre">Reparación de PCs y notebooks</span><span class="mas"><span>Primero el diagnóstico, después el presupuesto. Vos decidís si seguimos.</span></span></button></li>
+        <li><button type="button" aria-expanded="false"><span class="nombre">Actualización de hardware</span><span class="mas"><span>Más memoria o un disco nuevo antes de pensar en comprar otra máquina.</span></span></button></li>
+        <li><button type="button" aria-expanded="false"><span class="nombre">Formateo, Windows y Office</span><span class="mas"><span>Instalación con licencia original.</span></span></button></li>
+        <li><button type="button" aria-expanded="false"><span class="nombre">Armado a pedido</span><span class="mas"><span>Una PC pensada para lo que la vas a usar.</span></span></button></li>
       </ul>
       <a class="boton luz" href="#contacto" data-tipo="Particular">Contanos qué le pasa</a>
-    </div>
-  </div>
-</section>
-
-<!-- PRECIOS -->
-<section id="precios" class="seccion">
-  <div class="ancho precios">
-    <div>
-      <h2>Precios de referencia</h2>
-      <p class="bajada">El presupuesto final se confirma siempre después del diagnóstico. Si aceptás el trabajo, el diagnóstico se descuenta del total.</p>
-    </div>
-    <div>
-      <table class="boleta">
-        <tbody>
-          <tr><th scope="row">Diagnóstico técnico<small>Se descuenta si aceptás el presupuesto</small></th><td>$18.000</td></tr>
-          <tr><th scope="row">Formateo e instalación del sistema operativo</th><td><span>desde</span>$60.000</td></tr>
-          <tr><th scope="row">Reparaciones y actualizaciones de hardware</th><td><span>desde</span>$40.000</td></tr>
-          <tr><th scope="row">Armado de PC a pedido</th><td><span>desde</span>$85.000</td></tr>
-          <tr><th scope="row">Windows original y Office<small>Office local o Microsoft 365</small></th><td>según licencia</td></tr>
-          <tr><th scope="row">Equipos, redes y soporte para empresas<small>Presupuesto sin cargo</small></th><td>a medida</td></tr>
-        </tbody>
-      </table>
-      <p class="nota">Valores orientativos para Zona Norte, sujetos a actualización por inflación. No incluyen repuestos ni licencias, que se cotizan aparte. ¿Buscás algo que no está en la lista? Consultanos.</p>
     </div>
   </div>
 </section>
@@ -166,12 +139,12 @@
 <!-- CÓMO TRABAJAMOS -->
 <section class="seccion metodo">
   <div class="ancho">
-    <h2>Nada se toca sin tu visto bueno</h2>
+    <h2>Primero el presupuesto, después el arreglo</h2>
     <ol class="pasos">
       <li><h3>Nos escribís</h3><p>Por WhatsApp o con el formulario. Contanos qué pasa o qué necesitás.</p></li>
       <li><h3>Revisamos</h3><p>Coordinamos la revisión del equipo o una visita a la oficina.</p></li>
       <li><h3>Presupuestamos</h3><p>Te confirmamos alcance y costo antes de avanzar.</p></li>
-      <li><h3>Queda andando</h3><p>Hacemos el trabajo y coordinamos la entrega, con hasta 90 días de garantía según la reparación.</p></li>
+      <li><h3>Queda andando</h3><p>Hacemos el trabajo y coordinamos la entrega, con 90 días de garantía sobre la mano de obra.</p></li>
     </ol>
   </div>
 </section>
@@ -180,12 +153,11 @@
 <section id="nosotros" class="seccion">
   <div class="ancho quien">
     <div>
-      <h2>Hablás con quien sabe del tema</h2>
+      <h2>Hola</h2>
       <p class="bajada">Soy Taiel, fundador de TG Systems. Trabajo administrando los sistemas de empresas internacionales: equipos, cuentas, permisos y seguridad.</p>
       <p class="bajada">TG Systems lleva esa forma de trabajar, prolija y documentada, a las oficinas de Zona Norte.</p>
     </div>
     <ul class="hechos">
-      <li><b>Más de 1.000 equipos administrados</b>con Microsoft Intune y Jamf Pro</li>
       <li><b>Microsoft 365 Administrator Expert</b>certificación personal de Taiel (MS-102)</li>
       <li><b>Identity and Access Administrator</b>certificación personal de Taiel (SC-300)</li>
     </ul>
@@ -196,15 +168,14 @@
 <section id="ubicacion" class="seccion zona">
   <div class="ancho">
     <div class="cabecera">
-      <h2>De Vicente&nbsp;López a&nbsp;Tigre</h2>
-      <p>Nuestra base está entre Vicente López, Olivos y La Lucila. En el resto de Zona Norte coordinamos retiro, entrega y visitas caso por caso.</p>
+      <h2>Cubrimos toda Zona&nbsp;Norte</h2>
+      <p>Coordinamos retiro, entrega y visitas en cualquier localidad, esté o no sobre el ramal.</p>
     </div>
     <ol class="ramal" aria-label="Localidades">
-      <li class="base">Vicente López</li><li class="base">Olivos</li><li class="base">La Lucila</li><li>Martínez</li><li>Acassuso</li><li>San Isidro</li><li>Béccar</li><li>Victoria</li><li>Virreyes</li><li>San Fernando</li><li>Carupá</li><li>Tigre</li>
+      <li>Vicente López</li><li>Olivos</li><li>La Lucila</li><li>Martínez</li><li>Acassuso</li><li>San Isidro</li><li>Béccar</li><li>Victoria</li><li>Virreyes</li><li>San Fernando</li><li>Carupá</li><li>Tigre</li>
       <li class="tren" role="presentation" style="padding:0"><svg viewBox="0 0 172 46" aria-hidden="true"><path d="M4 8h150q12 0 14 18v12H4z" fill="#fff" stroke="#16406b" stroke-width="2.5"/><path d="M4 27h164v7H4z" fill="#235488"/><path d="M14 14h18v9H14zM54 14h18v9H54zM94 14h18v9H94zM146 14h10q5 0 7 9h-17z" fill="#ffc94f"/><path d="M37 13h12v23H37zM77 13h12v23H77zM118 13h12v23h-12z" fill="#c9d6e1"/><g fill="#11283f"><circle cx="24" cy="40" r="5"/><circle cx="42" cy="40" r="5"/><circle cx="128" cy="40" r="5"/><circle cx="146" cy="40" r="5"/></g></svg></li>
     </ol>
   </div>
-  <div class="rio"><p class="ancho">Río de la Plata</p></div>
 </section>
 
 <!-- PREGUNTAS -->
@@ -213,11 +184,9 @@
     <h2>Preguntas frecuentes</h2>
     <div>
       <details open><summary>¿Atienden empresas y también particulares?</summary><p>Sí. El foco principal es el soporte a oficinas y pymes de Zona Norte, pero también reparamos PCs y notebooks de particulares.</p></details>
-      <details><summary>¿El diagnóstico tiene costo?</summary><p>El diagnóstico de un equipo cuesta $18.000 y se descuenta del total si aceptás el trabajo. Para empresas, el presupuesto de equipos, redes y soporte es sin cargo.</p></details>
       <details><summary>¿Instalan Windows con licencia original?</summary><p>Sí, y podés sumar Office local o Microsoft 365 según lo que necesites. Las licencias se cotizan aparte.</p></details>
-      <details><summary>¿Qué garantía tienen las reparaciones?</summary><p>Hasta 90 días sobre el trabajo realizado, según el tipo de reparación.</p></details>
+      <details><summary>¿Qué garantía tienen las reparaciones?</summary><p>90 días sobre la mano de obra.</p></details>
       <details><summary>¿Cómo se coordina el retiro y la entrega del equipo?</summary><p>Se coordina caso por caso según tu ubicación dentro de Zona Norte. Escribinos y lo vemos juntos.</p></details>
-      <details><summary>¿Trabajan con sistemas WMS para depósitos?</summary><p>Sí, damos soporte técnico a las PCs operativas que corren sistemas de gestión de depósito (WMS), buscando minimizar el tiempo de parada de tu operación.</p></details>
     </div>
   </div>
 </section>
@@ -227,10 +196,9 @@
   <div class="ancho">
     <div>
       <h2>Contanos qué necesitás</h2>
-      <p class="bajada">Completá el formulario y se abre WhatsApp con tu consulta ya escrita, lista para enviar.</p>
       <dl class="vias">
         <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5491167938739" target="_blank" rel="noopener">11 6793-8739</a></dd></div>
-        <div><dt>Correo</dt><dd><a href="mailto:taielgonz@gmail.com">taielgonz@gmail.com</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/tgsystems" target="_blank" rel="noopener">@tgsystems</a></dd></div>
         <div><dt>Horario</dt><dd>Lunes a viernes, de 8 a 18 h</dd></div>
       </dl>
     </div>
@@ -240,7 +208,7 @@
       <div><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required /></div>
       <div><label for="tipo">Tipo de consulta</label><select id="tipo" name="tipo" required><option value="">Elegí una opción</option><option value="Empresa">Soy una empresa</option><option value="Particular">Soy un particular</option></select></div>
       <div class="todo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="4" required></textarea></div>
-      <button class="boton todo" type="submit">Enviar por WhatsApp</button>
+      <button class="boton todo" type="submit"><svg class="wa" aria-hidden="true"><use href="#wa" /></svg>Enviar por WhatsApp</button>
     </form>
   </div>
 </section>

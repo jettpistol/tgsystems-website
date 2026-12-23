@@ -9,28 +9,30 @@ Landing page de TG Systems (soporte IT para oficinas y pymes + reparación de PC
 
 | Archivo | Qué tiene |
 |---|---|
-| `index.html` | Todo el texto, por bloque (`<!-- EMPRESAS -->`, `<!-- PRECIOS -->`, etc.) |
+| `index.html` | Todo el texto, por bloque (`<!-- EMPRESAS -->`, `<!-- PARTICULARES -->`, etc.) |
 | `assets/styles.css` | Estilos. Los colores están arriba de todo, en `:root` |
 | `assets/scenes.js` | Las tres ilustraciones, dibujadas en código: la cuadra, la oficina y la notebook |
-| `assets/site.js` | Menú, formulario → WhatsApp y botón flotante |
-| `assets/fonts/` | Archivo y JetBrains Mono (licencia OFL), servidas desde el propio sitio |
+| `assets/site.js` | Tema, menú, formulario → WhatsApp y botón flotante |
+| `assets/fonts/` | Archivo (licencia OFL), servida desde el propio sitio |
 
 ## Ilustraciones
 
-- La cuadra del inicio se dibuja de noche entre las 19 y las 7 (hora de Buenos Aires). Para probarlo: `?hora=22`.
-- La animación se frena fuera de pantalla y con el botón "Pausar animación". Con `prefers-reduced-motion` queda una imagen fija.
-- Los textos de los globos de la cuadra son ejemplos, no clientes reales.
+- La cuadra: cada edificio se enciende al pasarle el mouse o al tocarlo. El auto solo recorre las calles.
+- La oficina: cada parte está unida a su texto por `data-parte` y `data-servicio`.
+- La notebook se desarma a medida que bajás.
+- Las animaciones respetan `prefers-reduced-motion`. Los textos de los globos son ejemplos, no clientes reales.
 
-## Reglas
+## Tema claro y oscuro
 
-- No publicar una dirección particular: solo la zona de cobertura.
-- No publicar clientes, cifras ni certificaciones que no podamos probar. MS-102 y SC-300 son de Taiel, no de la empresa.
+Arranca con la preferencia del dispositivo. Lo que la persona elige en el menú queda guardado en su navegador.
+
+## Reglas de texto y diseño
+
+Están en `CLAUDE.md`.
 
 ## Pendiente
 
-- Precios: son valores de referencia de mercado, no precios propios definitivos.
-- Instagram `@tgsystems`: confirmar que la cuenta es nuestra (está linkeada en el pie y en el JSON-LD).
-- Correo con dominio propio, en lugar del Gmail personal.
+- Email con dominio propio. Hasta que funcione, la página muestra WhatsApp, formulario e Instagram.
 
 ## Publicar cambios
 

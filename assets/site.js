@@ -1,5 +1,27 @@
-// Formulario → WhatsApp, menú del celular y botón flotante.
+// Tema claro/oscuro, formulario → WhatsApp, menú del celular y botón flotante.
 (() => {
+  const raiz = document.documentElement;
+  const temas = [...document.querySelectorAll('[data-tema]')];
+  const marcar = () => {
+    const actual = raiz.classList.contains('noche') ? 'oscuro' : 'claro';
+    temas.forEach((b) => b.setAttribute('aria-pressed', b.dataset.tema === actual));
+    document.querySelector('meta[name="theme-color"]').content = actual === 'oscuro' ? '#0f1d2e' : '#f6f9fb';
+  };
+  temas.forEach((b) => b.addEventListener('click', () => {
+    raiz.classList.toggle('noche', b.dataset.tema === 'oscuro');
+    try { localStorage.setItem('tema', b.dataset.tema); } catch {}
+    marcar();
+    document.dispatchEvent(new Event('tema'));
+  }));
+  marcar();
+
+  // Servicios para particulares: con mouse se abren solos; al tocar, se abre uno por vez
+  const fichas = [...document.querySelectorAll('.trabajos button')];
+  fichas.forEach((b) => b.addEventListener('click', () => {
+    const abrir = b.getAttribute('aria-expanded') !== 'true';
+    fichas.forEach((f) => f.setAttribute('aria-expanded', f === b && abrir));
+  }));
+
   const menu = document.getElementById('menu');
   const boton = document.getElementById('menuBtn');
   const abrir = (si) => { menu.classList.toggle('abierto', si); boton.setAttribute('aria-expanded', si); };
