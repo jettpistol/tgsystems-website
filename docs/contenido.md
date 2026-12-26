@@ -1,6 +1,6 @@
 # Contenido de la landing de TG Systems
 
-**Propuesta v2, 26 de diciembre de 2026.** Textos para tgsystems.net.ar, listos para que la sesión de diseño los pase a la página. Este repositorio es público: acá no van datos privados ni internos.
+**Versión 2, textos aprobados por Taiel el 26 de diciembre de 2026.** Falta que Nico y Juako aprueben los suyos. Textos para tgsystems.net.ar, listos para que la sesión de diseño los pase a la página. Este repositorio es público: acá no van datos privados ni internos.
 
 ## 1. Decisiones que ordenan todo
 
