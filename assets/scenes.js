@@ -183,13 +183,63 @@
     const capa = el('g', {}, svg);
     cosas.forEach((c) => capa.appendChild(c.g));
 
-    // Los mismos edificios, en las fichas de "para quién"
-    Object.entries({ contable, juridico, inmo, pyme }).forEach(([n, g]) => {
+    // Edificios que solo aparecen en "para quién": se dibujan acá para poder medirlos y después se sacan
+    const aparte = (dibujar) => { const g = el('g', {}, svg); dibujar(g); return g; };
+    const escuela = aparte((g) => {
+      caja(g, 0, 0, 0, 4.4, 2.2, 2, '#efd9a7');
+      ventanas(g, 'y', 2.2, 0.15, 1.65, 2, 0.35, 0.5, 2, 0.8);
+      ventanas(g, 'y', 2.2, 2.75, 4.25, 2, 0.35, 0.5, 2, 0.8);
+      ventanas(g, 'x', 4.4, 0.15, 2.05, 3, 0.35, 0.5, 2, 0.8);
+      caja(g, 1.65, 2.2, 0, 1.1, 0.25, 2.5, '#c9785a');
+      cara(g, 'y', 2.46, 1.9, 2.5, 0, 0.95, tono('#5b3a2c'));
+      cara(g, 'y', 2.46, 1.95, 2.45, 1.75, 2.2, L.VIDRIO, 'ventana');
+      cartel(g, 'y', 2.2, 2.47, 1.27, 'ESCUELA', 0.23, '#ffffff');
+      caja(g, 3.4, 1, 2, 0.06, 0.06, 1.7, '#8b9cab');
+      ['#74b3e0', '#ffffff', '#74b3e0'].forEach((c, i) => cara(g, 'y', 1.06, 3.46, 4.4, 3.1 + i * 0.19, 3.29 + i * 0.19, tono(c)));
+    });
+    const salud = aparte((g) => {
+      caja(g, 0, 0, 0, 3.1, 2.4, 2.7, '#eef5f6', '#d3e6e8');
+      ventanas(g, 'y', 2.4, 0.1, 3, 4, 1.5, 0.75, 1, 1);
+      ventanas(g, 'x', 3.1, 0.15, 2.25, 3, 0.4, 0.65, 2, 1.1);
+      cara(g, 'y', 2.4, 0, 3.1, 0.92, 1.36, tono('#2c8c93'));
+      cartel(g, 'y', 1.55, 2.4, 1.03, 'CONSULTORIOS', 0.31, '#ffffff');
+      cara(g, 'y', 2.4, 0.2, 1.7, 0.1, 0.8, L.VIDRIO, 'ventana');
+      cara(g, 'y', 2.4, 1.95, 2.75, 0, 0.8, tono('#1d6268'));
+      caja(g, 1.2, 1.3, 2.7, 0.9, 0.14, 0.9, '#2c8c93');
+      cara(g, 'y', 1.45, 1.57, 1.73, 2.83, 3.47, '#ffffff');
+      cara(g, 'y', 1.45, 1.33, 1.97, 3.07, 3.23, '#ffffff');
+    });
+    const arquitectura = aparte((g) => {
+      caja(g, 0.5, 0.2, 0, 2.6, 2, 1.1, '#6d7f90');
+      ventanas(g, 'y', 2.2, 0.6, 2.2, 2, 0.12, 0.85, 1, 1, 0.1);
+      cara(g, 'y', 2.2, 2.4, 2.9, 0, 0.9, tono('#c2694a'));
+      caja(g, 0, 0, 1.1, 3.6, 2.4, 1.2, '#f7f3ec');
+      cara(g, 'y', 2.4, 0.2, 3.4, 1.62, 2.14, L.VIDRIO, 'ventana');
+      cartel(g, 'y', 1.8, 2.4, 1.24, 'ARQUITECTURA', 0.29, tono('#3a4b5c'));
+      ventanas(g, 'x', 3.6, 0.15, 2.25, 2, 1.35, 0.75, 1, 1);
+      caja(g, 0.4, 0.3, 2.3, 1.9, 1.6, 0.95, '#c2694a');
+      ventanas(g, 'y', 1.9, 0.45, 2.25, 2, 2.5, 0.55, 1, 1);
+      ventanas(g, 'x', 2.3, 0.4, 1.8, 2, 2.5, 0.55, 1, 1);
+    });
+    const comercio = aparte((g) => {
+      caja(g, 0, 0, 0, 3.2, 2.2, 2.2, '#f0d5cf');
+      cara(g, 'y', 2.2, 0.2, 2, 0.2, 1.1, L.VIDRIO, 'ventana');
+      cara(g, 'y', 2.2, 2.2, 2.95, 0, 1.1, tono('#7c3650'));
+      ventanas(g, 'x', 3.2, 0.2, 2, 2, 0.4, 0.8, 1, 1);
+      cara(g, 'y', 2.2, 0.1, 3.1, 1.62, 2.08, tono('#9c4766'));
+      cartel(g, 'y', 1.6, 2.2, 1.73, 'COMERCIO', 0.34, '#ffffff');
+      for (let i = 0; i < 8; i++) poli(g, [[i * 0.4, 2.2, 1.55], [(i + 1) * 0.4, 2.2, 1.55], [(i + 1) * 0.4, 2.8, 1.15], [i * 0.4, 2.8, 1.15]], tono(i % 2 ? '#ffffff' : '#d9607f'));
+    });
+
+    // Cada edificio en su ficha de "para quién"
+    const propios = { escuela, salud, arquitectura, comercio };
+    Object.entries({ contable, juridico, inmo, pyme, ...propios }).forEach(([n, g]) => {
       const lugar = document.querySelector(`[data-edificio="${n}"]`);
       const { x, y, width, height } = g.getBBox();
       lugar.replaceChildren();
       el('svg', { viewBox: `${x} ${y} ${width} ${height}`, 'aria-hidden': 'true' }, lugar).appendChild(g.cloneNode(true));
     });
+    Object.values(propios).forEach((g) => g.remove());
 
     // Nuestro auto, armado una vez por dirección. Se dibuja centrado en 0,0 y después se traslada.
     const [cx0, cy0] = P(0, 0);
