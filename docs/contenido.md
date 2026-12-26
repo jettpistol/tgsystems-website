@@ -1,6 +1,6 @@
 # Contenido de la landing de TG Systems
 
-**Propuesta v1, 23 de diciembre de 2026.** Textos para tgsystems.net.ar, listos para que la sesión de diseño los pase a la página. Este repositorio es público: acá no van datos privados ni internos.
+**Propuesta v2, 26 de diciembre de 2026.** Textos para tgsystems.net.ar, listos para que la sesión de diseño los pase a la página. Este repositorio es público: acá no van datos privados ni internos.
 
 ## 1. Decisiones que ordenan todo
 
@@ -10,7 +10,7 @@
 | Servicios | Computadoras, Microsoft 365 y Google, copias de seguridad y seguridad | Salen redes, CCTV, WMS, Jamf, Active Directory y la lista de tecnologías |
 | Precios | No se publican | Salen la tabla, los $18.000 y las preguntas sobre el costo del diagnóstico |
 | Primer paso | Primera visita y presupuesto sin cargo | Es la oferta principal, en el inicio y en Contacto |
-| Factura | Sí | Se dice en Compromisos y en las preguntas |
+| Factura | Sí | Se dice en el inicio y en las preguntas |
 | Garantía | 90 días sobre la mano de obra | Reemplaza "hasta 90 días" en todos lados |
 | Horario | Lunes a viernes, de 8 a 18 h | Se mantiene |
 | Zona | Toda Zona Norte | Vicente López, San Isidro, San Fernando y Tigre |
@@ -24,158 +24,131 @@
 - **Title:** `Soporte informático para empresas en Zona Norte | TG Systems`
 - **Meta description:** `Soporte informático para estudios contables, jurídicos e inmobiliarias de Zona Norte: computadoras, Microsoft 365, Google y backups. Primera visita sin cargo.`
 - **Canonical:** `https://tgsystems.net.ar/`
-- **og:title:** `Las computadoras de tu oficina, andando.`
-- **og:description:** `Computadoras, cuentas y copias de seguridad para estudios y oficinas de Zona Norte. Primera visita y presupuesto sin cargo.`
+- **og:title:** `Soporte informático para oficinas de Zona Norte`
+- **og:description:** `Para estudios contables y jurídicos, inmobiliarias y otras pymes. La primera visita no se cobra.`
 
 ## 3. Textos, sección por sección
 
+Versión del 26 de diciembre de 2026, después de sacar las huellas de texto hecho con IA (ver `huellas-ia/informe.md`). Es la misma que está en `huellas-ia/cambios.patch`.
+
 ### Menú
 
-Servicios · Para quién · Cómo trabajamos · Equipo · Preguntas · **Escribinos** (botón)
+Servicios · Para quién · Equipo · Cómo trabajamos · Preguntas · **Escribinos** (botón)
 
 ### Inicio
 
-- **Sobre el título:** Soporte informático para empresas · Zona Norte
-- **H1:** Las computadoras de tu oficina, andando.
-- **Bajada:** Nos ocupamos de las computadoras, las cuentas de Microsoft 365 o Google y las copias de seguridad de estudios contables, estudios jurídicos, inmobiliarias y pymes.
+- **H1:** Soporte informático para oficinas de Zona Norte
+- **Bajada:** Para estudios contables y jurídicos, inmobiliarias y otras pymes que no tienen a nadie de sistemas.
 - **Botón principal:** Coordinar una visita sin cargo *(abre WhatsApp)*
 - **Botón secundario:** Ver qué hacemos *(va a Servicios)*
-- **Debajo de los botones:** Primera visita y presupuesto sin cargo · Factura · 90 días de garantía sobre la mano de obra
+- **Debajo de los botones:** Hacemos factura. El trabajo tiene 90 días de garantía.
 - **Mensaje de WhatsApp ya escrito:** Hola, TG Systems. Quiero coordinar una primera visita para mi oficina.
-
-- **Globos de la ilustración:** Estudio contable: Computadoras listas · Estudio jurídico: Archivos con respaldo · Inmobiliaria: Correo y permisos en orden · Profesional: Notebook reparada. Son ejemplos, no clientes.
-- **Para diseño:** el edificio con el cartel TG parece un local a la calle, y no tenemos. Conviene cambiarlo.
+- **Globos de la ilustración:** Estudio contable: Computadoras y copias; Estudio jurídico: Expedientes con permisos; Inmobiliaria: Email y archivos compartidos; Profesional: Arreglo de notebooks; Pyme: Usuarios y contraseñas. Son ejemplos, no clientes.
 
 ### Servicios
 
-**H2:** Tres cosas que tienen que funcionar todos los días
+**H2:** Qué hacemos
 
-**Computadoras y notebooks**
-Preparamos, mantenemos, mejoramos y reparamos los equipos de tu oficina. Si conviene cambiar uno, te lo decimos antes de que gastes en arreglarlo.
+**Computadoras y notebooks**  
+Arreglamos las que fallan y dejamos listas las nuevas. A las que quedaron lentas les cambiamos el disco o les sumamos memoria.
 
-**Microsoft 365 y Google Workspace**
-Cada persona con su correo, su usuario y los permisos que le corresponden. Los archivos compartidos, en un solo lugar.
+**Microsoft 365 y Google Workspace**  
+Creamos los emails y usuarios, y ordenamos los archivos compartidos para que cada uno vea lo que tiene que ver.
 
-**Copias de seguridad y accesos**
-Copias automáticas, verificación en dos pasos y discos cifrados. Cuando alguien se va, se le cierran los accesos.
+**Copias de seguridad y accesos**  
+Programamos copias automáticas y activamos la verificación en dos pasos. Si alguien deja la empresa, le cerramos las cuentas.
+
+### Reparación
+
+**H2:** Antes de comprar otra, revisamos la que tenés
+
+A veces alcanza con más memoria o un disco nuevo. Si conviene cambiarla, te lo decimos antes de que gastes en arreglarla.
 
 ### Para quién
 
-**H2:** Para oficinas que no tienen a alguien de sistemas
+**H2:** Para quién
 
-**Estudios contables**
-Los vencimientos no esperan a que arranque una computadora. Ordenamos equipos, accesos y copias antes de la fecha límite.
+**Estudios contables**  
+Revisamos las computadoras y las copias con tiempo, antes de la semana de vencimientos.
 
-**Estudios jurídicos**
-Escritos, expedientes y datos de clientes, con acceso solo para quien corresponde y una copia por si algo falla.
+**Estudios jurídicos**  
+Los expedientes quedan en carpetas con permisos, así cada abogado entra solo a los suyos. También hacemos una copia aparte.
 
-**Inmobiliarias**
-Correo, calendarios y documentos compartidos para todo el equipo. Si alguien se va, la información queda en la inmobiliaria.
+**Inmobiliarias**  
+Los contratos y la agenda de visitas se guardan en cuentas de la inmobiliaria y no en el celular de cada vendedor.
 
-**Otras pymes**
-Si tu equipo trabaja con computadoras y nadie se ocupa de ellas, también es para vos.
-
-### Cómo trabajamos
-
-**H2:** Nada se toca sin tu visto bueno
-
-1. **Nos escribís.** Contanos qué pasa, cuántas computadoras hay y en qué localidad estás.
-2. **Vamos a verlo.** Hacemos una primera visita sin cargo para revisar equipos, cuentas y copias.
-3. **Te pasamos un presupuesto por escrito.** Con el alcance y el costo, y con repuestos y licencias por separado. Vos decidís si seguimos.
-4. **Lo resolvemos.** Hacemos el trabajo acordado y te explicamos qué cambió, en palabras simples.
-
-### Compromisos
-
-**H2:** Lo que podés esperar de nosotros
-
-- **Todo por escrito.** Sabés qué se va a hacer y cuánto cuesta antes de empezar.
-- **90 días de garantía.** Si algo que hicimos falla, corregimos la mano de obra sin cargo. Los repuestos tienen la garantía de su fabricante o proveedor.
-- **Factura.** Por cada trabajo.
-- **Trato directo.** Hablás con las personas que hacen el trabajo.
+**Otras pymes**  
+Oficinas donde hoy las computadoras las arregla el que más se da maña.
 
 ### Equipo
 
-**H2:** Tres personas, con nombre y función
-**Bajada:** Pasá el mouse o tocá a cada uno para conocerlo.
+**H2:** Taiel, Nico y Juako
+
+Soy Taiel, fundador de TG Systems. Trabajo administrando los sistemas de empresas internacionales, y con Nico y Juako nos ocupamos de los de oficinas de Zona Norte.
 
 | Personaje | Función | Globo de texto |
 |---|---|---|
-| **Taiel** | Sistemas y seguridad | Administra equipos, cuentas y permisos para empresas internacionales. Certificado por Microsoft en administración de Microsoft 365 (MS-102) y en identidades y accesos (SC-300). Son certificaciones personales. |
-| **Nico** | Computadoras y visitas | Arma, repara y mejora computadoras. Se formó junto a Taiel en armado y mantenimiento de PC, y coordina el trabajo en tu oficina. |
-| **Juako** | Primer contacto | Escucha qué necesitás, coordina la visita y te mantiene al tanto. Lo técnico se lo pasa a Taiel o a Nico. |
+| **Taiel** | Sistemas y seguridad | Se ocupa de Microsoft 365, los permisos y las copias. Tiene dos certificaciones de Microsoft a título personal, MS-102 y SC-300. |
+| **Nico** | Computadoras y visitas | Arma y repara computadoras. Se formó con Taiel en armado y mantenimiento de PC, y coordina el trabajo en tu oficina. |
+| **Juako** | Primer contacto | Contesta los mensajes y arregla el día de la visita. Lo técnico se lo pasa a Taiel o a Nico. |
 
-Para diseño:
+**Debajo:** El taller es un dibujo. No tenemos local a la calle, vamos nosotros.
 
-- El globo tiene que abrirse también al tocar y con el teclado, no solo al pasar el mouse. En celulares no existe el hover.
-- El texto tiene que estar en el HTML, no solo dentro de una imagen o un canvas.
-- Los personajes tienen que ser dibujos propios, no copias de los de devroom.
-- En celulares, la bajada dice: "Tocá a cada uno para conocerlo."
+### Cómo trabajamos
+
+**H2:** Cómo trabajamos
+
+1. Nos escribís por WhatsApp y nos contás qué pasa, cuántas computadoras hay y en qué localidad estás.
+2. Vamos a la oficina a ver cómo está todo. Esa primera visita no se cobra.
+3. Te mandamos el presupuesto por escrito, con los repuestos y las licencias aparte.
+4. Si lo aprobás, hacemos el trabajo y te contamos qué cambiamos.
 
 ### Zona
 
-**H2:** De Vicente López a Tigre
-**Texto:** Vamos a oficinas de Vicente López, San Isidro, San Fernando y Tigre, también en Florida, Munro y Boulogne. No tenemos local a la calle: las visitas se coordinan por WhatsApp.
-**Estaciones del dibujo del tren:** Vicente López, Olivos, La Lucila, Martínez, Acassuso, San Isidro, Béccar, Victoria, Virreyes, San Fernando, Carupá, Tigre. Todas iguales, sin marcar una base.
+**H2:** Cubrimos toda Zona Norte
 
-Sin mapa con un punto fijo y sin dirección.
+Vamos a tu oficina en cualquier localidad, esté o no sobre el ramal.
+
+**Estaciones:** Vicente López, Olivos, La Lucila, Martínez, Acassuso, San Isidro, Béccar, Victoria, Virreyes, San Fernando, Carupá, Tigre. Todas iguales, sin marcar una base. Sin mapa y sin dirección.
 
 ### Preguntas frecuentes
 
-**¿Cuánto cuesta?**
-La primera visita y el presupuesto no tienen cargo. Después depende de los equipos y del trabajo, así que te pasamos el costo por escrito antes de empezar.
+**¿Cuánto cuesta?**  
+La primera visita y el presupuesto, nada. El resto depende de lo que haya que hacer, y lo vas a saber por escrito antes de que toquemos nada.
 
-**¿Qué incluye la primera visita?**
-Revisamos el estado de las computadoras, las cuentas y las copias de seguridad, y te contamos qué conviene resolver primero. Las reparaciones y los cambios se presupuestan aparte.
+**¿Qué incluye la primera visita?**  
+Miramos las computadoras, las cuentas y las copias de seguridad, y te decimos qué arreglaríamos primero. Los arreglos van en el presupuesto.
 
-**¿Trabajan con oficinas chicas?**
-Sí. Trabajamos con empresas, estudios y profesionales, aunque tengan una sola computadora.
+**¿Trabajan con oficinas chicas?**  
+Sí, aunque haya una sola computadora.
 
-**¿Reparan computadoras de uso personal?**
-No por ahora. Nos dedicamos a oficinas y profesionales.
+**¿Reparan computadoras de uso personal?**  
+Por ahora no, solo de oficinas y profesionales.
 
-**¿Las licencias de Windows, Office o Microsoft 365 están incluidas?**
+**¿Las licencias de Windows, Office o Microsoft 365 están incluidas?**  
 No. Se presupuestan aparte, para que veas cuánto es licencia y cuánto es trabajo.
 
-**¿Qué garantía dan?**
+**¿Qué garantía dan?**  
 90 días sobre la mano de obra. Los repuestos tienen la garantía de su fabricante o proveedor.
 
-**¿Hacen factura?**
+**¿Hacen factura?**  
 Sí, por cada trabajo.
-
-**¿A qué zonas van?**
-A Vicente López, San Isidro, San Fernando y Tigre.
-
-**¿En qué horario atienden?**
-De lunes a viernes, de 8 a 18 h.
 
 ### Contacto
 
-**H2:** ¿Algo no anda en la oficina? Empecemos por una visita.
-**Texto:** Contanos qué pasa y coordinamos la primera visita sin cargo. Respondemos de lunes a viernes, de 8 a 18 h.
+**H2:** Contanos qué pasa en la oficina
 
 - WhatsApp: 11 6793-8739
-- Correo: taiel@tgsystems.net.ar *(publicar recién cuando reciba correo, ver Pendientes)*
 - Instagram: @tgsystems
+- Horario: Lunes a viernes, de 8 a 18 h
+- Email: taiel@tgsystems.net.ar *(publicar recién cuando reciba emails, ver Pendientes)*
 
-**Formulario**
-
-| Campo | Texto de ayuda | Obligatorio |
-|---|---|---|
-| Nombre | Tu nombre | Sí |
-| Empresa o estudio | Nombre de la empresa o el estudio | Sí |
-| Localidad | Por ejemplo, Olivos | Sí |
-| ¿Cuántas computadoras hay? | 1 a 3 / 4 a 10 / Más de 10 | No |
-| ¿Qué necesitás? | Contanos qué pasa o qué querés mejorar | Sí |
-
-- **Botón:** Enviar por WhatsApp
-- **Debajo:** Se abre WhatsApp con tu consulta ya escrita, para que la revises y la envíes.
-- Teléfono sale del formulario: WhatsApp ya nos da el número.
-- **Mensaje generado:** `Hola, TG Systems. Soy {nombre}, de {empresa}, en {localidad}. Computadoras: {cantidad}. {mensaje}` *(sin la parte de computadoras si no la completó)*
+**Formulario:** Nombre, Empresa o estudio, Localidad, Computadoras (opcional), ¿Qué necesitás? **Botón:** Enviar por WhatsApp
 
 ### Pie
 
 TG Systems. Soporte informático para empresas en Zona Norte, Buenos Aires.
-WhatsApp · Correo · Instagram
+Instagram · WhatsApp
 
 ### Página 404
 
@@ -190,7 +163,7 @@ Elegidas por intención. **No tenemos datos de volumen:** hay que confirmarlas c
 
 | Prioridad | Búsqueda | Dónde se usa |
 |---|---|---|
-| Principal | soporte informático para empresas zona norte | Title, texto sobre el H1, pie |
+| Principal | soporte informático para empresas zona norte | Title, H1, pie |
 | Alta | soporte técnico para empresas en Vicente López / San Isidro / Tigre | Zona, preguntas, perfil de Google |
 | Alta | soporte informático para estudios contables | Bajada, Para quién |
 | Alta | soporte informático para estudios jurídicos | Bajada, Para quién |
@@ -237,7 +210,7 @@ Elegidas por intención. **No tenemos datos de volumen:** hay que confirmarlas c
 ```
 
 - `image` usa `assets/og.jpg`, que hoy existe solo en la rama de diseño.
-- `email`: sacar esa línea hasta que la casilla reciba correo.
+- `email`: sacar esa línea hasta que la casilla reciba emails.
 - Cuando el perfil de Google esté público, sumar su link a `sameAs`.
 - **Preguntas frecuentes:** van escritas en el HTML. No hace falta `FAQPage`: [según Search Engine Journal](https://www.searchenginejournal.com/google-drops-faq-rich-results/574429/), Google dejó de mostrar esos resultados en 2026.
 
@@ -274,7 +247,7 @@ Sitemap: https://tgsystems.net.ar/sitemap.xml
 | Taiel administra sistemas para empresas internacionales | CV de Taiel | Publicable, sin nombrar empleadores |
 | Formación de Nico y Taiel en armado y mantenimiento de PC | Documento del equipo | Publicable. Guardar los certificados |
 | Funciones de Juako y Nico | Documento del equipo. Taiel confirma que aceptan aparecer | Que cada uno lea su globo antes de publicar |
-| Correo taiel@tgsystems.net.ar | El dominio no tiene registros MX (consulta DNS del 23/12/2026), así que no puede recibir correo | **No publicar todavía** |
+| Email taiel@tgsystems.net.ar | El dominio no tiene registros MX (consulta DNS del 23/12/2026), así que no puede recibir emails | **No publicar todavía** |
 | Instagram @tgsystems | Taiel confirma que la cuenta es de TG Systems | Publicable |
 | Licencias presupuestadas aparte | Nota de precios de la página anterior | **Supuesto:** confirmar |
 | Repuestos y licencias separados en el presupuesto | Documento de preparación | **Supuesto:** confirmar |
@@ -283,7 +256,7 @@ Sitemap: https://tgsystems.net.ar/sitemap.xml
 
 ## 7. Pendientes
 
-1. **Correo del dominio.** Configurar los registros MX en Cloudflare, sumar SPF, DKIM y DMARC, y probar que entra y sale. Hasta entonces, la página muestra solo WhatsApp, formulario e Instagram.
+1. **Email del dominio.** Configurar los registros MX en Cloudflare, sumar SPF, DKIM y DMARC, y probar que entra y sale. Hasta entonces, la página muestra solo WhatsApp, formulario e Instagram.
 2. Qué abarca la visita sin cargo: duración y cantidad máxima de equipos.
 3. Política de garantía completa, por escrito.
 4. Si se firma un acuerdo de confidencialidad cuando lo pide un estudio. Si la respuesta es sí, sumar esta pregunta: **¿Firman un acuerdo de confidencialidad?** Sí, antes de acceder a tus equipos o cuentas.
