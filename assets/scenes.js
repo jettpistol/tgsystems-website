@@ -88,25 +88,26 @@
   function ciudad(caja0) {
     const noche = document.documentElement.classList.contains('noche');
     caja0.querySelectorAll('svg, .globo').forEach((n) => n.remove());
-    const svg = el('svg', { viewBox: '0 0 860 676', 'aria-hidden': 'true' }, caja0);
+    const ANCHO = 900, ARRIBA = 62, ALTO = 622;
+    const svg = el('svg', { viewBox: `0 ${ARRIBA} ${ANCHO} ${ALTO}`, 'aria-hidden': 'true' }, caja0);
     const L = lapiz(30, 378, 178, noche);
     const { P, tono, poli, plano, caja, cara, ventanas, cartel, arbol } = L;
     const JACARANDA = '#9a86d1', VERDE = '#6fa287';
 
     // Base: vereda y asfalto
     const suelo = el('g', {}, svg);
-    caja(suelo, 0, 0, -0.7, 16.4, 12, 0.7, '#a9bccd', '#eef3f7');
-    plano(suelo, 0, 5, 16.4, 1.8, 0, '#a5b6c6');
+    caja(suelo, -2.5, 0, -0.7, 22.5, 12, 0.7, '#a9bccd', '#eef3f7');
+    plano(suelo, -2.5, 5, 22.5, 1.8, 0, '#a5b6c6');
     plano(suelo, 7, 0, 1.8, 12, 0, '#a5b6c6');
-    for (let x = 0.4; x < 16; x += 1.1) if (x < 6.4 || x > 9) plano(suelo, x, 5.87, 0.55, 0.07, 0, '#e8eef3');
+    for (let x = -1.8; x < 19.5; x += 1.1) if (x < 6.4 || x > 9) plano(suelo, x, 5.87, 0.55, 0.07, 0, '#e8eef3');
     for (let y = 0.4; y < 11.8; y += 1.1) if (y < 4.4 || y > 7) plano(suelo, 7.87, y, 0.07, 0.55, 0, '#e8eef3');
     for (let i = 0; i < 5; i++) {
       plano(suelo, 6.45, 5.12 + i * 0.35, 0.42, 0.18, 0, '#f6f9fb');
       plano(suelo, 8.95, 5.12 + i * 0.35, 0.42, 0.18, 0, '#f6f9fb');
     }
-    [[0.5, 0.5, 6, 4], [9.4, 0.5, 6.4, 4], [0.5, 7.4, 5.9, 4], [9.4, 7.4, 6.4, 4]].forEach(([x, y, w, d]) =>
+    [[-2, 0.5, 8.5, 4], [9.4, 0.5, 10.1, 4], [-2, 7.4, 8.4, 4], [9.4, 7.4, 10.1, 4]].forEach(([x, y, w, d]) =>
       plano(suelo, x, y, w, d, 0, '#dde7ee'));
-    plano(suelo, 13.5, 7.7, 2.1, 3.4, 0, '#b5d0bf');
+    plano(suelo, 17.2, 7.7, 2.1, 3.4, 0, '#b5d0bf');
 
     const cosas = [];
     const cosa = (prof, dibujar, cls) => {
@@ -116,13 +117,6 @@
       return g;
     };
 
-    // Edificio de atrás
-    cosa(3, (g) => {
-      caja(g, 0.8, 0.8, 0, 2.2, 2, 5.6, '#cfd9e2');
-      ventanas(g, 'y', 2.8, 0.9, 2.9, 3, 0.6, 0.55, 6, 0.83);
-      ventanas(g, 'x', 3, 0.9, 2.7, 3, 0.6, 0.55, 6, 0.83);
-      caja(g, 1.3, 1.2, 5.6, 0.8, 0.8, 0.7, '#c9785a');
-    });
     // Estudio contable
     const contable = cosa(7.4, (g) => {
       caja(g, 3.4, 1.6, 0, 3, 2.8, 3.9, '#f3f6f8', '#dbe5ed');
@@ -144,11 +138,11 @@
       cartel(g, 'y', 11.05, 4.4, 1.37, 'INMOBILIARIA', 0.31, tono('#8c4a30'));
     }, 'edificio');
     // Casa
-    const casa = cosa(16.8, (g) => {
-      const [x, y, w, d, h] = [13.2, 1.6, 2.3, 2.4, 1.3];
+    const casa = cosa(20.5, (g) => {
+      const [x, y, w, d, h] = [16.9, 1.6, 2.3, 2.4, 1.3];
       caja(g, x, y, 0, w, d, h, '#f5efe4');
-      cara(g, 'y', y + d, 13.4, 14.15, 0.45, 1, L.VIDRIO, 'ventana');
-      cara(g, 'y', y + d, 14.5, 15, 0, 1, tono('#235488'));
+      cara(g, 'y', y + d, x + 0.2, x + 0.95, 0.45, 1, L.VIDRIO, 'ventana');
+      cara(g, 'y', y + d, x + 1.3, x + 1.8, 0, 1, tono('#235488'));
       ventanas(g, 'x', x + w, y + 0.2, y + d - 0.2, 2, 0.45, 0.55, 1, 1, 0.4);
       const m = y + d / 2, t = h + 1;
       poli(g, [[x + w + 0.1, y - 0.1, h], [x + w + 0.1, y + d + 0.1, h], [x + w + 0.1, m, t]], tono('#e3d9c8'));
@@ -174,18 +168,12 @@
       cara(g, 'y', 10.6, 10.1, 12.6, 1.5, 2.3, tono('#ffffff'));
       cartel(g, 'y', 11.35, 10.6, 1.67, 'PYME', 0.66, tono('#2f6b51'));
     }, 'edificio');
-    // Árboles
-    [[0.9, 4.75], [2.4, 4.75]].forEach(([x, y]) => cosa(x + y, (g) => arbol(g, x, y, JACARANDA)));
-    [[14.5, 7.9, VERDE], [15.1, 9, JACARANDA], [14.4, 10.7, JACARANDA], [1.2, 10.8, VERDE], [1.2, 8.2, JACARANDA], [9.3, 1, VERDE], [15.9, 0.8, VERDE], [15.4, 10.9, VERDE]]
-      .forEach(([x, y, c]) => cosa(x + y, (g) => arbol(g, x, y, c, 0.56)));
-
-    cosas.sort((a, b) => a.prof - b.prof);
-    const capa = el('g', {}, svg);
-    cosas.forEach((c) => capa.appendChild(c.g));
-
-    // Edificios que solo aparecen en "para quién": se dibujan acá para poder medirlos y después se sacan
-    const aparte = (dibujar) => { const g = el('g', {}, svg); dibujar(g); return g; };
-    const escuela = aparte((g) => {
+    // Los que siguen se dibujan desde 0,0 y se apoyan en su lote
+    const lote = (prof, x, y, escala, dibujar) => cosa(prof, (g) => {
+      const [a, b] = P(x, y), [c, d] = P(0, 0);
+      dibujar(el('g', { transform: `translate(${a - c * escala} ${b - d * escala}) scale(${escala})` }, g));
+    }, 'edificio');
+    const escuela = lote(10, -1.8, 8.7, 0.92, (g) => {
       caja(g, 0, 0, 0, 4.4, 2.2, 2, '#efd9a7');
       ventanas(g, 'y', 2.2, 0.15, 1.65, 2, 0.35, 0.5, 2, 0.8);
       ventanas(g, 'y', 2.2, 2.75, 4.25, 2, 0.35, 0.5, 2, 0.8);
@@ -197,7 +185,7 @@
       caja(g, 3.4, 1, 2, 0.06, 0.06, 1.7, '#8b9cab');
       ['#74b3e0', '#ffffff', '#74b3e0'].forEach((c, i) => cara(g, 'y', 1.06, 3.46, 4.4, 3.1 + i * 0.19, 3.29 + i * 0.19, tono(c)));
     });
-    const salud = aparte((g) => {
+    const salud = lote(5, 0, 1.8, 0.98, (g) => {
       caja(g, 0, 0, 0, 3.1, 2.4, 2.7, '#eef5f6', '#d3e6e8');
       ventanas(g, 'y', 2.4, 0.1, 3, 4, 1.5, 0.75, 1, 1);
       ventanas(g, 'x', 3.1, 0.15, 2.25, 3, 0.4, 0.65, 2, 1.1);
@@ -209,7 +197,7 @@
       cara(g, 'y', 1.45, 1.57, 1.73, 2.83, 3.47, '#ffffff');
       cara(g, 'y', 1.45, 1.33, 1.97, 3.07, 3.23, '#ffffff');
     });
-    const arquitectura = aparte((g) => {
+    const arquitectura = lote(17.5, 12.9, 1.6, 0.95, (g) => {
       caja(g, 0.5, 0.2, 0, 2.6, 2, 1.1, '#6d7f90');
       ventanas(g, 'y', 2.2, 0.6, 2.2, 2, 0.12, 0.85, 1, 1, 0.1);
       cara(g, 'y', 2.2, 2.4, 2.9, 0, 0.9, tono('#c2694a'));
@@ -221,7 +209,7 @@
       ventanas(g, 'y', 1.9, 0.45, 2.25, 2, 2.5, 0.55, 1, 1);
       ventanas(g, 'x', 2.3, 0.4, 1.8, 2, 2.5, 0.55, 1, 1);
     });
-    const comercio = aparte((g) => {
+    const comercio = lote(24, 13.6, 8.5, 1, (g) => {
       caja(g, 0, 0, 0, 3.2, 2.2, 2.2, '#f0d5cf');
       cara(g, 'y', 2.2, 0.2, 2, 0.2, 1.1, L.VIDRIO, 'ventana');
       cara(g, 'y', 2.2, 2.2, 2.95, 0, 1.1, tono('#7c3650'));
@@ -230,16 +218,22 @@
       cartel(g, 'y', 1.6, 2.2, 1.73, 'COMERCIO', 0.34, '#ffffff');
       for (let i = 0; i < 8; i++) poli(g, [[i * 0.4, 2.2, 1.55], [(i + 1) * 0.4, 2.2, 1.55], [(i + 1) * 0.4, 2.8, 1.15], [i * 0.4, 2.8, 1.15]], tono(i % 2 ? '#ffffff' : '#d9607f'));
     });
+    // Árboles
+    [[-1.3, 1.6], [-1.3, 3.4]].forEach(([x, y]) => cosa(x + y, (g) => arbol(g, x, y, JACARANDA)));
+    [[18.2, 7.9, VERDE], [18.8, 9, JACARANDA], [18.1, 10.7, JACARANDA], [9.3, 1, VERDE], [19.4, 0.8, VERDE], [19.1, 10.9, VERDE]]
+      .forEach(([x, y, c]) => cosa(x + y, (g) => arbol(g, x, y, c, 0.56)));
+
+    cosas.sort((a, b) => a.prof - b.prof);
+    const capa = el('g', {}, svg);
+    cosas.forEach((c) => capa.appendChild(c.g));
 
     // Cada edificio en su ficha de "para quién"
-    const propios = { escuela, salud, arquitectura, comercio };
-    Object.entries({ contable, juridico, inmo, pyme, ...propios }).forEach(([n, g]) => {
+    Object.entries({ contable, juridico, inmo, pyme, escuela, salud, arquitectura, comercio }).forEach(([n, g]) => {
       const lugar = document.querySelector(`[data-edificio="${n}"]`);
       const { x, y, width, height } = g.getBBox();
       lugar.replaceChildren();
       el('svg', { viewBox: `${x} ${y} ${width} ${height}`, 'aria-hidden': 'true' }, lugar).appendChild(g.cloneNode(true));
     });
-    Object.values(propios).forEach((g) => g.remove());
 
     // Nuestro auto, armado una vez por dirección. Se dibuja centrado en 0,0 y después se traslada.
     const [cx0, cy0] = P(0, 0);
@@ -319,8 +313,12 @@
       [contable, [4.9, 3, 4.3], 'Estudio contable', 'Computadoras y copias'],
       [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Expedientes con permisos'],
       [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Email y archivos compartidos'],
-      [casa, [14.4, 2.8, 2.6], 'Profesional', 'Arreglo de notebooks'],
+      [casa, [18.1, 2.8, 2.6], 'Profesional', 'Arreglo de notebooks'],
       [pyme, [11.3, 10.2, 2.4], 'Pyme', 'Usuarios y contraseñas'],
+      [escuela, [0.2, 9.8, 2.4], 'Escuela', 'Cuentas para docentes'],
+      [salud, [1.5, 3, 3.6], 'Consultorio', 'Historias clínicas con copia'],
+      [arquitectura, [14.4, 2.6, 3.2], 'Arquitectura', 'Computadoras para planos'],
+      [comercio, [15.2, 9.6, 2.4], 'Comercio', 'Copia de ventas y stock'],
     ];
     let prendido = null;
     const apagar = () => { prendido?.classList.remove('encendido'); prendido = null; globo.classList.remove('visible'); };
@@ -330,9 +328,15 @@
         prendido = g;
         g.classList.add('encendido');
         const [a, b] = P(...donde);
-        globo.style.left = `${(a / 860) * 100}%`;
-        globo.style.top = `${(b / 676) * 100}%`;
+        globo.style.left = `${(a / ANCHO) * 100}%`;
+        globo.style.top = `${((b - ARRIBA) / ALTO) * 100}%`;
         globo.innerHTML = `<b>${nombre}</b>${texto}`;
+        // Cerca del borde de la pantalla, el cartel se corre y la flecha sigue apuntando al edificio
+        const { left, width } = caja0.getBoundingClientRect();
+        const centro = left + (a / ANCHO) * width, medio = globo.offsetWidth / 2, borde = document.documentElement.clientWidth - 8;
+        const corre = Math.max(0, 8 + medio - centro) - Math.max(0, centro + medio - borde);
+        globo.style.marginLeft = `${corre}px`;
+        globo.style.setProperty('--flecha', `${-corre}px`);
         globo.classList.add('visible');
       };
       g.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && prender());
@@ -343,11 +347,11 @@
 
     // Recorridos: por la derecha, entrando por un borde y saliendo por otro
     const rutas = [
-      [[1.2, 6.36], [7.42, 6.36], [7.42, 10.8]],
-      [[8.38, 10.8], [8.38, 6.36], [15.2, 6.36]],
-      [[15.2, 5.44], [1.2, 5.44]],
-      [[7.42, 1.2], [7.42, 6.36], [15.2, 6.36]],
-      [[15.2, 5.44], [8.38, 5.44], [8.38, 1.2]],
+      [[-1.6, 6.36], [7.42, 6.36], [7.42, 10.8]],
+      [[8.38, 10.8], [8.38, 6.36], [19, 6.36]],
+      [[19, 5.44], [-1.6, 5.44]],
+      [[7.42, 1.2], [7.42, 6.36], [19, 6.36]],
+      [[19, 5.44], [8.38, 5.44], [8.38, 1.2]],
     ].map((r) => {
       const tramos = r.slice(1).map((b, i) => {
         const a = r[i];
@@ -363,7 +367,7 @@
       const borde = Math.min(viaje.d, total - viaje.d);
       poner(t.a[0] + (t.b[0] - t.a[0]) * k, t.a[1] + (t.b[1] - t.a[1]) * k, t.dir, Math.max(0, Math.min(1, borde / 0.7)));
     };
-    if (quieto) viaje.d = 3.4;
+    if (quieto) viaje.d = 6.2;
     ubicar();
     viaje.avanzar = (dt) => {
       viaje.d += dt * 2.1;

@@ -118,7 +118,7 @@ p { text-wrap: pretty; }
 .encendido .ventana { fill: var(--luz); }
 .globo { position: absolute; transform: translate(-50%, calc(-100% + 6px)); padding: 8px 13px; border-radius: 6px; background: #11283f; color: #fff; font-size: .9375rem; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
 .globo b { display: block; font-weight: 640; color: var(--luz); }
-.globo::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.globo::after { content: ''; position: absolute; left: calc(50% + var(--flecha, 0px)); bottom: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); }
 .globo.visible { opacity: 1; transform: translate(-50%, -100%); }
 .noche .globo { background: #fff; color: #11283f; }
 .noche .globo b { color: #235488; }

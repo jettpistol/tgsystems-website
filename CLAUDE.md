@@ -15,3 +15,4 @@
 ## Publicación
 
 - **Los cambios terminados se suben directo a `main`**, sin pull request. `main` es lo que se ve en tgsystems.net.ar.
+- **Al cambiar un archivo `.css` o `.js`, subir el número `?v=` en `index.html` y `404.html`.** Si no, quien ya visitó la web ve la página nueva con los estilos y dibujos viejos guardados en su navegador.
