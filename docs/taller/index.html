@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>El taller de TG Systems (prueba)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; } ul { list-style: none; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #0b1b30; }
+  .ancho { max-width: 1240px; margin-inline: auto; padding: 40px 20px; }
+</style>
+<link rel="stylesheet" href="taller.css" />
+</head>
+<body>
+<section class="seccion-taller">
+  <div class="ancho">
+    <h2>Tres personas, con nombre y función</h2>
+<!-- taller: desde acá -->
+<div class="taller" data-taller>
+  <div class="escena">
+    <canvas role="img" aria-label="El taller de TG Systems en píxeles. De un lado, una oficina con escritorios, sillón y café. Del otro, bancos de reparación con herramientas, computadoras abiertas, cables, un rack y equipos de red. Taiel, Nico y Juako trabajan y caminan entre los puestos."></canvas>
+    <div class="dice" aria-hidden="true" hidden></div>
+  </div>
+  <ul class="plantel" aria-label="El equipo">
+    <li><button type="button" data-taller-persona="taiel"><b>Taiel</b><span>Sistemas y seguridad</span><span class="bio">Administra equipos, cuentas y permisos para empresas internacionales. Certificado por Microsoft en administración de Microsoft 365 (MS‑102) y en identidades y accesos (SC‑300). Son certificaciones personales.</span></button></li>
+    <li><button type="button" data-taller-persona="nico"><b>Nico</b><span>Computadoras y visitas</span><span class="bio">Arma, repara y mejora computadoras. Se formó junto a Taiel en armado y mantenimiento de PC, y coordina el trabajo en tu oficina.</span></button></li>
+    <li><button type="button" data-taller-persona="juako"><b>Juako</b><span>Primer contacto</span><span class="bio">Escucha qué necesitás, coordina la visita y te mantiene al tanto. Lo técnico se lo pasa a Taiel o a Nico.</span></button></li>
+  </ul>
+  <button class="frenar" type="button" data-frenar hidden>Pausar animación</button>
+</div>
+<!-- taller: hasta acá -->
+  </div>
+</section>
+<script src="taller.js" defer></script>
+</body>
+</html>

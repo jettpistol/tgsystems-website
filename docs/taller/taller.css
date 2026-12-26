@@ -1,0 +1,26 @@
+/* El taller: todo cuelga de .taller y usa colores propios, para no depender del tema de la página */
+.seccion-taller { background: #0b1b30; color: #b9cde0; overflow: clip; }
+.seccion-taller h2 { color: #fff; }
+.taller { --t-luz: #ffc94f; --t-azul: #235488; --t-tinta: #11283f; margin-top: 12px; color: #b9cde0; }
+.taller button { background: none; border-inline: 0; border-bottom: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.taller .escena { position: relative; max-width: 1100px; margin-inline: auto; }
+.taller .escena canvas { display: block; width: 100%; height: auto; aspect-ratio: 520 / 392; }
+.taller .dice { position: absolute; z-index: 2; left: var(--x, 0); top: var(--y, 0); width: 300px; padding: 14px 16px; border-radius: 4px; background: #f6f9fb; color: var(--t-tinta); font-size: .9688rem; line-height: 1.42; pointer-events: none; box-shadow: 0 0 0 2px #0b1b30, 0 14px 30px rgb(0 0 0 / .5); }
+.taller .dice[hidden] { display: none; }
+.taller .dice b { font-size: 1.125rem; } .taller .dice i { margin-left: 8px; font-style: normal; font-weight: 600; color: var(--t-azul); }
+.taller .dice p { margin-top: 5px; } .taller .dice p:last-child { font-weight: 640; color: var(--t-azul); }
+.taller .dice::after { content: ''; position: absolute; left: var(--punta, 50%); bottom: -7px; width: 14px; height: 14px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.taller .dice.abajo::after { bottom: auto; top: -7px; }
+.taller .plantel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 20px; border-top: 1px solid rgb(255 255 255 / .2); }
+.taller .plantel button { width: 100%; min-height: 76px; margin-top: -1px; padding: 15px 0; border-top: 3px solid transparent; line-height: 1.4; }
+.taller .plantel button.activo { border-color: var(--t-luz); }
+.taller .plantel b { display: block; font-size: 1.1875rem; color: #fff; }
+.taller .plantel span { display: block; }
+.taller.viva .bio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.taller .frenar { border: 0; padding: 0; margin-top: 14px; min-height: 44px; font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 820px) {
+  .taller .escena { width: 100vw; margin-inline: calc(50% - 50vw); }
+  .taller .dice { position: static; width: auto; margin: 10px var(--margen, 20px) 0; }
+  .taller .dice::after { display: none; }
+  .taller .plantel { gap: 0 12px; } .taller .plantel span { font-size: .9375rem; }
+}
