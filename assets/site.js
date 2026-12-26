@@ -15,7 +15,7 @@
   }));
   marcar();
 
-  // Fichas (para quién y equipo): con mouse se abren solos; al tocar, se abre uno por vez
+  // Fichas del equipo: con mouse se abren solos; al tocar, se abre uno por vez
   const fichas = [...document.querySelectorAll('.fichas button')];
   fichas.forEach((b) => b.addEventListener('click', () => {
     const abrir = b.getAttribute('aria-expanded') !== 'true';

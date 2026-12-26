@@ -2,13 +2,12 @@
 // - ciudad():   nuestro auto recorre la cuadra; cada edificio se enciende al pasarle el mouse (hero)
 // - oficina():  la oficina y sus partes, unidas a los textos de al lado (sección Servicios)
 // - notebook(): la notebook que se desarma al bajar (sección Reparación)
-// - retrato():  las tres personas del equipo
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const K = 0.866;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ── Herramientas ───────────────────────────────────────────
+  // Herramientas
   const el = (tag, attrs = {}, padre) => {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -84,7 +83,7 @@
     if (gorra) { caja(cabeza, x + 0.08, y - 0.03, z + 1.2, 0.46, 0.46, 0.13, gorra); caja(cabeza, x + 0.08, y + 0.43, z + 1.2, 0.46, 0.2, 0.05, gorra); }
   };
 
-  // ── Hero: la cuadra ────────────────────────────────────────
+  // Hero: la cuadra
   function ciudad(caja0) {
     const noche = document.documentElement.classList.contains('noche');
     caja0.querySelectorAll('svg, .globo').forEach((n) => n.remove());
@@ -256,11 +255,11 @@
     globo.className = 'globo';
     caja0.appendChild(globo);
     const lugares = [
-      [contable, [4.9, 3, 4.3], 'Estudio contable', 'Computadoras listas'],
-      [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Archivos con respaldo'],
-      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Email y permisos en orden'],
-      [casa, [14.4, 2.8, 2.6], 'Profesional', 'Notebook reparada'],
-      [pyme, [11.3, 10.2, 2.4], 'Pyme', 'Accesos bajo control'],
+      [contable, [4.9, 3, 4.3], 'Estudio contable', 'Computadoras y copias'],
+      [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Expedientes con permisos'],
+      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Email y archivos compartidos'],
+      [casa, [14.4, 2.8, 2.6], 'Profesional', 'Arreglo de notebooks'],
+      [pyme, [11.3, 10.2, 2.4], 'Pyme', 'Usuarios y contraseñas'],
     ];
     let prendido = null;
     const apagar = () => { prendido?.classList.remove('encendido'); prendido = null; globo.classList.remove('visible'); };
@@ -339,7 +338,7 @@
     revisar();
   }
 
-  // ── Empresas: la oficina ───────────────────────────────────
+  // Empresas: la oficina
   function oficina(caja0) {
     caja0.replaceChildren();
     const noche = document.documentElement.classList.contains('noche');
@@ -504,7 +503,7 @@
     partes.forEach((p) => unir(p, p.dataset.parte));
   }
 
-  // ── Reparación: la notebook desarmada ────────────────────
+  // Reparación: la notebook desarmada
   function notebook(caja0) {
     const svg = el('svg', { viewBox: '0 0 580 560', 'aria-hidden': 'true' }, caja0);
     const { P, plano, caja } = lapiz(40, 150, 330);
@@ -569,7 +568,7 @@
     }, { threshold: [0, 0.5, 0.92] }).observe(caja0);
   }
 
-  // ── Equipo: de pie, con la misma remera
+  // Equipo: de pie, con la misma remera
   function retrato(caja0) {
     const [pelo, piel, extra] = { taiel: ['#3b2a22', '#eab893'], nico: ['#5b3a28', '#f0c3a0', 'gorra'], juako: ['#1e1a1d', '#d9a27c', 'vincha'] }[caja0.dataset.persona];
     const svg = el('svg', { viewBox: '0 -12 130 162', 'aria-hidden': 'true' }, caja0);
