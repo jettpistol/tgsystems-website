@@ -2,6 +2,7 @@
 // - ciudad():   nuestro auto recorre la cuadra; cada edificio se enciende al pasarle el mouse (hero)
 // - oficina():  la oficina y sus partes, unidas a los textos de al lado (sección Servicios)
 // - notebook(): la notebook que se desarma al bajar (sección Reparación)
+// - remoto():   la notebook conectada (sección Cobertura)
 // - retrato():  las tres personas del equipo
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -174,7 +175,7 @@
       cara(g, 'y', 10.6, 10.1, 12.6, 1.5, 2.3, tono('#ffffff'));
       cartel(g, 'y', 11.35, 10.6, 1.67, 'PYME', 0.66, tono('#2f6b51'));
     }, 'edificio');
-    // Árboles: en Olivos los jacarandás florecen en noviembre
+    // Árboles
     [[0.9, 4.75], [2.4, 4.75]].forEach(([x, y]) => cosa(x + y, (g) => arbol(g, x, y, JACARANDA)));
     [[14.5, 7.9, VERDE], [15.1, 9, JACARANDA], [14.4, 10.7, JACARANDA], [1.2, 10.8, VERDE], [1.2, 8.2, JACARANDA], [9.3, 1, VERDE], [15.9, 0.8, VERDE], [15.4, 10.9, VERDE]]
       .forEach(([x, y, c]) => cosa(x + y, (g) => arbol(g, x, y, c, 0.56)));
@@ -237,6 +238,16 @@
     };
     const vistas = { '+x': armar('x', 1), '-x': armar('x', -1), '+y': armar('y', 1), '-y': armar('y', -1) };
     capa.appendChild(auto);
+
+    // El mismo auto, en la sección de cobertura
+    {
+      const lugar = document.querySelector('[data-dibujo="auto"]');
+      const { x, y, width, height } = vistas['+x'].getBBox();
+      const copia = vistas['+x'].cloneNode(true);
+      copia.removeAttribute('visibility');
+      lugar.replaceChildren();
+      el('svg', { viewBox: `${x} ${y} ${width} ${height}`, 'aria-hidden': 'true' }, lugar).appendChild(copia);
+    }
     let dirAntes = '';
     const poner = (x, y, dir, alfa) => {
       const [a, b] = P(x, y);
@@ -277,9 +288,9 @@
       };
       g.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && prender());
       g.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && apagar());
-      g.addEventListener('click', prender);
+      g.addEventListener('click', (e) => e.pointerType !== 'mouse' && (prendido === g ? apagar() : prender()));
     });
-    svg.addEventListener('click', (e) => { if (!e.target.closest('.edificio')) apagar(); });
+    svg.addEventListener('click', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('.edificio')) apagar(); });
 
     // Recorridos: por la derecha, entrando por un borde y saliendo por otro
     const rutas = [
@@ -316,26 +327,19 @@
   const viaje = { ruta: 0, d: 0, avanzar: null };
   function manejar(caja0) {
     if (quieto) return;
-    let id = 0, antes = 0, visible = true, pausa = false;
+    let id = 0, antes = 0, visible = true;
     const cuadro = (ahora) => {
       viaje.avanzar(Math.min((ahora - (antes || ahora)) / 1000, 0.05));
       antes = ahora;
       id = requestAnimationFrame(cuadro);
     };
     const revisar = () => {
-      const andar = visible && !pausa && !document.hidden;
+      const andar = visible && !document.hidden;
       if (andar && !id) { antes = 0; id = requestAnimationFrame(cuadro); }
       if (!andar) { cancelAnimationFrame(id); id = 0; }
     };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; revisar(); }).observe(caja0);
     document.addEventListener('visibilitychange', revisar);
-    const boton = document.querySelector('[data-pausa]');
-    boton.hidden = false;
-    boton.addEventListener('click', () => {
-      pausa = !pausa;
-      boton.textContent = pausa ? 'Reanudar animación' : 'Pausar animación';
-      revisar();
-    });
     revisar();
   }
 
@@ -490,7 +494,9 @@
     // Dibujo y texto van de la mano: señalar uno resalta el otro
     const textos = [...document.querySelectorAll('[data-servicio]')];
     const partes = [...svg.querySelectorAll('.parte')];
+    let elegido = null;
     const elegir = (n) => {
+      elegido = n;
       svg.classList.toggle('con-foco', !!n);
       textos.forEach((t) => t.classList.toggle('activo', t.dataset.servicio === n));
       partes.forEach((p) => p.classList.toggle('activa', p.dataset.parte === n));
@@ -498,7 +504,8 @@
     const unir = (nodo, n) => {
       nodo.onpointerenter = (e) => e.pointerType === 'mouse' && elegir(n);
       nodo.onpointerleave = (e) => e.pointerType === 'mouse' && elegir(null);
-      nodo.onclick = () => elegir(n);
+      // Al tocar: prende, y si ya estaba prendido lo apaga. El clic del mouse no hace nada
+      nodo.onclick = (e) => e.pointerType !== 'mouse' && elegir(elegido === n ? null : n);
     };
     textos.forEach((t) => unir(t, t.dataset.servicio));
     partes.forEach((p) => unir(p, p.dataset.parte));
@@ -568,6 +575,23 @@
       setTimeout(() => abrir(e.intersectionRatio > 0.9 ? 1 : 0), 500);
     }, { threshold: [0, 0.5, 0.92] }).observe(caja0);
   }
+
+  // ── Cobertura: una notebook con alguien del otro lado
+  function remoto(caja0) {
+    const svg = el('svg', { viewBox: '22 -14 142 146', 'aria-hidden': 'true' }, caja0);
+    const { P, plano, caja, cara } = lapiz(38, 78, 52);
+    caja(svg, 0, 0, 0, 2.4, 1.6, 0.12, '#a9bccd', '#dfe8ef');
+    for (let f = 0; f < 3; f++) for (let i = 0; i < 7; i++) plano(svg, 0.2 + i * 0.29, 0.3 + f * 0.27, 0.23, 0.2, 0.13, '#16406b');
+    plano(svg, 0.8, 1.18, 0.8, 0.3, 0.13, '#c3d1dc');
+    caja(svg, 0, -0.1, 0.12, 2.4, 0.1, 1.5, '#16304d');
+    cara(svg, 'y', 0.01, 0.12, 2.28, 0.24, 1.5, '#4aa3e8');
+    cara(svg, 'y', 0.02, 0.26, 1.02, 0.56, 1.32, '#d6eefd');
+    const [x, y] = P(0.64, 0.03, 1.06);
+    el('ellipse', { cx: x, cy: y, rx: 5.5, ry: 6.5, fill: '#235488' }, svg);
+    cara(svg, 'y', 0.03, 0.42, 0.86, 0.56, 0.84, '#235488');
+    [0.9, 0.6, 0.75].forEach((l, i) => cara(svg, 'y', 0.02, 1.2, 1.2 + l, 1.18 - i * 0.24, 1.27 - i * 0.24, '#ffffff'));
+  }
+  remoto(document.querySelector('[data-dibujo="remoto"]'));
 
   // ── Equipo: de pie, con la misma remera
   function retrato(caja0) {

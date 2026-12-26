@@ -6,8 +6,8 @@
 - **Sin tipografía monoespaciada ni itálicas decorativas.** Las aclaraciones van más chicas y más suaves que el texto principal.
 - **Solo empresas, estudios y profesionales.** Nada para particulares.
 - **Sin precios.**
-- **Sin preferencias dentro de Zona Norte:** ninguna localidad se destaca sobre otra.
+- **Cobertura:** presencial en toda CABA y GBA, remoto en toda la Argentina. No se nombra ni se destaca una zona o localidad sobre otra.
 - **Sin nombrar un software o un rubro muy puntual** (por ejemplo, WMS) si eso achica a quién le hablamos.
 - **Sin dirección particular.**
 - **Sin clientes, cifras ni certificaciones que no podamos probar.** MS-102 y SC-300 son de Taiel, no de la empresa.
-- **Todo lo que aparece al pasar el mouse también tiene que andar al tocar.**
+- **Todo lo que aparece al pasar el mouse también tiene que andar al tocar.** Con mouse, el clic no deja nada abierto ni fijo.
