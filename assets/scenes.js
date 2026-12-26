@@ -1,6 +1,5 @@
 // Ilustraciones de TG Systems, dibujadas en código (SVG isométrico, sin imágenes ni librerías).
 // - ciudad():   nuestro auto recorre la cuadra; cada edificio se enciende al pasarle el mouse (hero)
-// - oficina():  la oficina y sus partes, unidas a los textos de al lado (sección Servicios)
 // - notebook(): la notebook que se desarma al bajar (sección Reparación)
 // - remoto():   la notebook conectada (sección Cobertura)
 (() => {
@@ -69,19 +68,6 @@
       el('ellipse', { cx: hx, cy: hy, rx: r * 0.5 * U, ry: r * 0.32 * U, fill: tono(mezcla(c, '#ffffff', 0.28)) }, g);
     };
     return { P, tono, poli, plano, caja, cara, ventanas, cartel, arbol, U, VIDRIO };
-  };
-
-  // Personas de bloques. 'espalda' = mirando al fondo; si no, de frente
-  const gente = ({ caja, cara }) => (g, x, y, z, ropa, piel, pelo, espalda, gorra) => {
-    caja(g, x, y, z, 0.62, 0.4, 0.78, ropa);
-    const cabeza = el('g', { class: 'cabeza-p' }, g);
-    caja(cabeza, x + 0.1, y - 0.01, z + 0.8, 0.42, 0.42, 0.44, espalda ? pelo : piel, pelo);
-    if (!espalda) {
-      cara(cabeza, 'y', y + 0.42, x + 0.1, x + 0.52, z + 1.12, z + 1.24, pelo);
-      cara(cabeza, 'y', y + 0.425, x + 0.19, x + 0.25, z + 0.96, z + 1.05, '#11283f');
-      cara(cabeza, 'y', y + 0.425, x + 0.37, x + 0.43, z + 0.96, z + 1.05, '#11283f');
-    } else cara(cabeza, 'x', x + 0.525, y, y + 0.2, z + 0.84, z + 1.1, piel);
-    if (gorra) { caja(cabeza, x + 0.08, y - 0.03, z + 1.2, 0.46, 0.46, 0.13, gorra); caja(cabeza, x + 0.08, y + 0.43, z + 1.2, 0.46, 0.2, 0.05, gorra); }
   };
 
   // Hero: la cuadra
@@ -392,174 +378,6 @@
     revisar();
   }
 
-  // Empresas: la oficina
-  function oficina(caja0) {
-    caja0.replaceChildren();
-    const noche = document.documentElement.classList.contains('noche');
-    const svg = el('svg', { viewBox: '0 0 760 640', 'aria-hidden': 'true' }, caja0);
-    const { P, poli, plano, caja, cara } = lapiz(42, 372, 200);
-    const de = (dia, oscuro) => (noche ? oscuro : dia);
-    const fondo = el('g', { class: 'fondo' }, svg);
-    const elipse = (g, x, y, z, rx, ry, fill, extra = {}) => { const [cx, cy] = P(x, y, z); return el('ellipse', { cx, cy, rx, ry, fill, ...extra }, g); };
-
-    // Piso de madera, paredes y alfombra
-    caja(fondo, 0, 0, -0.3, 10, 8, 0.3, de('#b98a5c', '#4a3a33'), de('#e3bd8c', '#7a604c'));
-    for (let y = 0; y < 8; y += 0.5) {
-      plano(fondo, 0, y, 10, 0.03, 0, de('#cfa573', '#69513f'));
-      for (let x = (y * 3.4) % 2.6; x < 10; x += 2.6) plano(fondo, x, y, 0.03, 0.5, 0, de('#cfa573', '#69513f'));
-    }
-    poli(fondo, [[0, 0, 0], [10, 0, 0], [10, 0, 4], [0, 0, 4]], de('#fdeccb', '#3b4a68'));
-    poli(fondo, [[0, 0, 0], [0, 8, 0], [0, 8, 4], [0, 0, 4]], de('#8fbfe6', '#2a3b59'));
-    cara(fondo, 'y', 0.01, 0, 10, 0, 0.22, de('#ffffff', '#50628a'));
-    cara(fondo, 'x', 0.01, 0, 8, 0, 0.22, de('#e8f2fa', '#445577'));
-    poli(fondo, [[0, 0, 4], [10, 0, 4], [10, -0.2, 4], [-0.2, -0.2, 4], [-0.2, 8, 4], [0, 8, 4]], '#235488');
-    plano(fondo, 2.5, 1.7, 6.9, 3.1, 0.01, de('#3f79b3', '#264f7c'));
-    plano(fondo, 2.65, 1.85, 6.6, 2.8, 0.015, de('#5b95cd', '#2f6093'));
-
-    // Ventana con un jacarandá afuera
-    cara(fondo, 'x', 0.01, 4.7, 7.4, 1.25, 3.35, '#ffffff');
-    cara(fondo, 'x', 0.02, 4.82, 7.28, 1.37, 3.23, de('#d5eefc', '#12233d'));
-    [[5.5, 2.35, 15, 17], [6, 2.65, 19, 18], [6.5, 2.2, 15, 15]].forEach(([y, z, rx, ry], i) =>
-      elipse(fondo, 0.03, y, z, rx, ry, de(['#9a86d1', '#ab98de', '#8a75c4'], ['#51457f', '#5c4f8d', '#483d73'])[i]));
-    cara(fondo, 'x', 0.03, 5.98, 6.1, 1.37, 2, de('#7a6250', '#3a3140'));
-    cara(fondo, 'x', 0.04, 6, 6.08, 1.37, 3.23, '#ffffff');
-    cara(fondo, 'x', 0.04, 4.82, 7.28, 2.27, 2.33, '#ffffff');
-
-    // Biblioteca con biblioratos
-    caja(fondo, 0.02, 2.3, 0, 0.6, 2.1, 2.7, '#a9744a', '#c48d5f');
-    const lomos = ['#d9553f', '#ffc94f', '#235488', '#ffffff', '#6fa287', '#9a86d1', '#d98f6c'];
-    [0.15, 1, 1.85].forEach((z, f) => {
-      cara(fondo, 'x', 0.63, 2.4, 4.3, z, z + 0.72, '#6f4a30');
-      for (let i = 0; i < 8; i++) if ((i + f * 3) % 9 !== 7) cara(fondo, 'x', 0.64, 2.44 + i * 0.23, 2.63 + i * 0.23, z, z + 0.52 + ((i * 7 + f) % 3) * 0.06, lomos[(i + f * 2) % 7]);
-    });
-
-    // Reloj, cuadro y banderín de luces
-    elipse(fondo, 2.45, 0.02, 2.5, 14, 17, '#235488');
-    elipse(fondo, 2.45, 0.03, 2.5, 11, 13.5, '#ffffff');
-    { const [a, b] = P(2.45, 0.04, 2.5); el('path', { d: `M${a} ${b - 8} V${b} L${a + 6} ${b + 4}`, fill: 'none', stroke: '#11283f', 'stroke-width': 2, 'stroke-linecap': 'round' }, fondo); }
-
-    const parte = (n) => el('g', { class: 'parte', 'data-parte': n }, svg);
-    const persona = gente({ caja, cara });
-
-    // Cuentas: el tablero de usuarios
-    const cuentas = parte('cuentas');
-    cara(cuentas, 'y', 0.02, 5, 9.4, 1.15, 3.6, '#11283f');
-    cara(cuentas, 'y', 0.03, 5.12, 9.28, 1.27, 3.48, '#235488');
-    ['#ffc94f', '#ff9d7a', '#b9a6ee', '#8fe0b5', '#ffffff', '#ffc94f'].forEach((c, i) => {
-      const x = 5.75 + (i % 3) * 1.25, z = 2.5 - Math.floor(i / 3) * 1.02;
-      const f = el('g', { class: 'ficha', style: `--n:${i}` }, cuentas);
-      cara(f, 'y', 0.04, x - 0.48, x + 0.58, z - 0.06, z + 0.8, '#3f7fbe');
-      elipse(f, x + 0.05, 0.05, z + 0.54, 6.5, 8, c);
-      cara(f, 'y', 0.05, x - 0.24, x + 0.34, z + 0.05, z + 0.26, c);
-    });
-
-    // Copias: servidor, cables y candado
-    const redes = parte('copias');
-    const cable = (a) => el('polyline', { points: a.map((p) => P(...p).join(',')).join(' '), class: 'cable' }, redes);
-    cable([[1.8, 1.4, 0], [2.3, 1.4, 0], [2.3, 2.6, 0], [3, 2.6, 0]]);
-    cable([[2.3, 1.4, 0], [6, 1.4, 0], [6, 2.6, 0], [6.4, 2.6, 0]]);
-    cable([[2.3, 2.6, 0], [2.3, 6.2, 0], [2.7, 6.2, 0]]);
-    caja(redes, 0.3, 0.4, 0, 1.5, 1.4, 3, '#1d3f63', '#3f6b98');
-    for (let i = 0; i < 6; i++) {
-      cara(redes, 'y', 1.8, 0.42, 1.68, 0.3 + i * 0.43, 0.6 + i * 0.43, '#0f2338');
-      ['#7fe0a8', '#ffc94f', '#7fe0a8'].forEach((c, k) =>
-        cara(redes, 'y', 1.81, 0.5 + k * 0.2, 0.62 + k * 0.2, 0.4 + i * 0.43, 0.5 + i * 0.43, c, 'led').style.setProperty('--n', (i * 2 + k * 3) % 5));
-    }
-    { // candado en la pared
-      const q = (x, z) => P(x, 0.06, z).join(' ');
-      el('path', { d: `M${q(3.55, 2.75)} L${q(3.55, 3)} C${q(3.55, 3.5)} ${q(4.15, 3.5)} ${q(4.15, 3)} L${q(4.15, 2.75)}`, class: 'arco' }, redes);
-      const cuerpo = el('g', { class: 'ficha', style: '--n:0' }, redes);
-      cara(cuerpo, 'y', 0.07, 3.32, 4.38, 1.95, 2.8, '#ffc94f');
-      elipse(cuerpo, 3.85, 0.08, 2.45, 5, 6, '#11283f');
-      cara(cuerpo, 'y', 0.08, 3.8, 3.9, 2.15, 2.45, '#11283f');
-    }
-
-    // Equipos: dos puestos con gente trabajando
-    const equipos = parte('computadoras');
-    const puesto = (x, y, ropa, piel, pelo, silla, mate) => {
-      [[x + 0.05, y + 0.05], [x + 2.35, y + 0.05], [x + 0.05, y + 1.1], [x + 2.35, y + 1.1]].forEach(([a, b]) => caja(equipos, a, b, 0, 0.1, 0.1, 0.95, '#5d7185'));
-      caja(equipos, x + 1.85, y + 0.25, 0, 0.45, 0.8, 0.8, '#16406b', '#2e6399');
-      caja(equipos, x, y, 0.95, 2.5, 1.25, 0.1, '#dfe7ee', '#ffffff');
-      caja(equipos, x + 1, y + 0.3, 1.05, 0.3, 0.16, 0.3, '#5d7185');
-      caja(equipos, x + 0.4, y + 0.3, 1.3, 1.55, 0.12, 1, '#11283f');
-      cara(equipos, 'y', y + 0.43, x + 0.48, x + 1.87, 1.38, 2.22, '#4aa3e8');
-      [0.95, 0.6, 0.8].forEach((l, i) => cara(equipos, 'y', y + 0.44, x + 0.6, x + 0.6 + l, 2 - i * 0.2, 2.08 - i * 0.2, i ? '#d6eefd' : '#ffc94f', 'renglon'));
-      plano(equipos, x + 0.55, y + 0.78, 1.1, 0.32, 1.06, '#c3d1dc');
-      if (mate) { // termo y mate
-        caja(equipos, x + 2.05, y + 0.35, 1.05, 0.2, 0.2, 0.5, '#d9553f', '#11283f');
-        caja(equipos, x + 2.08, y + 0.75, 1.05, 0.18, 0.18, 0.18, '#8c5a35', '#6fa287');
-      } else {
-        caja(equipos, x + 2, y + 0.4, 1.05, 0.3, 0.45, 0.06, '#d9553f', '#ff9d7a');
-        caja(equipos, x + 2.02, y + 0.42, 1.11, 0.28, 0.42, 0.06, '#ffffff');
-        elipse(equipos, x + 0.2, y + 0.8, 1.13, 5, 6, '#ffc94f');
-      }
-      // silla, persona y respaldo
-      caja(equipos, x + 0.98, y + 1.9, 0, 0.12, 0.12, 0.5, '#44586c');
-      caja(equipos, x + 0.6, y + 1.55, 0.5, 0.88, 0.85, 0.14, silla);
-      const manos = el('g', { class: 'manos' }, equipos);
-      caja(manos, x + 0.6, y + 1.1, 1.12, 0.16, 0.55, 0.15, ropa);
-      caja(manos, x + 1.32, y + 1.1, 1.12, 0.16, 0.55, 0.15, ropa);
-      persona(equipos, x + 0.73, y + 1.62, 0.64, ropa, piel, pelo, true);
-      caja(equipos, x + 0.62, y + 2.3, 0.64, 0.84, 0.12, 0.6, silla);
-    };
-    puesto(3, 2, '#d9553f', '#e8b48d', '#3b2a22', '#ffc94f', true);
-    puesto(6.4, 2, '#6fa287', '#c98e66', '#1e1a1d', '#9a86d1', false);
-
-    // Reparación: alguien de TG con una PC abierta
-    const rep = parte('computadoras');
-    persona(rep, 5.2, 4.95, 0.95, '#235488', '#f0c3a0', '#5b3a28', false, '#ffc94f');
-    [[2.85, 5.55], [6.0, 5.55], [2.85, 7.1], [6.0, 7.1]].forEach(([a, b]) => caja(rep, a, b, 0, 0.12, 0.12, 0.95, '#5d7185'));
-    caja(rep, 2.7, 5.4, 0.95, 3.6, 2, 0.12, '#c2694a', '#e08a63');
-    plano(rep, 2.95, 5.65, 3.1, 1.5, 1.08, '#235488');
-    caja(rep, 3.2, 5.8, 1.08, 1.6, 1.15, 0.45, '#dfe7ee', '#11283f');
-    plano(rep, 3.32, 5.92, 0.85, 0.9, 1.54, '#4fae7e');
-    caja(rep, 3.5, 6.1, 1.54, 0.35, 0.35, 0.2, '#c3d1dc');
-    plano(rep, 3.98, 5.98, 0.07, 0.75, 1.55, '#ffc94f');
-    plano(rep, 4.1, 5.98, 0.07, 0.75, 1.55, '#ffc94f');
-    caja(rep, 4.28, 5.95, 1.54, 0.4, 0.55, 0.08, '#d9553f');
-    const brazo = el('g', { class: 'brazo' }, rep);
-    caja(brazo, 5.02, 5.1, 1.42, 0.17, 0.6, 0.15, '#235488');
-    caja(brazo, 5.02, 5.68, 1.42, 0.17, 0.14, 0.15, '#f0c3a0');
-    caja(brazo, 5.07, 5.74, 1.1, 0.06, 0.06, 0.36, '#ffc94f');
-    plano(rep, 5.05, 6.6, 0.85, 0.1, 1.09, '#ffc94f');
-    plano(rep, 5.05, 6.85, 0.85, 0.1, 1.09, '#ffffff');
-
-    // Adelante: plantas y dispenser de agua
-    const frente = el('g', { class: 'fondo' }, svg);
-    const planta = (x, y, maceta, k) => {
-      caja(frente, x, y, 0, 0.7, 0.7, 0.65, maceta);
-      [[-20, -30, -38], [20, -30, 38], [-11, -44, -18], [11, -44, 18], [0, -52, 0]].forEach(([dx, dy, r], i) => {
-        const [a, b] = P(x + 0.35, y + 0.35, 0.7);
-        const cx = a + dx * k, cy = b + dy * 0.62 * k;
-        el('ellipse', { cx, cy, rx: 8 * k, ry: 25 * k, fill: i % 2 ? '#4f9a76' : '#6cba93', transform: `rotate(${r} ${cx} ${cy})` }, frente);
-      });
-    };
-    caja(frente, 0.35, 7.1, 0, 0.6, 0.6, 1.25, '#ffffff');
-    cara(frente, 'y', 7.71, 0.5, 0.8, 0.75, 0.95, '#235488');
-    caja(frente, 0.42, 7.17, 1.25, 0.46, 0.46, 0.65, '#7cc4ef', '#c8e9fb');
-    planta(8.7, 6.2, '#d9553f', 1.15);
-    planta(9.1, 0.7, '#ffc94f', 0.9);
-
-    // Dibujo y texto van de la mano: señalar uno resalta el otro
-    const textos = [...document.querySelectorAll('[data-servicio]')];
-    const partes = [...svg.querySelectorAll('.parte')];
-    let elegido = null;
-    const elegir = (n) => {
-      elegido = n;
-      svg.classList.toggle('con-foco', !!n);
-      textos.forEach((t) => t.classList.toggle('activo', t.dataset.servicio === n));
-      partes.forEach((p) => p.classList.toggle('activa', p.dataset.parte === n));
-    };
-    const unir = (nodo, n) => {
-      nodo.onpointerenter = (e) => e.pointerType === 'mouse' && elegir(n);
-      nodo.onpointerleave = (e) => e.pointerType === 'mouse' && elegir(null);
-      // Al tocar: prende, y si ya estaba prendido lo apaga. El clic del mouse no hace nada
-      nodo.onclick = (e) => e.pointerType !== 'mouse' && elegir(elegido === n ? null : n);
-    };
-    textos.forEach((t) => unir(t, t.dataset.servicio));
-    partes.forEach((p) => unir(p, p.dataset.parte));
-  }
-
   // Reparación: la notebook desarmada
   function notebook(caja0) {
     const svg = el('svg', { viewBox: '0 0 580 560', 'aria-hidden': 'true' }, caja0);
@@ -642,11 +460,10 @@
   }
   remoto(document.querySelector('[data-dibujo="remoto"]'));
 
-  const [cuadra, sala, compu] = ['ciudad', 'oficina', 'notebook'].map((n) => document.querySelector(`[data-escena="${n}"]`));
+  const [cuadra, compu] = ['ciudad', 'notebook'].map((n) => document.querySelector(`[data-escena="${n}"]`));
   ciudad(cuadra);
-  oficina(sala);
   notebook(compu);
   manejar(cuadra);
   // site.js avisa cuando cambia el tema
-  document.addEventListener('tema', () => { ciudad(cuadra); oficina(sala); });
+  document.addEventListener('tema', () => ciudad(cuadra));
 })();

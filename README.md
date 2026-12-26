@@ -11,15 +11,15 @@ Landing page de TG Systems (soporte informático para empresas: presencial en CA
 |---|---|
 | `index.html` | Todo el texto, por bloque (`<!-- SERVICIOS -->`, `<!-- EQUIPO -->`, etc.) |
 | `assets/styles.css` | Estilos. Los colores están arriba de todo, en `:root` |
-| `assets/scenes.js` | Las ilustraciones, dibujadas en código: la cuadra, la oficina, la notebook y la cobertura |
-| `assets/taller.js` y `taller.css` | La escena animada del equipo, en píxeles |
+| `assets/scenes.js` | Las ilustraciones, dibujadas en código: la cuadra, la notebook y la cobertura |
+| `assets/taller.js` y `taller.css` | La escena animada de Servicios, en píxeles: el equipo trabajando en el taller |
 | `assets/site.js` | Tema, menú, formulario → WhatsApp y botón flotante |
 | `assets/fonts/` | Archivo (licencia OFL), servida desde el propio sitio |
 
 ## Ilustraciones
 
 - La cuadra: cada edificio se enciende al pasarle el mouse o al tocarlo. El auto solo recorre las calles.
-- La oficina: cada parte está unida a su texto por `data-parte` y `data-servicio`.
+- El taller: al señalar o tocar a una persona, o su nombre, aparece quién es y qué está haciendo.
 - La notebook se desarma a medida que bajás.
 - Las animaciones respetan `prefers-reduced-motion`. Los textos de los globos son ejemplos, no clientes reales.
 
