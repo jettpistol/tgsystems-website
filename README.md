@@ -33,7 +33,7 @@ Están en `CLAUDE.md`.
 ## Pendiente
 
 - **Email.** La página muestra `contacto@tgsystems.net.ar`, que es provisorio: hay que crear la casilla y probar que reciba antes de publicar. Si se elige otro nombre, cambiarlo en `index.html` (contacto y pie).
-- **Foto de Taiel.** En la sección Equipo hay un dibujo en su lugar. Guardar la foto como `assets/taiel.jpg` (vertical, 800 × 1000) y seguir el comentario que está en ese bloque de `index.html`.
+- **Foto de Taiel.** En la sección Equipo hay una silueta provisoria en su lugar. Guardar la foto como `assets/taiel.jpg` (vertical, 800 × 1000) y seguir el comentario que está en ese bloque de `index.html`.
 
 ## Publicar cambios
 

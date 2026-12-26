@@ -3,7 +3,7 @@
 // - oficina():  la oficina y sus partes, unidas a los textos de al lado (sección Servicios)
 // - notebook(): la notebook que se desarma al bajar (sección Reparación)
 // - remoto():   la notebook conectada (sección Cobertura)
-// - retrato():  las personas del equipo
+// - retrato():  Nico y Juako, en la sección Equipo
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const K = 0.866;
@@ -595,9 +595,9 @@
 
   // Equipo: de pie, con la misma remera
   function retrato(caja0) {
-    const [pelo, piel, extra] = { taiel: ['#3b2a22', '#eab893'], nico: ['#5b3a28', '#f0c3a0', 'gorra'], juako: ['#1e1a1d', '#d9a27c', 'vincha'] }[caja0.dataset.persona];
+    const [pelo, piel, extra] = { nico: ['#5b3a28', '#f0c3a0', 'gorra'], juako: ['#1e1a1d', '#d9a27c', 'vincha'] }[caja0.dataset.persona];
     const svg = el('svg', { viewBox: '0 -12 130 162', 'aria-hidden': 'true' }, caja0);
-    const { P, plano, caja, cara } = lapiz(60, 58, 100);
+    const { plano, caja, cara } = lapiz(60, 58, 100);
     plano(svg, -0.2, -0.25, 1.05, 0.95, 0, '#c3d6e6');
     caja(svg, 0.04, 0.06, 0, 0.24, 0.28, 0.42, '#11283f');
     caja(svg, 0.34, 0.06, 0, 0.24, 0.28, 0.42, '#11283f');
@@ -605,13 +605,9 @@
     if (extra === 'vincha') { // auriculares
       caja(svg, 0.5, 0.12, 1.3, 0.08, 0.18, 0.2, '#ffc94f');
       caja(svg, 0.08, -0.02, 1.66, 0.48, 0.1, 0.06, '#ffc94f');
-    } else if (extra === 'gorra') { // destornillador
+    } else { // destornillador
       caja(svg, 0.36, 0.42, 0.8, 0.09, 0.08, 0.2, '#d9553f');
       caja(svg, 0.39, 0.44, 1, 0.03, 0.03, 0.22, '#dfe7ee');
-    } else { // notebook
-      caja(svg, 0.08, 0.42, 0.72, 0.46, 0.06, 0.32, '#dfe7ee');
-      const [x, y] = P(0.31, 0.49, 0.88);
-      el('circle', { cx: x, cy: y, r: 3, fill: '#2465a8' }, svg);
     }
   }
   document.querySelectorAll('[data-persona]').forEach(retrato);
