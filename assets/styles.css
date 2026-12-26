@@ -188,7 +188,7 @@ p { text-wrap: pretty; }
   .fichas button:hover .mas { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
 }
 .equipo { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
-.equipo button { height: 380px; padding: 18px; }
+.equipo button { height: 400px; padding: 18px; }
 .retrato { margin-bottom: auto; }
 .retrato svg { width: 130px; margin-inline: auto; }
 .quien { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -268,6 +268,9 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--jacaranda);
 .perdida p { max-width: 44ch; font-size: 1.1875rem; }
 
 /* Pantallas chicas */
+@media (max-width: 1279px) {
+  .quien { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1000px) {
   #menuBtn { display: grid; }
   #menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--margen) 24px; background: var(--papel); border-bottom: 1px solid var(--linea); }
@@ -284,15 +287,17 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--jacaranda);
   .ramal::after, .ramal .tren { display: none; }
   .ramal li { padding: 0 0 20px 44px; min-height: 44px; font-size: 1.125rem; }
 }
-@media (max-width: 560px) {
-  h2 { font-size: 1.9rem; }
-  .acciones .boton { width: 100%; }
-  .cabeza .ancho { gap: 12px; }
+@media (max-width: 760px) {
   .fichas { grid-template-columns: 1fr; gap: 10px; }
   .fichas button { display: grid; grid-template-columns: 92px 1fr; align-content: center; column-gap: 16px; height: auto; min-height: 140px; }
   .retrato { grid-row: 1 / 3; margin: 0; align-self: center; }
   .retrato svg { width: 92px; }
   .fichas .nombre { align-self: end; }
+}
+@media (max-width: 560px) {
+  h2 { font-size: 1.9rem; }
+  .acciones .boton { width: 100%; }
+  .cabeza .ancho { gap: 12px; }
   .rubros li { grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; }
   .rubros .local { grid-row: 1 / 3; align-self: start; }
   .local svg { height: 84px; }
