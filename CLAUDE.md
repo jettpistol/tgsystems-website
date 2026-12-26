@@ -11,3 +11,7 @@
 - **Sin dirección particular.**
 - **Sin clientes, cifras ni certificaciones que no podamos probar.** MS-102 y SC-300 son de Taiel, no de la empresa.
 - **Todo lo que aparece al pasar el mouse también tiene que andar al tocar.** Con mouse, el clic no deja nada abierto ni fijo.
+
+## Publicación
+
+- **Los cambios terminados se suben directo a `main`**, sin pull request. `main` es lo que se ve en tgsystems.net.ar.
