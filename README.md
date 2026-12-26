@@ -11,7 +11,8 @@ Landing page de TG Systems (soporte informático para empresas: presencial en CA
 |---|---|
 | `index.html` | Todo el texto, por bloque (`<!-- SERVICIOS -->`, `<!-- EQUIPO -->`, etc.) |
 | `assets/styles.css` | Estilos. Los colores están arriba de todo, en `:root` |
-| `assets/scenes.js` | Las ilustraciones, dibujadas en código: la cuadra, la oficina, la notebook, la cobertura y el equipo |
+| `assets/scenes.js` | Las ilustraciones, dibujadas en código: la cuadra, la oficina, la notebook y la cobertura |
+| `assets/taller.js` y `taller.css` | La escena animada del equipo, en píxeles |
 | `assets/site.js` | Tema, menú, formulario → WhatsApp y botón flotante |
 | `assets/fonts/` | Archivo (licencia OFL), servida desde el propio sitio |
 

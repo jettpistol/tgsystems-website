@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png" />
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/styles.css" />
+<link rel="stylesheet" href="assets/taller.css" />
 <script>
   // Tema: lo que la persona eligió o, si no eligió, lo que usa su dispositivo
   (() => {
@@ -178,21 +179,30 @@
 </section>
 
 <!-- EQUIPO -->
-<section id="equipo" class="seccion">
-  <div class="ancho quien">
-    <!-- Foto de Taiel: guardarla como assets/taiel.jpg (vertical, 800 × 1000) y cambiar el <svg> por
-         <img src="assets/taiel.jpg" width="800" height="1000" alt="Taiel, fundador de TG Systems" /> -->
-    <div class="foto"><svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="15" /><path d="M10 100c0-22 13-34 30-34s30 12 30 34z" /></svg></div>
-    <div>
-      <h2>Hola, soy Taiel</h2>
-      <p class="bajada">Fundé TG Systems. Trabajo administrando los sistemas de empresas internacionales: equipos, cuentas, permisos y seguridad.</p>
-      <p class="aclara">Microsoft me certificó en Microsoft 365 (MS&#8209;102) y en identidades y accesos (SC&#8209;300).</p>
-      <p class="bajada">Nico y Juako completan el equipo.</p>
-      <ul class="fichas equipo">
-        <li tabindex="0"><span class="retrato" data-persona="nico"></span><span class="nombre">Nico<small>Computadoras y visitas</small></span><span class="mas"><span>Arma y repara computadoras. Se formó con Taiel en armado y mantenimiento de PC, y coordina el trabajo en tu oficina.</span></span></li>
-        <li tabindex="0"><span class="retrato" data-persona="juako"></span><span class="nombre">Juako<small>Primer contacto</small></span><span class="mas"><span>Contesta los mensajes y arregla el día de la visita. Lo técnico se lo pasa a Taiel o a Nico.</span></span></li>
+<section id="equipo" class="seccion seccion-taller">
+  <div class="ancho">
+    <div class="quien">
+      <!-- Foto de Taiel: guardarla como assets/taiel.jpg (vertical, 800 × 1000) y cambiar el <svg> por
+           <img src="assets/taiel.jpg" width="800" height="1000" alt="Taiel, fundador de TG Systems" /> -->
+      <div class="foto"><svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="42" r="15" /><path d="M10 100c0-22 13-34 30-34s30 12 30 34z" /></svg></div>
+      <div>
+        <h2>Hola, soy Taiel</h2>
+        <p class="bajada">Fundé TG Systems. Trabajo administrando los sistemas de empresas internacionales: equipos, cuentas, permisos y seguridad.</p>
+        <p class="bajada">Nico y Juako completan el equipo.</p>
+      </div>
+    </div>
+    <div class="taller" data-taller>
+      <div class="escena">
+        <canvas role="img" aria-label="El taller de TG Systems en píxeles. De un lado, una oficina con escritorios, sillón y café. Del otro, bancos de reparación con herramientas, computadoras abiertas, cables, un rack y equipos de red. Taiel, Nico y Juako trabajan y caminan entre los puestos."></canvas>
+        <div class="dice" aria-hidden="true" hidden></div>
+      </div>
+      <ul class="plantel" aria-label="El equipo">
+        <li><button type="button" data-taller-persona="taiel"><b>Taiel</b><span>Sistemas y seguridad</span><span class="bio">Se ocupa de Microsoft 365, los permisos y las copias. Tiene dos certificaciones de Microsoft a título personal, MS‑102 y SC‑300.</span></button></li>
+        <li><button type="button" data-taller-persona="nico"><b>Nico</b><span>Computadoras y visitas</span><span class="bio">Arma y repara computadoras. Se formó con Taiel en armado y mantenimiento de PC, y coordina el trabajo en tu oficina.</span></button></li>
+        <li><button type="button" data-taller-persona="juako"><b>Juako</b><span>Primer contacto</span><span class="bio">Contesta los mensajes y arregla el día de la visita. Lo técnico se lo pasa a Taiel o a Nico.</span></button></li>
       </ul>
     </div>
+    <p class="aclara">El taller es un dibujo. No tenemos local a la calle, vamos nosotros.</p>
   </div>
 </section>
 
@@ -268,6 +278,7 @@
 <a id="flota" class="oculto" href="https://wa.me/5491167938739?text=Hola%2C%20TG%20Systems.%20Quiero%20coordinar%20una%20primera%20visita%20para%20mi%20oficina." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><img src="assets/WhatsApp_icon.png" alt="" /></a>
 
 <script src="assets/scenes.js" defer></script>
+<script src="assets/taller.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
