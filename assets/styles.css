@@ -132,7 +132,9 @@ p { text-wrap: pretty; }
 .reparacion h2 { color: #fff; }
 .reparacion .ancho { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .notebook svg { width: 100%; max-width: 600px; margin-inline: auto; overflow: visible; }
-.capa { transform: translateY(var(--sube)); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+/* Sin transición: las piezas siguen al scroll cuadro a cuadro. Con transición quedan atrasadas y rebotan */
+.capa { transform: translateY(var(--sube)); }
+.sin-scroll .capa { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .guia { stroke: var(--luz); stroke-width: 2; }
 .rotulo { fill: #fff; font-size: 18px; font-weight: 560; }
 .guia, .rotulo { opacity: 0; transition: opacity .3s; }

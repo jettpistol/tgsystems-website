@@ -463,8 +463,11 @@
     const medir = () => {
       pedido = 0;
       const r = caja0.getBoundingClientRect();
-      const centro = (r.top + r.height / 2) / innerHeight;
-      abrir(Math.max(0, Math.min(1, (0.8 - centro) / 0.34)));
+      const centro = r.top + r.height / 2;
+      // Termina de abrirse con el dibujo entero a la vista, debajo del menú fijo
+      const fin = Math.max(innerHeight * 0.42, 84 + r.height * 0.5);
+      const inicio = Math.max(innerHeight * 0.9, fin + 150);
+      abrir(Math.max(0, Math.min(1, (inicio - centro) / (inicio - fin))));
     };
     const alMover = () => { pedido ||= requestAnimationFrame(medir); };
     addEventListener('scroll', alMover, { passive: true });
@@ -472,6 +475,7 @@
     // Dentro de un marco que muestra la página entera no hay scroll: ahí se abre cuando queda a la vista
     new IntersectionObserver(([e]) => {
       if (document.documentElement.scrollHeight > innerHeight + 4) return alMover();
+      caja0.classList.add('sin-scroll');
       setTimeout(() => abrir(e.intersectionRatio > 0.9 ? 1 : 0), 500);
     }, { threshold: [0, 0.5, 0.92] }).observe(caja0);
   }
