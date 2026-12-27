@@ -310,15 +310,15 @@
     globo.className = 'globo';
     caja0.appendChild(globo);
     const lugares = [
-      [contable, [4.9, 3, 4.3], 'Estudio contable', 'Computadoras y copias'],
-      [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Expedientes con permisos'],
-      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Email y archivos compartidos'],
+      [contable, [4.9, 3, 4.3], 'Estudio contable', 'Gestión contable y sueldos'],
+      [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Archivo digital y agenda'],
+      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'CRM y portales'],
       [casa, [18.1, 2.8, 2.6], 'Profesional', 'Arreglo de notebooks'],
-      [pyme, [11.3, 10.2, 2.4], 'Pyme', 'Usuarios y contraseñas'],
-      [escuela, [0.2, 9.8, 2.4], 'Escuela', 'Cuentas para docentes'],
-      [salud, [1.5, 3, 3.6], 'Consultorio', 'Historias clínicas con copia'],
-      [arquitectura, [14.4, 2.6, 3.2], 'Arquitectura', 'Computadoras para planos'],
-      [comercio, [15.2, 9.6, 2.4], 'Comercio', 'Copia de ventas y stock'],
+      [pyme, [11.3, 10.2, 2.4], 'Pyme', 'ERP y CRM'],
+      [escuela, [0.2, 9.8, 2.4], 'Escuela', 'Campus virtual'],
+      [salud, [1.5, 3, 3.6], 'Consultorio', 'Historia clínica y turnos online'],
+      [arquitectura, [14.4, 2.6, 3.2], 'Arquitectura', 'Equipos para CAD y BIM'],
+      [comercio, [15.2, 9.6, 2.4], 'Comercio', 'Punto de venta y stock'],
     ];
     let prendido = null;
     const apagar = () => { prendido?.classList.remove('encendido'); prendido = null; globo.classList.remove('visible'); };
