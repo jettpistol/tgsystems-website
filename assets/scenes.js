@@ -58,6 +58,16 @@
       }, g);
       t.textContent = txt;
     };
+    // Letrero de techo con el ícono del rubro
+    const letrero = (g, x, y, z, c, icono, lado = 0.95) => {
+      caja(g, x, y, z, lado, 0.14, lado, c);
+      const [tx, ty] = P(x, y + 0.15, z + lado);
+      const k = (lado * U) / 24;
+      const { relleno, linea } = ICONOS[icono];
+      const dibujo = el('g', { transform: `matrix(${K * k} ${0.5 * k} 0 ${k} ${tx} ${ty}) translate(12 12) scale(.86) translate(-12 -12)` }, g);
+      el('path', { d: relleno, fill: '#ffffff', 'fill-rule': 'evenodd' }, dibujo);
+      if (linea) el('path', { d: linea, fill: 'none', stroke: '#ffffff', 'stroke-width': 1.8 }, dibujo);
+    };
     const arbol = (g, x, y, c, r = 0.62) => {
       caja(g, x - 0.06, y - 0.06, 0, 0.12, 0.12, 0.9, '#7a6250');
       const copa = [[0, 0, 1.45, 1], [-0.3, 0.28, 1.2, 0.72], [0.34, -0.1, 1.2, 0.7]];
@@ -68,7 +78,20 @@
       const [hx, hy] = P(x - 0.16, y, 1.62);
       el('ellipse', { cx: hx, cy: hy, rx: r * 0.5 * U, ry: r * 0.32 * U, fill: tono(mezcla(c, '#ffffff', 0.28)) }, g);
     };
-    return { P, tono, poli, plano, caja, cara, ventanas, cartel, arbol, U, VIDRIO };
+    return { P, tono, poli, plano, caja, cara, ventanas, cartel, letrero, arbol, U, VIDRIO };
+  };
+
+  // Íconos de los letreros de techo, en blanco sobre una grilla de 24 x 24. 'relleno' = forma; 'linea' = trazo
+  const ICONOS = {
+    cruz: { relleno: 'M9.8 3.5h4.4v6.3h6.3v4.4h-6.3v6.3H9.8v-6.3H3.5V9.8h6.3z' },
+    calculadora: { relleno: 'M5 2.5h14v19H5zM7.5 5v4h9V5zM7.5 11.2v2.6h2.4v-2.6zM10.8 11.2v2.6h2.4v-2.6zM14.1 11.2v2.6h2.4v-2.6zM7.5 16v2.6h2.4V16zM10.8 16v2.6h2.4V16zM14.1 16v2.6h2.4V16z' },
+    balanza: { relleno: 'M1.8 13.5h8.4a4.2 4.2 0 0 1-8.4 0zM13.8 13.5h8.4a4.2 4.2 0 0 1-8.4 0zM7 19.6h10v2.2H7z', linea: 'M12 2.5v18M5 6h14M6 6l-3.2 7.5M6 6l3.2 7.5M18 6l-3.2 7.5M18 6l3.2 7.5' },
+    llave: { relleno: 'M7.5 6.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11zM7.5 9.7a2.3 2.3 0 1 0 0 4.6a2.3 2.3 0 1 0 0-4.6zM12.4 10.6H22v6h-2.8v-3.2h-1.7v2.4h-2.8v-2.4h-2.3z' },
+    maletin: { relleno: 'M8 3h8v4h5.5v5.6h-19V7H8zM10.2 5.2V7h3.6V5.2zM2.5 14.2h7.3v2h4.4v-2h7.3v6.3h-19z' },
+    birrete: { relleno: 'M12 4L23 9.5L12 15L1 9.5zM5.5 13.4L12 16.7l6.5-3.3v4c-3.4 3.4-9.6 3.4-13 0zM20 11.8l1.8-.9v7.3H20z' },
+    escuadra: { relleno: 'M3 2.5L21.5 21H3zM7 12v5h5z' },
+    bolsa: { relleno: 'M3.8 8h16.4l1.3 13.5h-19z', linea: 'M8 10V7a4 4 0 0 1 8 0v3' },
+    notebook: { relleno: 'M4 4.5h16v11.8H4zM6.2 6.7v7.4h11.6V6.7zM1.5 17.5h21v2.6h-21z' },
   };
 
   // Personas de bloques. 'espalda' = mirando al fondo; si no, de frente
@@ -91,7 +114,7 @@
     const ANCHO = 900, ARRIBA = 62, ALTO = 622;
     const svg = el('svg', { viewBox: `0 ${ARRIBA} ${ANCHO} ${ALTO}`, 'aria-hidden': 'true' }, caja0);
     const L = lapiz(30, 378, 178, noche);
-    const { P, tono, poli, plano, caja, cara, ventanas, cartel, arbol } = L;
+    const { P, tono, poli, plano, caja, cara, ventanas, cartel, letrero, arbol } = L;
     const JACARANDA = '#9a86d1', VERDE = '#6fa287';
 
     // Base: vereda y asfalto
@@ -126,7 +149,8 @@
       cartel(g, 'y', 4.9, 4.4, 0.83, 'CONTADORES', 0.36, '#ffffff');
       cara(g, 'y', 4.4, 3.6, 5.1, 0, 0.62, L.VIDRIO, 'ventana');
       cara(g, 'y', 4.4, 5.3, 6.1, 0, 0.62, tono('#16406b'));
-      caja(g, 4, 2.2, 3.9, 0.9, 0.7, 0.4, '#b9c8d5');
+      caja(g, 5.2, 1.9, 3.9, 0.8, 0.6, 0.35, '#b9c8d5');
+      letrero(g, 4, 3.6, 3.9, '#235488', 'calculadora');
     }, 'edificio');
     // Inmobiliaria
     const inmo = cosa(13.6, (g) => {
@@ -136,6 +160,7 @@
       ventanas(g, 'x', 12.4, 1.7, 4.2, 3, 0.4, 0.7, 1, 1);
       cara(g, 'y', 4.4, 9.7, 12.4, 1.24, 1.74, tono('#ffffff'));
       cartel(g, 'y', 11.05, 4.4, 1.37, 'INMOBILIARIA', 0.31, tono('#8c4a30'));
+      letrero(g, 10.55, 3.3, 1.9, '#a8543a', 'llave');
     }, 'edificio');
     // Casa
     const casa = cosa(20.5, (g) => {
@@ -145,6 +170,7 @@
       cara(g, 'y', y + d, x + 1.3, x + 1.8, 0, 1, tono('#235488'));
       ventanas(g, 'x', x + w, y + 0.2, y + d - 0.2, 2, 0.45, 0.55, 1, 1, 0.4);
       const m = y + d / 2, t = h + 1;
+      letrero(g, x + 0.6, m - 0.25, t - 0.12, '#235488', 'notebook');
       poli(g, [[x + w + 0.1, y - 0.1, h], [x + w + 0.1, y + d + 0.1, h], [x + w + 0.1, m, t]], tono('#e3d9c8'));
       poli(g, [[x - 0.1, y + d + 0.15, h], [x + w + 0.1, y + d + 0.15, h], [x + w + 0.1, m, t], [x - 0.1, m, t]], tono('#c2694a'));
     }, 'edificio');
@@ -157,6 +183,7 @@
       ventanas(g, 'x', 6.1, 10.1, 11, 1, 0.5, 1.05, 1, 1, 0.3);
       cara(g, 'x', 6.1, 9.55, 10.05, 0, 1.2, tono('#5b4636'));
       cartel(g, 'y', 4.35, 11.1, 1.72, 'ABOGADOS', 0.3, tono('#5b4636'));
+      letrero(g, 3.85, 9.9, 2.32, '#7a5c43', 'balanza');
     }, 'edificio');
     // Pyme
     const pyme = cosa(21, (g) => {
@@ -165,8 +192,9 @@
       for (let i = 1; i < 5; i++) cara(g, 'y', 11, 10, 11.7, i * 0.21, i * 0.21 + 0.03, tono('#a9bccd'));
       cara(g, 'y', 11, 11.95, 12.7, 0.3, 1.05, L.VIDRIO, 'ventana');
       ventanas(g, 'x', 12.9, 8.6, 10.8, 2, 0.45, 0.6, 1, 1);
-      cara(g, 'y', 10.6, 10.1, 12.6, 1.5, 2.3, tono('#ffffff'));
-      cartel(g, 'y', 11.35, 10.6, 1.67, 'PYME', 0.66, tono('#2f6b51'));
+      letrero(g, 9.9, 10.45, 1.5, '#2f6b51', 'maletin', 0.9);
+      cara(g, 'y', 10.6, 10.8, 12.85, 1.5, 2.4, tono('#ffffff'));
+      cartel(g, 'y', 11.82, 10.6, 1.74, 'PYME', 0.6, tono('#2f6b51'));
     }, 'edificio');
     // Los que siguen se dibujan desde 0,0 y se apoyan en su lote
     const lote = (prof, x, y, escala, dibujar) => cosa(prof, (g) => {
@@ -182,6 +210,7 @@
       cara(g, 'y', 2.46, 1.9, 2.5, 0, 0.95, tono('#5b3a2c'));
       cara(g, 'y', 2.46, 1.95, 2.45, 1.75, 2.2, L.VIDRIO, 'ventana');
       cartel(g, 'y', 2.2, 2.47, 1.27, 'ESCUELA', 0.23, '#ffffff');
+      letrero(g, 1.72, 2.25, 2.5, '#a8543a', 'birrete');
       caja(g, 3.4, 1, 2, 0.06, 0.06, 1.7, '#8b9cab');
       ['#74b3e0', '#ffffff', '#74b3e0'].forEach((c, i) => cara(g, 'y', 1.06, 3.46, 4.4, 3.1 + i * 0.19, 3.29 + i * 0.19, tono(c)));
     });
@@ -193,9 +222,7 @@
       cartel(g, 'y', 1.55, 2.4, 1.03, 'CONSULTORIOS', 0.31, '#ffffff');
       cara(g, 'y', 2.4, 0.2, 1.7, 0.1, 0.8, L.VIDRIO, 'ventana');
       cara(g, 'y', 2.4, 1.95, 2.75, 0, 0.8, tono('#1d6268'));
-      caja(g, 1.2, 1.3, 2.7, 0.9, 0.14, 0.9, '#2c8c93');
-      cara(g, 'y', 1.45, 1.57, 1.73, 2.83, 3.47, '#ffffff');
-      cara(g, 'y', 1.45, 1.33, 1.97, 3.07, 3.23, '#ffffff');
+      letrero(g, 1.2, 1.6, 2.7, '#2c8c93', 'cruz');
     });
     const arquitectura = lote(17.5, 12.9, 1.6, 0.95, (g) => {
       caja(g, 0.5, 0.2, 0, 2.6, 2, 1.1, '#6d7f90');
@@ -208,6 +235,7 @@
       caja(g, 0.4, 0.3, 2.3, 1.9, 1.6, 0.95, '#c2694a');
       ventanas(g, 'y', 1.9, 0.45, 2.25, 2, 2.5, 0.55, 1, 1);
       ventanas(g, 'x', 2.3, 0.4, 1.8, 2, 2.5, 0.55, 1, 1);
+      letrero(g, 0.9, 1.2, 3.25, '#3a4b5c', 'escuadra');
     });
     const comercio = lote(24, 13.6, 8.5, 1, (g) => {
       caja(g, 0, 0, 0, 3.2, 2.2, 2.2, '#f0d5cf');
@@ -216,6 +244,7 @@
       ventanas(g, 'x', 3.2, 0.2, 2, 2, 0.4, 0.8, 1, 1);
       cara(g, 'y', 2.2, 0.1, 3.1, 1.62, 2.08, tono('#9c4766'));
       cartel(g, 'y', 1.6, 2.2, 1.73, 'COMERCIO', 0.34, '#ffffff');
+      letrero(g, 1.1, 1.3, 2.2, '#9c4766', 'bolsa');
       for (let i = 0; i < 8; i++) poli(g, [[i * 0.4, 2.2, 1.55], [(i + 1) * 0.4, 2.2, 1.55], [(i + 1) * 0.4, 2.8, 1.15], [i * 0.4, 2.8, 1.15]], tono(i % 2 ? '#ffffff' : '#d9607f'));
     });
     // Árboles
@@ -310,15 +339,15 @@
     globo.className = 'globo';
     caja0.appendChild(globo);
     const lugares = [
-      [contable, [4.9, 3, 4.3], 'Estudio contable', 'Computadoras y copias'],
-      [juridico, [4.3, 9.8, 2.6], 'Estudio jurídico', 'Expedientes con permisos'],
-      [inmo, [11, 3, 2.2], 'Inmobiliaria', 'Email y archivos compartidos'],
-      [casa, [18.1, 2.8, 2.6], 'Profesional', 'Arreglo de notebooks'],
-      [pyme, [11.3, 10.2, 2.4], 'Pyme', 'Usuarios y contraseñas'],
-      [escuela, [0.2, 9.8, 2.4], 'Escuela', 'Cuentas para docentes'],
-      [salud, [1.5, 3, 3.6], 'Consultorio', 'Historias clínicas con copia'],
-      [arquitectura, [14.4, 2.6, 3.2], 'Arquitectura', 'Computadoras para planos'],
-      [comercio, [15.2, 9.6, 2.4], 'Comercio', 'Copia de ventas y stock'],
+      [contable, [4.5, 3.6, 5], 'Estudio contable', 'Computadoras y copias'],
+      [juridico, [4.3, 9.9, 3.4], 'Estudio jurídico', 'Expedientes con permisos'],
+      [inmo, [11, 3.3, 3], 'Inmobiliaria', 'Email y archivos compartidos'],
+      [casa, [18, 2.6, 3.3], 'Profesional', 'Arreglo de notebooks'],
+      [pyme, [11.3, 10.5, 2.6], 'Pyme', 'Usuarios y contraseñas'],
+      [escuela, [0.2, 10.8, 3.3], 'Escuela', 'Cuentas para docentes'],
+      [salud, [1.6, 3.4, 3.7], 'Consultorio', 'Historias clínicas con copia'],
+      [arquitectura, [14.2, 2.8, 4.5], 'Arquitectura', 'Computadoras para planos'],
+      [comercio, [15.2, 9.8, 3.3], 'Comercio', 'Copia de ventas y stock'],
     ];
     let prendido = null;
     const apagar = () => { prendido?.classList.remove('encendido'); prendido = null; globo.classList.remove('visible'); };
