@@ -18,8 +18,8 @@
 <link rel="icon" type="image/png" href="assets/icon-64.png" />
 <link rel="apple-touch-icon" href="assets/icon-180.png" />
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/styles.css?v=20261227b" />
-<link rel="stylesheet" href="assets/taller.css?v=20261227b" />
+<link rel="stylesheet" href="assets/styles.css?v=20261227d" />
+<link rel="stylesheet" href="assets/taller.css?v=20261227d" />
 <script>
   // Tema: lo que la persona eligió o, si no eligió, lo que usa su dispositivo
   (() => {
@@ -102,25 +102,33 @@
 </section>
 
 <!-- SERVICIOS -->
-<section id="servicios" class="seccion">
+<section id="servicios" class="seccion seccion-taller">
   <div class="ancho">
     <h2>Servicios</h2>
-    <div class="empresas">
-      <ul class="servicios">
-        <li data-servicio="computadoras">
-          <h3>Computadoras y notebooks</h3>
-          <p>Arreglamos las que fallan y dejamos listas las nuevas.</p>
-        </li>
-        <li data-servicio="cuentas">
-          <h3>Microsoft 365 y Google Workspace</h3>
-          <p>Creamos los emails y usuarios, y ordenamos los archivos compartidos para que cada uno vea lo que tiene que ver.</p>
-        </li>
-        <li data-servicio="copias">
-          <h3>Copias de seguridad y accesos</h3>
-          <p>Programamos copias automáticas y activamos la verificación en dos pasos. Si alguien deja la empresa, le cerramos las cuentas.</p>
-        </li>
+    <ul class="servicios">
+      <li>
+        <h3>Computadoras y notebooks</h3>
+        <p>Arreglamos las que fallan y dejamos listas las nuevas.</p>
+      </li>
+      <li>
+        <h3>Microsoft 365 y Google Workspace</h3>
+        <p>Creamos los emails y usuarios, y ordenamos los archivos compartidos para que cada uno vea lo que tiene que ver.</p>
+      </li>
+      <li>
+        <h3>Copias de seguridad y accesos</h3>
+        <p>Programamos copias automáticas y activamos la verificación en dos pasos. Si alguien deja la empresa, le cerramos las cuentas.</p>
+      </li>
+    </ul>
+    <div class="taller" data-taller>
+      <div class="escena">
+        <canvas role="img" aria-label="El taller de TG Systems en píxeles. De un lado, una oficina con escritorios, sillón y café. Del otro, bancos de reparación con herramientas, computadoras abiertas, cables, un rack y equipos de red. Taiel, Nico y Juako trabajan y caminan entre los puestos."></canvas>
+        <div class="dice" aria-hidden="true" hidden></div>
+      </div>
+      <ul class="plantel" aria-label="El equipo">
+        <li><button type="button" data-taller-persona="taiel"><b>Taiel</b><span>Sistemas y seguridad</span><span class="bio">Se ocupa de Microsoft 365, los permisos y las copias. Hizo cursos de administración de Microsoft 365, Google Workspace y accesos.</span></button></li>
+        <li><button type="button" data-taller-persona="nico"><b>Nico</b><span>Computadoras y visitas</span><span class="bio">Arma y repara computadoras. Se formó con Taiel y coordina el trabajo en cada oficina.</span></button></li>
+        <li><button type="button" data-taller-persona="juako"><b>Juako</b><span>Primer contacto</span><span class="bio">Contesta los mensajes y arregla el día de la visita. Lo técnico se lo pasa a Taiel o a Nico.</span></button></li>
       </ul>
-      <div class="oficina" data-escena="oficina"></div>
     </div>
   </div>
 </section>
@@ -199,7 +207,7 @@
 </section>
 
 <!-- EQUIPO -->
-<section id="equipo" class="seccion seccion-taller">
+<section id="equipo" class="seccion">
   <div class="ancho">
     <div class="quien">
       <!-- Foto de Taiel: guardarla como assets/taiel.jpg (vertical, 800 × 1000) y cambiar el <svg> por
@@ -211,17 +219,6 @@
         <p class="bajada">En la agencia digital DEPT fui parte del equipo que daba soporte a más de 4.000 personas. En Brainlabs, otra agencia, estuve a cargo del soporte en la oficina de Buenos Aires, donde trabajaban unas 300, y administré más de 1.000 computadoras.</p>
         <p class="bajada">En una empresa de software del Reino Unido armé los accesos desde cero y dirigí la certificación en ISO 27001 e ISO 9001, las normas de seguridad de la información y de calidad. Antes mantuve las PC de un estudio que transmitía en vivo las 24 horas.</p>
       </div>
-    </div>
-    <div class="taller" data-taller>
-      <div class="escena">
-        <canvas role="img" aria-label="El taller de TG Systems en píxeles. De un lado, una oficina con escritorios, sillón y café. Del otro, bancos de reparación con herramientas, computadoras abiertas, cables, un rack y equipos de red. Taiel, Nico y Juako trabajan y caminan entre los puestos."></canvas>
-        <div class="dice" aria-hidden="true" hidden></div>
-      </div>
-      <ul class="plantel" aria-label="El equipo">
-        <li><button type="button" data-taller-persona="taiel"><b>Taiel</b><span>Sistemas y seguridad</span><span class="bio">Se ocupa de Microsoft 365, los permisos y las copias. Hizo cursos de administración de Microsoft 365, Google Workspace y accesos.</span></button></li>
-        <li><button type="button" data-taller-persona="nico"><b>Nico</b><span>Computadoras y visitas</span><span class="bio">Arma y repara computadoras. Se formó con Taiel y coordina el trabajo en cada oficina.</span></button></li>
-        <li><button type="button" data-taller-persona="juako"><b>Juako</b><span>Primer contacto</span><span class="bio">Contesta los mensajes y arregla el día de la visita. Lo técnico se lo pasa a Taiel o a Nico.</span></button></li>
-      </ul>
     </div>
   </div>
 </section>
@@ -295,8 +292,8 @@
 
 <a id="flota" class="oculto" href="https://wa.me/5491167938739?text=Hola%2C%20TG%20Systems.%20Quiero%20coordinar%20una%20primera%20visita%20para%20mi%20oficina." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><img src="assets/WhatsApp_icon.png" alt="" /></a>
 
-<script src="assets/scenes.js?v=20261227b" defer></script>
-<script src="assets/taller.js?v=20261227b" defer></script>
-<script src="assets/site.js?v=20261227b" defer></script>
+<script src="assets/scenes.js?v=20261227d" defer></script>
+<script src="assets/taller.js?v=20261227d" defer></script>
+<script src="assets/site.js?v=20261227d" defer></script>
 </body>
 </html>
