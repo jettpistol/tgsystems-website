@@ -124,7 +124,7 @@ p { text-wrap: pretty; }
 .noche .globo b { color: #235488; }
 
 /* Servicios: la escena está en taller.css */
-.servicios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 56px); margin-top: clamp(24px, 3vw, 40px); }
+.servicios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 56px); margin-top: clamp(24px, 3vw, 40px); }
 .servicios h3 { font-size: 1.3125rem; margin-bottom: 6px; color: #fff; }
 
 /* Reparación */

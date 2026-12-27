@@ -242,12 +242,12 @@
     const capa = el('g', {}, svg);
     cosas.forEach((c) => capa.appendChild(c.g));
 
-    // Cada edificio en su ficha de "para quién"
+    // Cada edificio en su ficha de "para quién", apoyado en el borde izquierdo para que todos queden alineados con la línea
     Object.entries({ contable, juridico, inmo, pyme, escuela, salud, arquitectura, comercio }).forEach(([n, g]) => {
       const lugar = document.querySelector(`[data-edificio="${n}"]`);
       const { x, y, width, height } = g.getBBox();
       lugar.replaceChildren();
-      el('svg', { viewBox: `${x} ${y} ${width} ${height}`, 'aria-hidden': 'true' }, lugar).appendChild(g.cloneNode(true));
+      el('svg', { viewBox: `${x} ${y} ${width} ${height}`, preserveAspectRatio: 'xMinYMin', 'aria-hidden': 'true' }, lugar).appendChild(g.cloneNode(true));
     });
 
     // Nuestro auto, armado una vez por dirección. Se dibuja centrado en 0,0 y después se traslada.
